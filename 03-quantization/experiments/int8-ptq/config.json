@@ -1,0 +1,7 @@
+{
+  "seed": 2026,
+  "n_per_class": 80,
+  "calibration_samples": 40,
+  "bits": [8, 4],
+  "per_channel": [false, true]
+}

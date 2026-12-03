@@ -1,0 +1,7 @@
+{
+  "seed": 2026,
+  "weight_shape": [16, 8],
+  "activation_samples": 512,
+  "outlier_index": [0, 0],
+  "outlier_scale": 12.0
+}

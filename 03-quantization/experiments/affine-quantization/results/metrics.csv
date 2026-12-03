@@ -1,0 +1,15 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int8_symmetric_per_tensor_mae,0.0013813328745487738,abs,lower
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int8_symmetric_per_tensor_snr_db,36.33130045925375,dB,higher
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int8_asymmetric_per_tensor_mae,0.001008944007596811,abs,lower
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int8_asymmetric_per_tensor_snr_db,39.13451916306497,dB,higher
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int8_symmetric_per_channel_mae,0.0002989826257968058,abs,lower
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int8_symmetric_per_channel_snr_db,46.67961123234523,dB,higher
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int4_symmetric_per_channel_mae,0.005776817253148315,abs,lower
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int4_symmetric_per_channel_snr_db,21.14160312417625,dB,higher
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int8_activation_asymmetric_mae,0.013330493064298465,abs,lower
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int8_activation_asymmetric_snr_db,42.476962120592944,dB,higher
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int4_activation_symmetric_mae,0.38021190773226893,abs,lower
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,int4_activation_symmetric_snr_db,13.333383096831568,dB,higher
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,weight_per_channel_improvement,0.7835549770040249,ratio,higher
+20261203T110621Z-87c3765d,2026-12-03T11:06:21+00:00,03-quantization,affine-quantization,desktop,2026,all_half_scale_bounds_satisfied,1,boolean,higher

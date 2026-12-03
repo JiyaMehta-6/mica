@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T110724Z-241ebf90",
+  "timestamp_utc": "2026-12-03T11:07:24+00:00",
+  "experiment": {
+    "domain": "03-quantization",
+    "name": "int8-ptq",
+    "title": "INT8 post-training quantisation of a small CNN",
+    "description": "Quantise the shared reference CNN with per-tensor and per-channel weights, with and without activation quantisation, and measure task accuracy plus logit drift.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "n_per_class": 80,
+    "calibration_samples": 40,
+    "bits": [
+      8,
+      4
+    ],
+    "per_channel": [
+      false,
+      true
+    ],
+    "scheme_details": [
+      {
+        "name": "fp32",
+        "bits": 8,
+        "per_channel_weights": false,
+        "quantize_activations": false,
+        "skip": true
+      },
+      {
+        "name": "int8-weights-per-tensor",
+        "bits": 8,
+        "per_channel_weights": false,
+        "quantize_activations": false
+      },
+      {
+        "name": "int8-weights-per-channel",
+        "bits": 8,
+        "per_channel_weights": true,
+        "quantize_activations": false
+      },
+      {
+        "name": "int8-full-per-tensor",
+        "bits": 8,
+        "per_channel_weights": false,
+        "quantize_activations": true
+      },
+      {
+        "name": "int8-full-per-channel",
+        "bits": 8,
+        "per_channel_weights": true,
+        "quantize_activations": true
+      },
+      {
+        "name": "int4-full-per-channel",
+        "bits": 4,
+        "per_channel_weights": true,
+        "quantize_activations": true
+      }
+    ],
+    "evaluation_samples": 60,
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
+    "storage_estimates": [
+      {
+        "parameter_count": 1299,
+        "weight_bits": 32,
+        "weight_bytes": 5196,
+        "scale_overhead_bytes_lower_bound": 0
+      },
+      {
+        "parameter_count": 1299,
+        "weight_bits": 8,
+        "weight_bytes": 1299,
+        "scale_overhead_bytes_lower_bound": 0
+      },
+      {
+        "parameter_count": 1299,
+        "weight_bits": 4,
+        "weight_bytes": 650,
+        "scale_overhead_bytes_lower_bound": 0
+      }
+    ]
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:07:24+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "fp32_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "fp32_logit_mae": {
+      "value": 0.0,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "fp32_logit_cosine": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int8_weights_per_tensor_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int8_weights_per_tensor_logit_mae": {
+      "value": 0.07212918798128763,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "int8_weights_per_tensor_logit_cosine": {
+      "value": 0.9999368226536083,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int8_weights_per_channel_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int8_weights_per_channel_logit_mae": {
+      "value": 0.033804271618525186,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "int8_weights_per_channel_logit_cosine": {
+      "value": 0.9999837701446596,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int8_full_per_tensor_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int8_full_per_tensor_logit_mae": {
+      "value": 0.09466766317685445,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "int8_full_per_tensor_logit_cosine": {
+      "value": 0.9998835378728206,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int8_full_per_channel_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int8_full_per_channel_logit_mae": {
+      "value": 0.059224708212746516,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "int8_full_per_channel_logit_cosine": {
+      "value": 0.9999516425104569,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int4_full_per_channel_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int4_full_per_channel_logit_mae": {
+      "value": 0.4372533600363466,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "int4_full_per_channel_logit_cosine": {
+      "value": 0.9972912305033075,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "fp32_reference_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int8_per_channel_weight_improvement": {
+      "value": 0.44514348524160624,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "int8_full_accuracy_delta": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "scheme": "fp32",
+      "bits": 8,
+      "per_channel_weights": false,
+      "activations_quantized": false,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.0,
+      "logit_rmse": 0.0,
+      "logit_max_abs": 0.0,
+      "logit_cosine_similarity": 1.0,
+      "mean_weight_mae": 0.0,
+      "mean_weight_snr_db": null,
+      "weight_bits": 32,
+      "weight_bytes": 5196
+    },
+    {
+      "scheme": "int8-weights-per-tensor",
+      "bits": 8,
+      "per_channel_weights": false,
+      "activations_quantized": false,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.07212918798128763,
+      "logit_rmse": 0.08710900050320418,
+      "logit_max_abs": 0.1945509910583496,
+      "logit_cosine_similarity": 0.9999368226536083,
+      "mean_weight_mae": 0.0030725367627913633,
+      "mean_weight_snr_db": 42.20008042425527,
+      "weight_bits": 8,
+      "weight_bytes": 1299
+    },
+    {
+      "scheme": "int8-weights-per-channel",
+      "bits": 8,
+      "per_channel_weights": true,
+      "activations_quantized": false,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.033804271618525186,
+      "logit_rmse": 0.04293398848337309,
+      "logit_max_abs": 0.09912872314453125,
+      "logit_cosine_similarity": 0.9999837701446596,
+      "mean_weight_mae": 0.0017048170396694535,
+      "mean_weight_snr_db": 46.55845411340533,
+      "weight_bits": 8,
+      "weight_bytes": 1299
+    },
+    {
+      "scheme": "int8-full-per-tensor",
+      "bits": 8,
+      "per_channel_weights": false,
+      "activations_quantized": true,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.09466766317685445,
+      "logit_rmse": 0.1163297233952552,
+      "logit_max_abs": 0.29978275299072266,
+      "logit_cosine_similarity": 0.9998835378728206,
+      "mean_weight_mae": 0.0030725367627913633,
+      "mean_weight_snr_db": 42.20008042425527,
+      "weight_bits": 8,
+      "weight_bytes": 1299
+    },
+    {
+      "scheme": "int8-full-per-channel",
+      "bits": 8,
+      "per_channel_weights": true,
+      "activations_quantized": true,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.059224708212746516,
+      "logit_rmse": 0.07370946170145225,
+      "logit_max_abs": 0.20883989334106445,
+      "logit_cosine_similarity": 0.9999516425104569,
+      "mean_weight_mae": 0.0017048170396694535,
+      "mean_weight_snr_db": 46.55845411340533,
+      "weight_bits": 8,
+      "weight_bytes": 1299
+    },
+    {
+      "scheme": "int4-full-per-channel",
+      "bits": 4,
+      "per_channel_weights": true,
+      "activations_quantized": true,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.4372533600363466,
+      "logit_rmse": 0.5870844990487188,
+      "logit_max_abs": 1.527346134185791,
+      "logit_cosine_similarity": 0.9972912305033075,
+      "mean_weight_mae": 0.03119377382431678,
+      "mean_weight_snr_db": 21.21511738636803,
+      "weight_bits": 4,
+      "weight_bytes": 650
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/03-quantization/experiments/int8-ptq/results/figures/accuracy-by-scheme.png",
+    "D:/projects/2026/mica/03-quantization/experiments/int8-ptq/results/figures/logit-mae-by-scheme.png"
+  ],
+  "notes": [
+    "Quantisation is fake quantisation: values are quantised and dequantised before float arithmetic.",
+    "No latency or energy claim is made; this experiment measures numerical behaviour only.",
+    "Activation scales are symmetric per-tensor, derived from a 40-sample calibration subset of the training split.",
+    "Per-channel weight scales are per output channel (axis 0).",
+    "INT4 is exploratory; packing is only reflected in the storage estimate, not in the forward pass.",
+    "Reference model: c8c0bfc2f6c48024... trained on synthetic data."
+  ]
+}

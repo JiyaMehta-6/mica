@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T110621Z-87c3765d",
+  "timestamp_utc": "2026-12-03T11:06:21+00:00",
+  "experiment": {
+    "domain": "03-quantization",
+    "name": "affine-quantization",
+    "title": "Affine quantisation from scratch: INT8 and INT4",
+    "description": "Apply the affine quantisation equation directly to weights and activations; quantify round-trip error and saturation.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "weight_shape": [
+      16,
+      8
+    ],
+    "activation_samples": 512,
+    "outlier_index": [
+      0,
+      0
+    ],
+    "outlier_scale": 12.0
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:06:21+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "int8_symmetric_per_tensor_mae": {
+      "value": 0.0013813328745487738,
+      "unit": "abs",
+      "direction": "lower"
+    },
+    "int8_symmetric_per_tensor_snr_db": {
+      "value": 36.33130045925375,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "int8_asymmetric_per_tensor_mae": {
+      "value": 0.001008944007596811,
+      "unit": "abs",
+      "direction": "lower"
+    },
+    "int8_asymmetric_per_tensor_snr_db": {
+      "value": 39.13451916306497,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "int8_symmetric_per_channel_mae": {
+      "value": 0.0002989826257968058,
+      "unit": "abs",
+      "direction": "lower"
+    },
+    "int8_symmetric_per_channel_snr_db": {
+      "value": 46.67961123234523,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "int4_symmetric_per_channel_mae": {
+      "value": 0.005776817253148315,
+      "unit": "abs",
+      "direction": "lower"
+    },
+    "int4_symmetric_per_channel_snr_db": {
+      "value": 21.14160312417625,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "int8_activation_asymmetric_mae": {
+      "value": 0.013330493064298465,
+      "unit": "abs",
+      "direction": "lower"
+    },
+    "int8_activation_asymmetric_snr_db": {
+      "value": 42.476962120592944,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "int4_activation_symmetric_mae": {
+      "value": 0.38021190773226893,
+      "unit": "abs",
+      "direction": "lower"
+    },
+    "int4_activation_symmetric_snr_db": {
+      "value": 13.333383096831568,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "weight_per_channel_improvement": {
+      "value": 0.7835549770040249,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "all_half_scale_bounds_satisfied": {
+      "value": 1,
+      "unit": "boolean",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "tensor": "weight",
+      "scheme": "int8-symmetric-per-tensor",
+      "bits": 8,
+      "qmin": -127,
+      "qmax": 127,
+      "symmetric": true,
+      "per_channel": false,
+      "scale_count": 1,
+      "scale_min": 0.005995256505130575,
+      "scale_max": 0.005995256505130575,
+      "zero_point": 0,
+      "mae": 0.0013813328745487738,
+      "rmse": 0.0016096072371746815,
+      "max_abs": 0.0029765899533339135,
+      "relative_mae": 0.019381694801671182,
+      "snr_db": 36.33130045925375,
+      "cosine_similarity": 0.9998837080032973,
+      "half_scale_bound_satisfied": true
+    },
+    {
+      "tensor": "weight",
+      "scheme": "int8-asymmetric-per-tensor",
+      "bits": 8,
+      "qmin": -128,
+      "qmax": 127,
+      "symmetric": false,
+      "per_channel": false,
+      "scale_count": 1,
+      "scale_min": 0.003974393046410867,
+      "scale_max": 0.003974393046410867,
+      "zero_point": 64,
+      "mae": 0.001008944007596811,
+      "rmse": 0.0011656253418883076,
+      "max_abs": 0.0019853618148426844,
+      "relative_mae": 0.014156649123119041,
+      "snr_db": 39.13451916306497,
+      "cosine_similarity": 0.9999390999959248,
+      "half_scale_bound_satisfied": true
+    },
+    {
+      "tensor": "weight",
+      "scheme": "int8-symmetric-per-channel",
+      "bits": 8,
+      "qmin": -127,
+      "qmax": 127,
+      "symmetric": true,
+      "per_channel": true,
+      "scale_count": 16,
+      "scale_min": 0.0004535860283521972,
+      "scale_max": 0.005995256505130575,
+      "zero_point": 0,
+      "mae": 0.0002989826257968058,
+      "rmse": 0.0004889949537229223,
+      "max_abs": 0.002893729271917958,
+      "relative_mae": 0.004195071377048691,
+      "snr_db": 46.67961123234523,
+      "cosine_similarity": 0.9999892598299019,
+      "half_scale_bound_satisfied": true
+    },
+    {
+      "tensor": "weight",
+      "scheme": "int4-symmetric-per-channel",
+      "bits": 4,
+      "qmin": -7,
+      "qmax": 7,
+      "symmetric": true,
+      "per_channel": true,
+      "scale_count": 16,
+      "scale_min": 0.008229346514389864,
+      "scale_max": 0.10877108230736901,
+      "zero_point": 0,
+      "mae": 0.005776817253148315,
+      "rmse": 0.00925134299613866,
+      "max_abs": 0.05106357927425722,
+      "relative_mae": 0.08105541465674841,
+      "snr_db": 21.14160312417625,
+      "cosine_similarity": 0.9961483520971014,
+      "half_scale_bound_satisfied": true
+    },
+    {
+      "tensor": "activation",
+      "scheme": "int8-activation-asymmetric",
+      "bits": 8,
+      "qmin": -128,
+      "qmax": 127,
+      "symmetric": false,
+      "per_channel": false,
+      "scale_count": 1,
+      "scale_min": 0.05350335107938632,
+      "scale_max": 0.05350335107938632,
+      "zero_point": -73,
+      "mae": 0.013330493064298465,
+      "rmse": 0.015348363464158382,
+      "max_abs": 0.02669288416957638,
+      "relative_mae": 0.00843267132883239,
+      "snr_db": 42.476962120592944,
+      "cosine_similarity": 0.9999721018433609,
+      "half_scale_bound_satisfied": true
+    },
+    {
+      "tensor": "activation",
+      "scheme": "int4-activation-symmetric",
+      "bits": 4,
+      "qmin": -7,
+      "qmax": 7,
+      "symmetric": true,
+      "per_channel": false,
+      "scale_count": 1,
+      "scale_min": 1.5295962091435729,
+      "scale_max": 1.5295962091435729,
+      "zero_point": 0,
+      "mae": 0.38021190773226893,
+      "rmse": 0.4397856215673805,
+      "max_abs": 0.7647614140761045,
+      "relative_mae": 0.24051638883496176,
+      "snr_db": 13.333383096831568,
+      "cosine_similarity": 0.977840921945112,
+      "half_scale_bound_satisfied": true
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/03-quantization/experiments/affine-quantization/results/figures/int8-weight-error-histogram.png",
+    "D:/projects/2026/mica/03-quantization/experiments/affine-quantization/results/figures/snr-by-scheme.png"
+  ],
+  "notes": [
+    "Affine equation: q = clamp(round_half_away_from_zero(x/s) + z); x_hat = s(q-z).",
+    "Rounding is implemented explicitly; no framework quantiser is used.",
+    "Symmetric weights use qmin=-127 to give a symmetric representable range.",
+    "INT4 is packed only for the storage estimate in the PTQ experiment; this experiment measures numerical error.",
+    "The outlier is synthetic and intentionally stresses per-tensor scaling."
+  ]
+}

@@ -63,6 +63,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Quantization & Numerical Representation",
         "FP32/FP16/INT8/INT4 representations, post-training and "
         "quantization-aware methods, calibration and error analysis.",
+        status="implemented",
     ),
     Domain(
         "04",

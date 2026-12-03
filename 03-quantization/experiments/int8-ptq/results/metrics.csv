@@ -1,0 +1,43 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,fp32_accuracy,1.0,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,fp32_logit_mae,0.0,abs (logit),lower
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,fp32_logit_cosine,1.0,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_tensor_accuracy,1.0,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_tensor_logit_mae,0.07212918798128763,abs (logit),lower
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_tensor_logit_cosine,0.9999368226536083,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_channel_accuracy,1.0,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_channel_logit_mae,0.033804271618525186,abs (logit),lower
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_channel_logit_cosine,0.9999837701446596,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_tensor_accuracy,1.0,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_tensor_logit_mae,0.09466766317685445,abs (logit),lower
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_tensor_logit_cosine,0.9998835378728206,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_channel_accuracy,1.0,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_channel_logit_mae,0.059224708212746516,abs (logit),lower
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_channel_logit_cosine,0.9999516425104569,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int4_full_per_channel_accuracy,1.0,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int4_full_per_channel_logit_mae,0.4372533600363466,abs (logit),lower
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int4_full_per_channel_logit_cosine,0.9972912305033075,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,fp32_reference_accuracy,1.0,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_per_channel_weight_improvement,0.44514348524160624,ratio,higher
+20261203T110635Z-a6eb00c6,2026-12-03T11:06:35+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_accuracy_delta,0.0,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,fp32_accuracy,1.0,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,fp32_logit_mae,0.0,abs (logit),lower
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,fp32_logit_cosine,1.0,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_tensor_accuracy,1.0,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_tensor_logit_mae,0.07212918798128763,abs (logit),lower
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_tensor_logit_cosine,0.9999368226536083,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_channel_accuracy,1.0,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_channel_logit_mae,0.033804271618525186,abs (logit),lower
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_weights_per_channel_logit_cosine,0.9999837701446596,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_tensor_accuracy,1.0,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_tensor_logit_mae,0.09466766317685445,abs (logit),lower
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_tensor_logit_cosine,0.9998835378728206,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_channel_accuracy,1.0,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_channel_logit_mae,0.059224708212746516,abs (logit),lower
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_per_channel_logit_cosine,0.9999516425104569,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int4_full_per_channel_accuracy,1.0,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int4_full_per_channel_logit_mae,0.4372533600363466,abs (logit),lower
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int4_full_per_channel_logit_cosine,0.9972912305033075,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,fp32_reference_accuracy,1.0,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_per_channel_weight_improvement,0.44514348524160624,ratio,higher
+20261203T110724Z-241ebf90,2026-12-03T11:07:24+00:00,03-quantization,int8-ptq,desktop,2026,int8_full_accuracy_delta,0.0,ratio,higher
