@@ -42,7 +42,7 @@ an analysis of the trade-offs involved.
 | 13 | [Power Profiling](13-power-profiling/) | Energy per inference, sleep/wake, duty cycling, battery life | Planned |
 | 14 | [Thermal Characterization](14-thermal-characterization/) | Frequency scaling, throttling, sustained performance | Planned |
 | 15 | [Numerical Correctness](15-numerical-correctness/) | FP32 vs integer parity, accumulation error, saturation | Planned |
-| 16 | [Functional Testing](16-functional-testing/) | Unit/integration tests, golden datasets, regression reports | Planned |
+| 16 | [Functional Testing](16-functional-testing/) | Unit/integration tests, golden datasets, regression reports | Implemented (desktop) |
 | 17 | [Robustness Testing](17-robustness-testing/) | Noise, missing data, OOD inputs, drift, confidence degradation | Planned |
 | 18 | [Stress, Fuzz & Endurance](18-stress-fuzz-endurance/) | Soak tests, fuzzing, leak detection, resource exhaustion | Planned |
 | 19 | [Fault Tolerance](19-fault-tolerance/) | Watchdogs, fault injection, brownout, safe states, recovery time | Planned |

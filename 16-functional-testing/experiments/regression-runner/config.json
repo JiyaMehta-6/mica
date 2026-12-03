@@ -1,0 +1,10 @@
+{
+  "seed": 2026,
+  "samples_per_class": 40,
+  "policy": {
+    "max_accuracy_drop": 0.01,
+    "max_logit_abs_diff": 0.05,
+    "min_prediction_agreement": 0.98,
+    "require_model_checksum_match": true
+  }
+}

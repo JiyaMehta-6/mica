@@ -1,0 +1,14 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,total_cases,34,cases,neutral
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,passed_cases,34,cases,higher
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,failed_cases,0,cases,lower
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,pass_rate,1.0,ratio,higher
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,categories,4,categories,neutral
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,arena_passed,11,cases,higher
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,arena_failed,0,cases,lower
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,datasets_passed,6,cases,higher
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,datasets_failed,0,cases,lower
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,model-golden_passed,6,cases,higher
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,model-golden_failed,0,cases,lower
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,quantization_passed,11,cases,higher
+20261203T112547Z-e9ba8dd7,2026-12-03T11:25:47+00:00,16-functional-testing,boundary-tests,desktop,2026,quantization_failed,0,cases,lower

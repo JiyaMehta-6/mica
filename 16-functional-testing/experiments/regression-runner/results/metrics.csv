@@ -1,0 +1,28 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,baseline_accuracy,0.9583333333333334,ratio,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,candidates_evaluated,7,count,neutral
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,candidates_passed,1,count,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,candidates_failed,6,count,lower
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,max_accuracy_drop_allowed,0.01,ratio,neutral
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,max_logit_diff_allowed,0.05,logit units,neutral
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,min_prediction_agreement_allowed,0.98,ratio,neutral
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,baseline_max_abs_logit_diff,0.0,logit units,lower
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,baseline_passed,1,boolean,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,weights_round_3dp_accuracy,0.9583333333333334,ratio,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,weights_round_3dp_max_abs_logit_diff,0.012644767761230469,logit units,lower
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,weights_round_3dp_passed,0,boolean,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,weights_round_1dp_accuracy,0.95,ratio,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,weights_round_1dp_max_abs_logit_diff,1.1347675323486328,logit units,lower
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,weights_round_1dp_passed,0,boolean,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,weights_int8_accuracy,0.9583333333333334,ratio,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,weights_int8_max_abs_logit_diff,0.22056710720062256,logit units,lower
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,weights_int8_passed,0,boolean,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,input_4bit_accuracy,0.9583333333333334,ratio,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,input_4bit_max_abs_logit_diff,0.33040547370910645,logit units,lower
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,input_4bit_passed,0,boolean,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,one_weight_1e_3_accuracy,0.9583333333333334,ratio,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,one_weight_1e_3_max_abs_logit_diff,0.0017619132995605469,logit units,lower
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,one_weight_1e_3_passed,0,boolean,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,zero_conv2_accuracy,0.3333333333333333,ratio,higher
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,zero_conv2_max_abs_logit_diff,9.235456466674805,logit units,lower
+20261203T112653Z-18ed02c8,2026-12-03T11:26:53+00:00,16-functional-testing,regression-runner,desktop,2026,zero_conv2_passed,0,boolean,higher

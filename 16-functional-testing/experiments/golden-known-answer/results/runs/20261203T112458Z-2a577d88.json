@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T112458Z-2a577d88",
+  "timestamp_utc": "2026-12-03T11:24:58+00:00",
+  "experiment": {
+    "domain": "16-functional-testing",
+    "name": "golden-known-answer",
+    "title": "Golden known-answer test for the reference CNN",
+    "description": "Record deterministic inputs and outputs for the reference model, reload and recompute them, and measure drift-detection sensitivity.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "samples_per_class": 8,
+    "tolerance": 1e-06,
+    "perturbation_deltas": [
+      0.0,
+      1e-08,
+      1e-07,
+      1e-06,
+      1e-05,
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "golden_file": "results/golden/golden-image-tiny-cnn.npz",
+    "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
+    "golden_metadata": {
+      "dataset": "synthetic-images-8x8",
+      "generator": "mica.datasets.make_synthetic_images",
+      "model": "image-tiny-cnn",
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
+      "samples_per_class": 8,
+      "seed": 2026,
+      "tolerance": 1e-06
+    }
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:24:58+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "golden_samples": {
+      "value": 24,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "classes": {
+      "value": 3,
+      "unit": "classes",
+      "direction": "neutral"
+    },
+    "exact_logit_matches": {
+      "value": 1,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "max_recompute_abs_diff": {
+      "value": 0.0,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "prediction_agreement": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "digest_match": {
+      "value": 1,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "tolerance_pass": {
+      "value": 1,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "tamper_detected": {
+      "value": 1,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "smallest_detected_weight_delta": {
+      "value": 1e-06,
+      "unit": "weight units",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "delta": 0.0,
+      "max_abs_logit_diff": 0.0,
+      "changed_predictions": 0,
+      "tolerance_pass": true,
+      "digest_pass": true
+    },
+    {
+      "delta": 1e-08,
+      "max_abs_logit_diff": 0.0,
+      "changed_predictions": 0,
+      "tolerance_pass": true,
+      "digest_pass": true
+    },
+    {
+      "delta": 1e-07,
+      "max_abs_logit_diff": 9.5367431640625e-07,
+      "changed_predictions": 0,
+      "tolerance_pass": true,
+      "digest_pass": false
+    },
+    {
+      "delta": 1e-06,
+      "max_abs_logit_diff": 2.86102294921875e-06,
+      "changed_predictions": 0,
+      "tolerance_pass": false,
+      "digest_pass": false
+    },
+    {
+      "delta": 1e-05,
+      "max_abs_logit_diff": 1.811981201171875e-05,
+      "changed_predictions": 0,
+      "tolerance_pass": false,
+      "digest_pass": false
+    },
+    {
+      "delta": 0.0001,
+      "max_abs_logit_diff": 0.00017023086547851562,
+      "changed_predictions": 0,
+      "tolerance_pass": false,
+      "digest_pass": false
+    },
+    {
+      "delta": 0.001,
+      "max_abs_logit_diff": 0.0017004013061523438,
+      "changed_predictions": 0,
+      "tolerance_pass": false,
+      "digest_pass": false
+    },
+    {
+      "delta": 0.01,
+      "max_abs_logit_diff": 0.019261837005615234,
+      "changed_predictions": 0,
+      "tolerance_pass": false,
+      "digest_pass": false
+    }
+  ],
+  "artifacts": [
+    "D:\\projects\\2026\\mica\\16-functional-testing\\experiments\\golden-known-answer\\results\\golden\\golden-image-tiny-cnn.npz",
+    "D:/projects/2026/mica/16-functional-testing/experiments/golden-known-answer/results/figures/drift-sensitivity.png"
+  ],
+  "notes": [
+    "Desktop software test of the NumPy reference path; not a firmware test and not evidence that a compiled kernel matches bit-for-bit.",
+    "The golden file stores inputs, float32 logits, predictions, labels, the model SHA-256, the dataset generator and the seed.",
+    "The digest is an exact byte-level check and detects any change; the tolerance check is the numerical acceptance criterion.",
+    "Perturbations modify one weight of a copied model; the reported delta is the change applied to that single float32 value before the forward pass.",
+    "Recomputation in the same process is expected to be bit-identical; a different BLAS or kernel order need not be, which is why a documented tolerance exists.",
+    "Reference model SHA-256: c8c0bfc2f6c48024..."
+  ]
+}

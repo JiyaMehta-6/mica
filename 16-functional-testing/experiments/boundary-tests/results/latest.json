@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T112547Z-e9ba8dd7",
+  "timestamp_utc": "2026-12-03T11:25:47+00:00",
+  "experiment": {
+    "domain": "16-functional-testing",
+    "name": "boundary-tests",
+    "title": "Boundary cases for quantisation, arenas, datasets and model I/O",
+    "description": "Run documented edge cases and record the observed exception or value for each, by category.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "alignment": 8
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:25:47+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "total_cases": {
+      "value": 34,
+      "unit": "cases",
+      "direction": "neutral"
+    },
+    "passed_cases": {
+      "value": 34,
+      "unit": "cases",
+      "direction": "higher"
+    },
+    "failed_cases": {
+      "value": 0,
+      "unit": "cases",
+      "direction": "lower"
+    },
+    "pass_rate": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "categories": {
+      "value": 4,
+      "unit": "categories",
+      "direction": "neutral"
+    },
+    "arena_passed": {
+      "value": 11,
+      "unit": "cases",
+      "direction": "higher"
+    },
+    "arena_failed": {
+      "value": 0,
+      "unit": "cases",
+      "direction": "lower"
+    },
+    "datasets_passed": {
+      "value": 6,
+      "unit": "cases",
+      "direction": "higher"
+    },
+    "datasets_failed": {
+      "value": 0,
+      "unit": "cases",
+      "direction": "lower"
+    },
+    "model-golden_passed": {
+      "value": 6,
+      "unit": "cases",
+      "direction": "higher"
+    },
+    "model-golden_failed": {
+      "value": 0,
+      "unit": "cases",
+      "direction": "lower"
+    },
+    "quantization_passed": {
+      "value": 11,
+      "unit": "cases",
+      "direction": "higher"
+    },
+    "quantization_failed": {
+      "value": 0,
+      "unit": "cases",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "category": "quantization",
+      "case": "qmin_not_below_qmax",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "quantization",
+      "case": "zero_scale_rejected",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "quantization",
+      "case": "zero_point_out_of_range",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "quantization",
+      "case": "symmetric_needs_zero_point",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "quantization",
+      "case": "clip_positive_saturation",
+      "expected": "127",
+      "observed": "127",
+      "passed": true
+    },
+    {
+      "category": "quantization",
+      "case": "clip_negative_saturation",
+      "expected": "-128",
+      "observed": "-128",
+      "passed": true
+    },
+    {
+      "category": "quantization",
+      "case": "constant_tensor_scale",
+      "expected": "1.0",
+      "observed": "1.0",
+      "passed": true
+    },
+    {
+      "category": "quantization",
+      "case": "all_zero_symmetric_scale",
+      "expected": "1.0",
+      "observed": "1.0",
+      "passed": true
+    },
+    {
+      "category": "quantization",
+      "case": "per_channel_axis_out_of_range",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "quantization",
+      "case": "roundtrip_within_half_scale",
+      "expected": "True",
+      "observed": "True",
+      "passed": true
+    },
+    {
+      "category": "quantization",
+      "case": "wide_range_uses_int32",
+      "expected": "int32",
+      "observed": "int32",
+      "passed": true
+    },
+    {
+      "category": "arena",
+      "case": "capacity_zero",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "arena",
+      "case": "alignment_zero",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "arena",
+      "case": "unknown_strategy",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "arena",
+      "case": "negative_size",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "arena",
+      "case": "exact_fit_offset",
+      "expected": "0",
+      "observed": "0",
+      "passed": true
+    },
+    {
+      "category": "arena",
+      "case": "over_capacity",
+      "expected": "raises MemoryError",
+      "observed": "MemoryError",
+      "passed": true
+    },
+    {
+      "category": "arena",
+      "case": "duplicate_name",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "arena",
+      "case": "free_unknown",
+      "expected": "raises KeyError",
+      "observed": "KeyError",
+      "passed": true
+    },
+    {
+      "category": "arena",
+      "case": "alignment_rounds_size",
+      "expected": "8",
+      "observed": "8",
+      "passed": true
+    },
+    {
+      "category": "arena",
+      "case": "coalescing_restores_capacity",
+      "expected": "True",
+      "observed": "True",
+      "passed": true
+    },
+    {
+      "category": "arena",
+      "case": "zero_size_allowed_live_bytes",
+      "expected": "0",
+      "observed": "0",
+      "passed": true
+    },
+    {
+      "category": "datasets",
+      "case": "zero_samples_per_class",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "datasets",
+      "case": "image_too_small",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "datasets",
+      "case": "sensor_window_too_small",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "datasets",
+      "case": "split_fraction_zero",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "datasets",
+      "case": "split_mismatched_lengths",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "datasets",
+      "case": "single_class_labels",
+      "expected": "[0]",
+      "observed": "[0]",
+      "passed": true
+    },
+    {
+      "category": "model-golden",
+      "case": "state_dict_missing_key",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "model-golden",
+      "case": "state_dict_wrong_shape",
+      "expected": "raises ValueError",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "category": "model-golden",
+      "case": "probabilities_sum_to_one",
+      "expected": "True",
+      "observed": "True",
+      "passed": true
+    },
+    {
+      "category": "model-golden",
+      "case": "large_input_finite_probabilities",
+      "expected": "True",
+      "observed": "True",
+      "passed": true
+    },
+    {
+      "category": "model-golden",
+      "case": "digest_independent_of_insertion_order",
+      "expected": "True",
+      "observed": "True",
+      "passed": true
+    },
+    {
+      "category": "model-golden",
+      "case": "golden_roundtrip_exact",
+      "expected": "True",
+      "observed": "True",
+      "passed": true
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/16-functional-testing/experiments/boundary-tests/results/figures/boundary-cases-by-category.png"
+  ],
+  "notes": [
+    "Each case executes the real function and compares the observed exception or value with the documented expectation.",
+    "A passed boundary suite is not a correctness proof; it covers documented edges only and does not replace numerical or firmware tests.",
+    "The cases are desktop software behaviour. They do not measure MCU behaviour, timing or compiler output.",
+    "Failure rows are kept in measurements so a changed error path is visible even when the overall pass rate stays high.",
+    "The negative-size arena case motivated an explicit guard in mica.memory; without it a negative request was silently aligned to zero."
+  ]
+}

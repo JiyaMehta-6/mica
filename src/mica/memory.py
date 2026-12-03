@@ -166,6 +166,8 @@ class ArenaAllocator:
     def allocate(self, name: str, size: int) -> Allocation:
         if name in self.allocations:
             raise ValueError(f"allocation {name!r} already live")
+        if size < 0:
+            raise ValueError("allocation size must be >= 0")
         aligned = align_up(size, self.alignment)
         block_index = self._choose_block(aligned)
         if block_index is not None:

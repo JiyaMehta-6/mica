@@ -1,0 +1,10 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T112458Z-2a577d88,2026-12-03T11:24:58+00:00,16-functional-testing,golden-known-answer,desktop,2026,golden_samples,24,samples,neutral
+20261203T112458Z-2a577d88,2026-12-03T11:24:58+00:00,16-functional-testing,golden-known-answer,desktop,2026,classes,3,classes,neutral
+20261203T112458Z-2a577d88,2026-12-03T11:24:58+00:00,16-functional-testing,golden-known-answer,desktop,2026,exact_logit_matches,1,boolean,higher
+20261203T112458Z-2a577d88,2026-12-03T11:24:58+00:00,16-functional-testing,golden-known-answer,desktop,2026,max_recompute_abs_diff,0.0,logit units,lower
+20261203T112458Z-2a577d88,2026-12-03T11:24:58+00:00,16-functional-testing,golden-known-answer,desktop,2026,prediction_agreement,1.0,ratio,higher
+20261203T112458Z-2a577d88,2026-12-03T11:24:58+00:00,16-functional-testing,golden-known-answer,desktop,2026,digest_match,1,boolean,higher
+20261203T112458Z-2a577d88,2026-12-03T11:24:58+00:00,16-functional-testing,golden-known-answer,desktop,2026,tolerance_pass,1,boolean,higher
+20261203T112458Z-2a577d88,2026-12-03T11:24:58+00:00,16-functional-testing,golden-known-answer,desktop,2026,tamper_detected,1,boolean,higher
+20261203T112458Z-2a577d88,2026-12-03T11:24:58+00:00,16-functional-testing,golden-known-answer,desktop,2026,smallest_detected_weight_delta,1e-06,weight units,lower

@@ -1,0 +1,8 @@
+candidate,transform,accuracy,accuracy_drop,prediction_agreement,max_abs_logit_diff,model_checksum_match,passed,failure_reasons
+baseline,none,0.9583333333333334,0.0,1.0,0.0,True,True,
+weights-round-3dp,round weights to 3 decimals,0.9583333333333334,0.0,1.0,0.012644767761230469,False,False,model checksum changed
+weights-round-1dp,round weights to 1 decimal,0.95,0.008333333333333415,0.9916666666666667,1.1347675323486328,False,False,max logit diff 1.1348 > 0.0500; model checksum changed
+weights-int8,symmetric INT8 fake quantisation,0.9583333333333334,0.0,1.0,0.22056710720062256,False,False,max logit diff 0.2206 > 0.0500; model checksum changed
+input-4bit,quantise inputs to 16 levels,0.9583333333333334,0.0,1.0,0.33040547370910645,True,False,max logit diff 0.3304 > 0.0500
+one-weight-1e-3,add 1e-3 to one weight,0.9583333333333334,0.0,1.0,0.0017619132995605469,False,False,model checksum changed
+zero-conv2,zero all conv2 weights and bias,0.3333333333333333,0.625,0.325,9.235456466674805,False,False,accuracy drop 0.6250 > 0.0100; max logit diff 9.2355 > 0.0500; agreement 0.3250 < 0.9800; model checksum changed

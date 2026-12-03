@@ -158,6 +158,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Functional & Regression Testing",
         "Unit/integration tests, known-input/known-output cases, boundary "
         "tests, golden datasets and firmware regression reporting.",
+        status="implemented",
     ),
     Domain(
         "17",

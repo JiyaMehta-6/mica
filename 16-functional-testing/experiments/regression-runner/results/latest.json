@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T112653Z-18ed02c8",
+  "timestamp_utc": "2026-12-03T11:26:53+00:00",
+  "experiment": {
+    "domain": "16-functional-testing",
+    "name": "regression-runner",
+    "title": "Tolerance-based regression runner for model and pipeline changes",
+    "description": "Score real candidate variants against a baseline with accuracy, agreement, logit tolerance and checksum gates; emit a report.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "samples_per_class": 40,
+    "policy": {
+      "max_accuracy_drop": 0.01,
+      "max_logit_abs_diff": 0.05,
+      "min_prediction_agreement": 0.98,
+      "require_model_checksum_match": true
+    },
+    "samples": 120,
+    "noise": 0.5,
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:26:53+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "baseline_accuracy": {
+      "value": 0.9583333333333334,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "candidates_evaluated": {
+      "value": 7,
+      "unit": "count",
+      "direction": "neutral"
+    },
+    "candidates_passed": {
+      "value": 1,
+      "unit": "count",
+      "direction": "higher"
+    },
+    "candidates_failed": {
+      "value": 6,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "max_accuracy_drop_allowed": {
+      "value": 0.01,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "max_logit_diff_allowed": {
+      "value": 0.05,
+      "unit": "logit units",
+      "direction": "neutral"
+    },
+    "min_prediction_agreement_allowed": {
+      "value": 0.98,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "baseline_max_abs_logit_diff": {
+      "value": 0.0,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "baseline_passed": {
+      "value": 1,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "weights_round_3dp_accuracy": {
+      "value": 0.9583333333333334,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "weights_round_3dp_max_abs_logit_diff": {
+      "value": 0.012644767761230469,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "weights_round_3dp_passed": {
+      "value": 0,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "weights_round_1dp_accuracy": {
+      "value": 0.95,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "weights_round_1dp_max_abs_logit_diff": {
+      "value": 1.1347675323486328,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "weights_round_1dp_passed": {
+      "value": 0,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "weights_int8_accuracy": {
+      "value": 0.9583333333333334,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "weights_int8_max_abs_logit_diff": {
+      "value": 0.22056710720062256,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "weights_int8_passed": {
+      "value": 0,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "input_4bit_accuracy": {
+      "value": 0.9583333333333334,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "input_4bit_max_abs_logit_diff": {
+      "value": 0.33040547370910645,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "input_4bit_passed": {
+      "value": 0,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "one_weight_1e_3_accuracy": {
+      "value": 0.9583333333333334,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "one_weight_1e_3_max_abs_logit_diff": {
+      "value": 0.0017619132995605469,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "one_weight_1e_3_passed": {
+      "value": 0,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "zero_conv2_accuracy": {
+      "value": 0.3333333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "zero_conv2_max_abs_logit_diff": {
+      "value": 9.235456466674805,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "zero_conv2_passed": {
+      "value": 0,
+      "unit": "boolean",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "candidate": "baseline",
+      "transform": "none",
+      "accuracy": 0.9583333333333334,
+      "accuracy_drop": 0.0,
+      "prediction_agreement": 1.0,
+      "max_abs_logit_diff": 0.0,
+      "model_checksum_match": true,
+      "passed": true,
+      "failure_reasons": ""
+    },
+    {
+      "candidate": "weights-round-3dp",
+      "transform": "round weights to 3 decimals",
+      "accuracy": 0.9583333333333334,
+      "accuracy_drop": 0.0,
+      "prediction_agreement": 1.0,
+      "max_abs_logit_diff": 0.012644767761230469,
+      "model_checksum_match": false,
+      "passed": false,
+      "failure_reasons": "model checksum changed"
+    },
+    {
+      "candidate": "weights-round-1dp",
+      "transform": "round weights to 1 decimal",
+      "accuracy": 0.95,
+      "accuracy_drop": 0.008333333333333415,
+      "prediction_agreement": 0.9916666666666667,
+      "max_abs_logit_diff": 1.1347675323486328,
+      "model_checksum_match": false,
+      "passed": false,
+      "failure_reasons": "max logit diff 1.1348 > 0.0500; model checksum changed"
+    },
+    {
+      "candidate": "weights-int8",
+      "transform": "symmetric INT8 fake quantisation",
+      "accuracy": 0.9583333333333334,
+      "accuracy_drop": 0.0,
+      "prediction_agreement": 1.0,
+      "max_abs_logit_diff": 0.22056710720062256,
+      "model_checksum_match": false,
+      "passed": false,
+      "failure_reasons": "max logit diff 0.2206 > 0.0500; model checksum changed"
+    },
+    {
+      "candidate": "input-4bit",
+      "transform": "quantise inputs to 16 levels",
+      "accuracy": 0.9583333333333334,
+      "accuracy_drop": 0.0,
+      "prediction_agreement": 1.0,
+      "max_abs_logit_diff": 0.33040547370910645,
+      "model_checksum_match": true,
+      "passed": false,
+      "failure_reasons": "max logit diff 0.3304 > 0.0500"
+    },
+    {
+      "candidate": "one-weight-1e-3",
+      "transform": "add 1e-3 to one weight",
+      "accuracy": 0.9583333333333334,
+      "accuracy_drop": 0.0,
+      "prediction_agreement": 1.0,
+      "max_abs_logit_diff": 0.0017619132995605469,
+      "model_checksum_match": false,
+      "passed": false,
+      "failure_reasons": "model checksum changed"
+    },
+    {
+      "candidate": "zero-conv2",
+      "transform": "zero all conv2 weights and bias",
+      "accuracy": 0.3333333333333333,
+      "accuracy_drop": 0.625,
+      "prediction_agreement": 0.325,
+      "max_abs_logit_diff": 9.235456466674805,
+      "model_checksum_match": false,
+      "passed": false,
+      "failure_reasons": "accuracy drop 0.6250 > 0.0100; max logit diff 9.2355 > 0.0500; agreement 0.3250 < 0.9800; model checksum changed"
+    }
+  ],
+  "artifacts": [
+    "D:\\projects\\2026\\mica\\16-functional-testing\\experiments\\regression-runner\\results\\artifacts\\regression-report.csv",
+    "D:\\projects\\2026\\mica\\16-functional-testing\\experiments\\regression-runner\\results\\artifacts\\regression-report.md",
+    "D:/projects/2026/mica/16-functional-testing/experiments/regression-runner/results/figures/candidate-accuracy.png",
+    "D:/projects/2026/mica/16-functional-testing/experiments/regression-runner/results/figures/logit-deviation.png"
+  ],
+  "notes": [
+    "Desktop software regression on a deterministic synthetic set; not a firmware regression and not an MCU accuracy claim.",
+    "Every candidate is a real transformation of the reference model or inputs; no outputs are fabricated.",
+    "Accuracy alone is insensitive here: every candidate keeps 0.958 accuracy except zero-conv2, yet several change logits far beyond the tolerance.",
+    "The model checksum gate rejects any weight change, including round-3dp and one-weight-1e-3, whose output deviation is below tolerance. Checksums verify artifact identity, not behavioural equivalence.",
+    "The zero-conv2 candidate is deliberately broken to prove the runner detects a real degradation; it is not a plausible deployment candidate.",
+    "A passing candidate does not prove generalisation; it only satisfies the documented gates on this test set.",
+    "Baseline model SHA-256: c8c0bfc2f6c48024..."
+  ]
+}
