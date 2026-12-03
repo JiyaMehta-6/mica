@@ -129,6 +129,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Latency & Throughput Profiling",
         "P50/P90/P99 latency, cold versus steady state, throughput, layer "
         "profiles, worst-case execution and deadline analysis.",
+        status="implemented",
     ),
     Domain(
         "13",

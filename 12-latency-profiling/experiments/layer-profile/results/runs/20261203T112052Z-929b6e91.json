@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T112052Z-929b6e91",
+  "timestamp_utc": "2026-12-03T11:20:52+00:00",
+  "experiment": {
+    "domain": "12-latency-profiling",
+    "name": "layer-profile",
+    "title": "Per-layer latency attribution on the reference CNN",
+    "description": "Time each layer's forward pass, compare its latency share with its MAC share, and expose where host inference time is spent.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "iterations": 300,
+    "warmup": 20,
+    "input_shape": [
+      1,
+      1,
+      8,
+      8
+    ],
+    "total_p50_ms": 0.19063000000000002,
+    "layer_p50_sum_ms": 0.1658,
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:20:52+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "total_p50_ms": {
+      "value": 0.19063000000000002,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "sum_layer_p50_ms": {
+      "value": 0.1658,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "sum_over_total_ratio": {
+      "value": 0.8697476787494097,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "conv1_p50_ms": {
+      "value": 0.0724,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "conv2_p50_ms": {
+      "value": 0.0769,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "conv_latency_share": {
+      "value": 0.9004825090470446,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "conv_mac_share": {
+      "value": 0.997640963966881,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "classifier_p50_ms": {
+      "value": 0.0027,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "conv1_mac_share": {
+      "value": 0.1332161524584856,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "relu_p50_ms": {
+      "value": 0.0036,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "relu_mac_share": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "conv2_mac_share": {
+      "value": 0.8644248115083953,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "global_average_pool_p50_ms": {
+      "value": 0.0065,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "global_average_pool_mac_share": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "classifier_mac_share": {
+      "value": 0.002359036033119016,
+      "unit": "ratio",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "index": 0,
+      "layer": "conv1",
+      "type": "Conv2D",
+      "input_shape": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        8,
+        6,
+        6
+      ],
+      "parameters": 80,
+      "macs": 2880,
+      "mac_share": 0.1332161524584856,
+      "iterations": 300,
+      "mean_ms": 0.07639866666666667,
+      "p50_ms": 0.0724,
+      "p90_ms": 0.0804,
+      "p99_ms": 0.13612799999999997,
+      "cv": 0.16680419266959956,
+      "latency_share": 0.43667068757539207
+    },
+    {
+      "index": 1,
+      "layer": "relu",
+      "type": "ReLU",
+      "input_shape": [
+        1,
+        8,
+        6,
+        6
+      ],
+      "output_shape": [
+        1,
+        8,
+        6,
+        6
+      ],
+      "parameters": 0,
+      "macs": 0,
+      "mac_share": 0.0,
+      "iterations": 300,
+      "mean_ms": 0.004480666666666666,
+      "p50_ms": 0.0037,
+      "p90_ms": 0.0041,
+      "p99_ms": 0.026319999999999982,
+      "cv": 0.842648040344049,
+      "latency_share": 0.022316043425814235
+    },
+    {
+      "index": 2,
+      "layer": "conv2",
+      "type": "Conv2D",
+      "input_shape": [
+        1,
+        8,
+        6,
+        6
+      ],
+      "output_shape": [
+        1,
+        16,
+        4,
+        4
+      ],
+      "parameters": 1168,
+      "macs": 18688,
+      "mac_share": 0.8644248115083953,
+      "iterations": 300,
+      "mean_ms": 0.08084966666666667,
+      "p50_ms": 0.0769,
+      "p90_ms": 0.08832000000000001,
+      "p99_ms": 0.14882799999999988,
+      "cv": 0.17505482950834295,
+      "latency_share": 0.46381182147165256
+    },
+    {
+      "index": 3,
+      "layer": "relu",
+      "type": "ReLU",
+      "input_shape": [
+        1,
+        16,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        16,
+        4,
+        4
+      ],
+      "parameters": 0,
+      "macs": 0,
+      "mac_share": 0.0,
+      "iterations": 300,
+      "mean_ms": 0.0035789999999999997,
+      "p50_ms": 0.0036,
+      "p90_ms": 0.0037,
+      "p99_ms": 0.003900999999999999,
+      "cv": 0.029075086140277186,
+      "latency_share": 0.021712907117008445
+    },
+    {
+      "index": 4,
+      "layer": "global_average_pool",
+      "type": "GlobalAveragePool",
+      "input_shape": [
+        1,
+        16,
+        4,
+        4
+      ],
+      "output_shape": [
+        1,
+        16
+      ],
+      "parameters": 0,
+      "macs": 0,
+      "mac_share": 0.0,
+      "iterations": 300,
+      "mean_ms": 0.006566666666666666,
+      "p50_ms": 0.0065,
+      "p90_ms": 0.0066,
+      "p99_ms": 0.007101,
+      "cv": 0.055578447852158167,
+      "latency_share": 0.039203860072376355
+    },
+    {
+      "index": 5,
+      "layer": "classifier",
+      "type": "Dense",
+      "input_shape": [
+        1,
+        16
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "parameters": 51,
+      "macs": 51,
+      "mac_share": 0.002359036033119016,
+      "iterations": 300,
+      "mean_ms": 0.0027466666666666672,
+      "p50_ms": 0.0027,
+      "p90_ms": 0.0028,
+      "p99_ms": 0.002900999999999999,
+      "cv": 0.02549905934777843,
+      "latency_share": 0.016284680337756333
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/12-latency-profiling/experiments/layer-profile/results/figures/p50-by-layer.png",
+    "D:/projects/2026/mica/12-latency-profiling/experiments/layer-profile/results/figures/latency-vs-mac-share.png"
+  ],
+  "notes": [
+    "Desktop host measurement of each layer in isolation; not microcontroller cycles and not a WCET analysis.",
+    "The sum of per-layer medians exceeds the whole-model median because every layer measurement pays separate Python call and timer overhead.",
+    "layers are timed on the activation produced by the preceding layers, with model weights from the committed reference model.",
+    "ReLU and global average pooling are close to the timing floor; their individual numbers are sensitive to host noise.",
+    "MAC share is exact arithmetic; latency share includes interpreter, allocation and memory-access effects.",
+    "Reference model SHA-256: c8c0bfc2f6c48024..."
+  ]
+}

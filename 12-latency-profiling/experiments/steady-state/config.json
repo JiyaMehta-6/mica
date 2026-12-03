@@ -1,0 +1,7 @@
+{
+  "seed": 2026,
+  "models": ["mlp", "cnn", "depthwise-cnn"],
+  "iterations": 400,
+  "warmup": 50,
+  "inner_loops": 5
+}

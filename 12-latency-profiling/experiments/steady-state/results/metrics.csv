@@ -1,0 +1,29 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,mlp_cold_start_ms,0.058,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,mlp_mean_ms,0.010296449999999999,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,mlp_p50_ms,0.00964,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,mlp_p90_ms,0.010402,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,mlp_p99_ms,0.02284199999999998,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,mlp_std_ms,0.0024895032564066165,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,mlp_cv,0.24178267814699406,ratio,lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,mlp_p99_over_p50,2.369502074688795,ratio,lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,mlp_throughput,97120.85233260009,inferences/s (desktop),higher
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,cnn_cold_start_ms,0.4529,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,cnn_mean_ms,0.2124915,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,cnn_p50_ms,0.19188,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,cnn_p90_ms,0.273984,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,cnn_p99_ms,0.39539899999999994,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,cnn_std_ms,0.04615050290132398,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,cnn_cv,0.2171875246836884,ratio,lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,cnn_p99_over_p50,2.060657702730873,ratio,lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,cnn_throughput,4706.070595765007,inferences/s (desktop),higher
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,depthwise-cnn_cold_start_ms,1.9176,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,depthwise-cnn_mean_ms,0.8740063,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,depthwise-cnn_p50_ms,0.8674200000000001,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,depthwise-cnn_p90_ms,0.98029,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,depthwise-cnn_p99_ms,1.0431987999999999,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,depthwise-cnn_std_ms,0.07747859640288667,ms (desktop),lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,depthwise-cnn_cv,0.08864764064387941,ratio,lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,depthwise-cnn_p99_over_p50,1.2026455465633716,ratio,lower
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,depthwise-cnn_throughput,1144.1565123729656,inferences/s (desktop),higher
+20261203T112042Z-348a9d88,2026-12-03T11:20:42+00:00,12-latency-profiling,steady-state,desktop,2026,timer_overhead_p50,0.0002,ms,lower

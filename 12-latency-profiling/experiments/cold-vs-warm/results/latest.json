@@ -1,0 +1,400 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T112047Z-7d1f9e9c",
+  "timestamp_utc": "2026-12-03T11:20:47+00:00",
+  "experiment": {
+    "domain": "12-latency-profiling",
+    "name": "cold-vs-warm",
+    "title": "Cold-start versus warm inference latency",
+    "description": "Load a fresh reference CNN per trial, time the first forward pass, then compare it with steady-state samples over repeated trials.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "trials": 20,
+    "iterations": 100,
+    "warmup": 20,
+    "input_shape": [
+      1,
+      1,
+      8,
+      8
+    ]
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:20:47+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "trials": {
+      "value": 20,
+      "unit": "count",
+      "direction": "neutral"
+    },
+    "cold_start_median_ms": {
+      "value": 0.25525,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "cold_start_max_ms": {
+      "value": 0.5336,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "warm_p50_median_ms": {
+      "value": 0.191825,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "cold_over_warm_median": {
+      "value": 1.3262182136013165,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "cold_over_warm_max": {
+      "value": 2.77627471383975,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "warm_p50_trial_spread": {
+      "value": 0.00605,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "trial0_cold_over_warm": {
+      "value": 2.77627471383975,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial1_cold_over_warm": {
+      "value": 1.481462541549476,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial2_cold_over_warm": {
+      "value": 1.2992512264394527,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial3_cold_over_warm": {
+      "value": 2.5363729508196724,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial4_cold_over_warm": {
+      "value": 1.291893291893292,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial5_cold_over_warm": {
+      "value": 1.2855280312907431,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial6_cold_over_warm": {
+      "value": 1.5706778770362586,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial7_cold_over_warm": {
+      "value": 1.2947586922677736,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial8_cold_over_warm": {
+      "value": 1.2943327239488116,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial9_cold_over_warm": {
+      "value": 1.3102902374670184,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial10_cold_over_warm": {
+      "value": 1.4992183428869204,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial11_cold_over_warm": {
+      "value": 1.5028750653423941,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial12_cold_over_warm": {
+      "value": 1.286419111918982,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial13_cold_over_warm": {
+      "value": 1.295590920949648,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial14_cold_over_warm": {
+      "value": 1.6032367528060558,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial15_cold_over_warm": {
+      "value": 1.3421461897356144,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial16_cold_over_warm": {
+      "value": 1.3607114831284333,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial17_cold_over_warm": {
+      "value": 1.2952879581151833,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial18_cold_over_warm": {
+      "value": 1.5564724084579682,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "trial19_cold_over_warm": {
+      "value": 1.3089960886571055,
+      "unit": "ratio",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "trial": 0,
+      "cold_start_ms": 0.5336,
+      "warm_p50_ms": 0.1922,
+      "warm_mean_ms": 0.21576199999999995,
+      "warm_p99_ms": 0.4983890000000001,
+      "warm_cv": 0.27833846291383174,
+      "cold_over_warm_p50": 2.77627471383975,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 1,
+      "cold_start_ms": 0.2897,
+      "warm_p50_ms": 0.19555,
+      "warm_mean_ms": 0.23297099999999996,
+      "warm_p99_ms": 0.4875360000000001,
+      "warm_cv": 0.34193263040823485,
+      "cold_over_warm_p50": 1.481462541549476,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 2,
+      "cold_start_ms": 0.2516,
+      "warm_p50_ms": 0.19365,
+      "warm_mean_ms": 0.210417,
+      "warm_p99_ms": 0.3865470000000009,
+      "warm_cv": 0.23702134543353431,
+      "cold_over_warm_p50": 1.2992512264394527,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 3,
+      "cold_start_ms": 0.4951,
+      "warm_p50_ms": 0.19519999999999998,
+      "warm_mean_ms": 0.212529,
+      "warm_p99_ms": 0.31038000000000077,
+      "warm_cv": 0.18283192765565537,
+      "cold_over_warm_p50": 2.5363729508196724,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 4,
+      "cold_start_ms": 0.2494,
+      "warm_p50_ms": 0.19305,
+      "warm_mean_ms": 0.21973099999999995,
+      "warm_p99_ms": 0.42801600000000006,
+      "warm_cv": 0.24887746173981262,
+      "cold_over_warm_p50": 1.291893291893292,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 5,
+      "cold_start_ms": 0.2465,
+      "warm_p50_ms": 0.19175,
+      "warm_mean_ms": 0.197855,
+      "warm_p99_ms": 0.30668900000000004,
+      "warm_cv": 0.10512183162452157,
+      "cold_over_warm_p50": 1.2855280312907431,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 6,
+      "cold_start_ms": 0.2989,
+      "warm_p50_ms": 0.1903,
+      "warm_mean_ms": 0.208389,
+      "warm_p99_ms": 0.3913200000000008,
+      "warm_cv": 0.26013187956264117,
+      "cold_over_warm_p50": 1.5706778770362586,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 7,
+      "cold_start_ms": 0.2495,
+      "warm_p50_ms": 0.1927,
+      "warm_mean_ms": 0.21071100000000004,
+      "warm_p99_ms": 0.4195640000000001,
+      "warm_cv": 0.2405750139754448,
+      "cold_over_warm_p50": 1.2947586922677736,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 8,
+      "cold_start_ms": 0.2478,
+      "warm_p50_ms": 0.19145,
+      "warm_mean_ms": 0.196441,
+      "warm_p99_ms": 0.2731330000000003,
+      "warm_cv": 0.09180605725815524,
+      "cold_over_warm_p50": 1.2943327239488116,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 9,
+      "cold_start_ms": 0.2483,
+      "warm_p50_ms": 0.1895,
+      "warm_mean_ms": 0.19621599999999997,
+      "warm_p99_ms": 0.3090990000000003,
+      "warm_cv": 0.12177755488350116,
+      "cold_over_warm_p50": 1.3102902374670184,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 10,
+      "cold_start_ms": 0.2877,
+      "warm_p50_ms": 0.1919,
+      "warm_mean_ms": 0.198504,
+      "warm_p99_ms": 0.27830800000000017,
+      "warm_cv": 0.09918392401851682,
+      "cold_over_warm_p50": 1.4992183428869204,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 11,
+      "cold_start_ms": 0.2875,
+      "warm_p50_ms": 0.1913,
+      "warm_mean_ms": 0.20868800000000007,
+      "warm_p99_ms": 0.45724000000000015,
+      "warm_cv": 0.23250177582097037,
+      "cold_over_warm_p50": 1.5028750653423941,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 12,
+      "cold_start_ms": 0.2477,
+      "warm_p50_ms": 0.19255,
+      "warm_mean_ms": 0.208109,
+      "warm_p99_ms": 0.39410500000000054,
+      "warm_cv": 0.22275789423753037,
+      "cold_over_warm_p50": 1.286419111918982,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 13,
+      "cold_start_ms": 0.2483,
+      "warm_p50_ms": 0.19165,
+      "warm_mean_ms": 0.20076899999999995,
+      "warm_p99_ms": 0.33761000000000035,
+      "warm_cv": 0.15225436233389153,
+      "cold_over_warm_p50": 1.295590920949648,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 14,
+      "cold_start_ms": 0.3071,
+      "warm_p50_ms": 0.19155,
+      "warm_mean_ms": 0.202219,
+      "warm_p99_ms": 0.379239,
+      "warm_cv": 0.174273778367333,
+      "cold_over_warm_p50": 1.6032367528060558,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 15,
+      "cold_start_ms": 0.2589,
+      "warm_p50_ms": 0.1929,
+      "warm_mean_ms": 0.21146000000000004,
+      "warm_p99_ms": 0.3977710000000004,
+      "warm_cv": 0.22282481436215745,
+      "cold_over_warm_p50": 1.3421461897356144,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 16,
+      "cold_start_ms": 0.2601,
+      "warm_p50_ms": 0.19115,
+      "warm_mean_ms": 0.20268799999999998,
+      "warm_p99_ms": 0.37841800000000037,
+      "warm_cv": 0.2043167662887423,
+      "cold_over_warm_p50": 1.3607114831284333,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 17,
+      "cold_start_ms": 0.2474,
+      "warm_p50_ms": 0.191,
+      "warm_mean_ms": 0.20533900000000002,
+      "warm_p99_ms": 0.3883390000000005,
+      "warm_cv": 0.22150907301930836,
+      "cold_over_warm_p50": 1.2952879581151833,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 18,
+      "cold_start_ms": 0.3018,
+      "warm_p50_ms": 0.1939,
+      "warm_mean_ms": 0.20223899999999997,
+      "warm_p99_ms": 0.29986900000000044,
+      "warm_cv": 0.1314604222167987,
+      "cold_over_warm_p50": 1.5564724084579682,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    },
+    {
+      "trial": 19,
+      "cold_start_ms": 0.251,
+      "warm_p50_ms": 0.19175,
+      "warm_mean_ms": 0.20054499999999997,
+      "warm_p99_ms": 0.29042300000000004,
+      "warm_cv": 0.11794140075656916,
+      "cold_over_warm_p50": 1.3089960886571055,
+      "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/12-latency-profiling/experiments/cold-vs-warm/results/figures/cold-vs-warm-trials.png"
+  ],
+  "notes": [
+    "Desktop host measurement; the reference CNN is reloaded from disk for each trial, but model load time is excluded from the timed call.",
+    "The cold call is the first forward pass after construction; the warm measurement follows a separate warm-up period.",
+    "Cold-start effects include Python object allocation and first-touch NumPy buffers, not flash-cache or instruction-cache behaviour on a microcontroller.",
+    "A high cold/warm ratio is not a WCET result; it describes host start-up, which a firmware deployment may handle during initialisation.",
+    "Trial-to-trial spread is reported because a single cold measurement is dominated by OS scheduling noise.",
+    "Reference model SHA-256: c8c0bfc2f6c48024..."
+  ]
+}

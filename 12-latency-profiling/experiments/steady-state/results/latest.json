@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T112042Z-348a9d88",
+  "timestamp_utc": "2026-12-03T11:20:42+00:00",
+  "experiment": {
+    "domain": "12-latency-profiling",
+    "name": "steady-state",
+    "title": "Steady-state latency distributions on a desktop host",
+    "description": "Measure P50/P90/P99, spread, cold start and throughput for three small models; publish raw samples and label the environment desktop.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "models": [
+      "mlp",
+      "cnn",
+      "depthwise-cnn"
+    ],
+    "iterations": 400,
+    "warmup": 50,
+    "inner_loops": 5,
+    "input_shape": [
+      1,
+      1,
+      8,
+      8
+    ],
+    "timer_overhead_p50_ms": 0.0002
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:20:42+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "mlp_cold_start_ms": {
+      "value": 0.058,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "mlp_mean_ms": {
+      "value": 0.010296449999999999,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "mlp_p50_ms": {
+      "value": 0.00964,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "mlp_p90_ms": {
+      "value": 0.010402,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "mlp_p99_ms": {
+      "value": 0.02284199999999998,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "mlp_std_ms": {
+      "value": 0.0024895032564066165,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "mlp_cv": {
+      "value": 0.24178267814699406,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "mlp_p99_over_p50": {
+      "value": 2.369502074688795,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "mlp_throughput": {
+      "value": 97120.85233260009,
+      "unit": "inferences/s (desktop)",
+      "direction": "higher"
+    },
+    "cnn_cold_start_ms": {
+      "value": 0.4529,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "cnn_mean_ms": {
+      "value": 0.2124915,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "cnn_p50_ms": {
+      "value": 0.19188,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "cnn_p90_ms": {
+      "value": 0.273984,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "cnn_p99_ms": {
+      "value": 0.39539899999999994,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "cnn_std_ms": {
+      "value": 0.04615050290132398,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "cnn_cv": {
+      "value": 0.2171875246836884,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "cnn_p99_over_p50": {
+      "value": 2.060657702730873,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "cnn_throughput": {
+      "value": 4706.070595765007,
+      "unit": "inferences/s (desktop)",
+      "direction": "higher"
+    },
+    "depthwise-cnn_cold_start_ms": {
+      "value": 1.9176,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "depthwise-cnn_mean_ms": {
+      "value": 0.8740063,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "depthwise-cnn_p50_ms": {
+      "value": 0.8674200000000001,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "depthwise-cnn_p90_ms": {
+      "value": 0.98029,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "depthwise-cnn_p99_ms": {
+      "value": 1.0431987999999999,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "depthwise-cnn_std_ms": {
+      "value": 0.07747859640288667,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "depthwise-cnn_cv": {
+      "value": 0.08864764064387941,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "depthwise-cnn_p99_over_p50": {
+      "value": 1.2026455465633716,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "depthwise-cnn_throughput": {
+      "value": 1144.1565123729656,
+      "unit": "inferences/s (desktop)",
+      "direction": "higher"
+    },
+    "timer_overhead_p50": {
+      "value": 0.0002,
+      "unit": "ms",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "model": "mlp",
+      "parameters": 2179,
+      "macs": 2179,
+      "iterations": 400,
+      "warmup": 50,
+      "inner_loops": 5,
+      "cold_start_ms": 0.058,
+      "mean_ms": 0.010296449999999999,
+      "std_ms": 0.0024895032564066165,
+      "cv": 0.24178267814699406,
+      "min_ms": 0.00946,
+      "p50_ms": 0.00964,
+      "p90_ms": 0.010402,
+      "p99_ms": 0.02284199999999998,
+      "max_ms": 0.03094,
+      "throughput_per_s": 97120.85233260009,
+      "timer_overhead_p50_ms": 0.0002
+    },
+    {
+      "model": "cnn",
+      "parameters": 1299,
+      "macs": 21619,
+      "iterations": 400,
+      "warmup": 50,
+      "inner_loops": 5,
+      "cold_start_ms": 0.4529,
+      "mean_ms": 0.2124915,
+      "std_ms": 0.04615050290132398,
+      "cv": 0.2171875246836884,
+      "min_ms": 0.18802,
+      "p50_ms": 0.19188,
+      "p90_ms": 0.273984,
+      "p99_ms": 0.39539899999999994,
+      "max_ms": 0.49972,
+      "throughput_per_s": 4706.070595765007,
+      "timer_overhead_p50_ms": 0.0002
+    },
+    {
+      "model": "depthwise-cnn",
+      "parameters": 355,
+      "macs": 10995,
+      "iterations": 400,
+      "warmup": 50,
+      "inner_loops": 5,
+      "cold_start_ms": 1.9176,
+      "mean_ms": 0.8740063,
+      "std_ms": 0.07747859640288667,
+      "cv": 0.08864764064387941,
+      "min_ms": 0.7834,
+      "p50_ms": 0.8674200000000001,
+      "p90_ms": 0.98029,
+      "p99_ms": 1.0431987999999999,
+      "max_ms": 1.12258,
+      "throughput_per_s": 1144.1565123729656,
+      "timer_overhead_p50_ms": 0.0002
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/12-latency-profiling/experiments/steady-state/results/figures/latency-percentiles.png",
+    "D:/projects/2026/mica/12-latency-profiling/experiments/steady-state/results/figures/p50-by-model.png",
+    "D:/projects/2026/mica/12-latency-profiling/experiments/steady-state/results/figures/cnn-latency-histogram.png"
+  ],
+  "notes": [
+    "Desktop host measurement using time.perf_counter_ns; not microcontroller latency, cycles or WCET.",
+    "Samples are single-sample forwards after warm-up, with inner_loops per timing sample divided out.",
+    "Cold start is one call before the measured warm-up sequence and includes first-use allocation effects.",
+    "Raw per-iteration samples are committed as artifacts/latency-samples.csv.",
+    "P99 from a few hundred host samples is a noisy tail estimate; it is not a worst-case bound.",
+    "Timer-only P50 overhead: 0.000200 ms per timed sample."
+  ]
+}

@@ -111,3 +111,26 @@ def plot_bars(
     ax.set_title(title)
     ax.set_ylabel(ylabel)
     return save_figure(fig, path)
+
+
+def plot_grouped_bars(
+    labels: Sequence[str],
+    series: dict[str, Sequence[float]],
+    path: Path,
+    *,
+    title: str,
+    ylabel: str,
+):
+    """Plot several bar series side by side for each label."""
+    plt = _pyplot()
+    fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    positions = np.arange(len(labels))
+    width = 0.8 / max(1, len(series))
+    for index, (name, values) in enumerate(series.items()):
+        offset = (index - (len(series) - 1) / 2.0) * width
+        ax.bar(positions + offset, values, width, label=name, alpha=0.9)
+    ax.set_xticks(positions, labels, rotation=15, ha="right")
+    ax.set_title(title)
+    ax.set_ylabel(ylabel)
+    ax.legend(frameon=False)
+    return save_figure(fig, path)

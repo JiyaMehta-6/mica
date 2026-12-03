@@ -1,0 +1,28 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trials,20,count,neutral
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,cold_start_median_ms,0.25525,ms (desktop),lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,cold_start_max_ms,0.5336,ms (desktop),lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,warm_p50_median_ms,0.191825,ms (desktop),lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,cold_over_warm_median,1.3262182136013165,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,cold_over_warm_max,2.77627471383975,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,warm_p50_trial_spread,0.00605,ms,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial0_cold_over_warm,2.77627471383975,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial1_cold_over_warm,1.481462541549476,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial2_cold_over_warm,1.2992512264394527,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial3_cold_over_warm,2.5363729508196724,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial4_cold_over_warm,1.291893291893292,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial5_cold_over_warm,1.2855280312907431,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial6_cold_over_warm,1.5706778770362586,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial7_cold_over_warm,1.2947586922677736,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial8_cold_over_warm,1.2943327239488116,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial9_cold_over_warm,1.3102902374670184,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial10_cold_over_warm,1.4992183428869204,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial11_cold_over_warm,1.5028750653423941,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial12_cold_over_warm,1.286419111918982,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial13_cold_over_warm,1.295590920949648,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial14_cold_over_warm,1.6032367528060558,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial15_cold_over_warm,1.3421461897356144,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial16_cold_over_warm,1.3607114831284333,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial17_cold_over_warm,1.2952879581151833,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial18_cold_over_warm,1.5564724084579682,ratio,lower
+20261203T112047Z-7d1f9e9c,2026-12-03T11:20:47+00:00,12-latency-profiling,cold-vs-warm,desktop,2026,trial19_cold_over_warm,1.3089960886571055,ratio,lower

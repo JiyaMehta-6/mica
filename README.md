@@ -38,7 +38,7 @@ an analysis of the trade-offs involved.
 | 09 | [Sensor Acquisition](09-sensor-acquisition/) | ADC sampling, calibration, noise, sampling jitter | Planned |
 | 10 | [Streaming Inference](10-streaming-inference/) | Sliding/tumbling windows, circular buffers, continuous inference | Planned |
 | 11 | [Sensor Fusion](11-sensor-fusion/) | Early/late fusion, complementary and Kalman filters | Planned |
-| 12 | [Latency Profiling](12-latency-profiling/) | P50/P90/P99, cold start, throughput, layer profiles | Planned |
+| 12 | [Latency Profiling](12-latency-profiling/) | P50/P90/P99, cold start, throughput, layer profiles | Implemented (desktop) |
 | 13 | [Power Profiling](13-power-profiling/) | Energy per inference, sleep/wake, duty cycling, battery life | Planned |
 | 14 | [Thermal Characterization](14-thermal-characterization/) | Frequency scaling, throttling, sustained performance | Planned |
 | 15 | [Numerical Correctness](15-numerical-correctness/) | FP32 vs integer parity, accumulation error, saturation | Planned |

@@ -1,0 +1,31 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,total_p50_ms,0.19063000000000002,ms (desktop),lower
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,sum_layer_p50_ms,0.1658,ms (desktop),lower
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,sum_over_total_ratio,0.8697476787494097,ratio,lower
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,conv1_p50_ms,0.0724,ms (desktop),lower
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,conv2_p50_ms,0.0769,ms (desktop),lower
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,conv_latency_share,0.9004825090470446,ratio,lower
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,conv_mac_share,0.997640963966881,ratio,lower
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,classifier_p50_ms,0.0027,ms (desktop),lower
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,conv1_mac_share,0.1332161524584856,ratio,neutral
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,relu_p50_ms,0.0036,ms (desktop),lower
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,relu_mac_share,0.0,ratio,neutral
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,conv2_mac_share,0.8644248115083953,ratio,neutral
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,global_average_pool_p50_ms,0.0065,ms (desktop),lower
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,global_average_pool_mac_share,0.0,ratio,neutral
+20261203T112052Z-929b6e91,2026-12-03T11:20:52+00:00,12-latency-profiling,layer-profile,desktop,2026,classifier_mac_share,0.002359036033119016,ratio,neutral
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,total_p50_ms,0.19284,ms (desktop),lower
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,sum_layer_p50_ms,0.16519999999999999,ms (desktop),lower
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,sum_over_total_ratio,0.8566687409251191,ratio,lower
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,conv1_p50_ms,0.0715,ms (desktop),lower
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,conv2_p50_ms,0.0773,ms (desktop),lower
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,conv_latency_share,0.900726392251816,ratio,lower
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,conv_mac_share,0.997640963966881,ratio,lower
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,classifier_p50_ms,0.0028,ms (desktop),lower
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,conv1_mac_share,0.1332161524584856,ratio,neutral
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,relu_p50_ms,0.0036,ms (desktop),lower
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,relu_mac_share,0.0,ratio,neutral
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,conv2_mac_share,0.8644248115083953,ratio,neutral
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,global_average_pool_p50_ms,0.0064,ms (desktop),lower
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,global_average_pool_mac_share,0.0,ratio,neutral
+20261203T112111Z-7b40bfdd,2026-12-03T11:21:11+00:00,12-latency-profiling,layer-profile,desktop,2026,classifier_mac_share,0.002359036033119016,ratio,neutral

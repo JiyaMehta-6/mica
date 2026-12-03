@@ -1,0 +1,6 @@
+{
+  "seed": 2026,
+  "trials": 20,
+  "iterations": 100,
+  "warmup": 20
+}
