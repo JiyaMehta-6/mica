@@ -1,0 +1,6 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "cases_per_category": 250,
+  "batch_sizes": [1, 2, 4]
+}

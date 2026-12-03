@@ -1,0 +1,31 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T113427Z-ac849b62,2026-12-03T11:34:27+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,iterations_per_mode,800,iterations,neutral
+20261203T113427Z-ac849b62,2026-12-03T11:34:27+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_heap_growth_bytes,1015156,bytes (Python heap),lower
+20261203T113427Z-ac849b62,2026-12-03T11:34:27+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,controlled_leak_growth_bytes,3417873,bytes (Python heap),lower
+20261203T113427Z-ac849b62,2026-12-03T11:34:27+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,controlled_leak_expected_bytes,3276800,bytes,neutral
+20261203T113427Z-ac849b62,2026-12-03T11:34:27+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,leak_recovery_ratio,1.0430520629882813,ratio,higher
+20261203T113427Z-ac849b62,2026-12-03T11:34:27+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,detector_ratio,3.366845095729129,ratio,higher
+20261203T113427Z-ac849b62,2026-12-03T11:34:27+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_digest_mismatches,0,count,lower
+20261203T113427Z-ac849b62,2026-12-03T11:34:27+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_max_output_drift,0.0,logit units,lower
+20261203T113427Z-ac849b62,2026-12-03T11:34:27+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_iteration_p50_ms,0.6804997101426125,ms (desktop),lower
+20261203T113427Z-ac849b62,2026-12-03T11:34:27+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_iteration_p99_ms,1.4188882056623693,ms (desktop),lower
+20261203T113502Z-94b1ad5b,2026-12-03T11:35:02+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,iterations_per_mode,800,iterations,neutral
+20261203T113502Z-94b1ad5b,2026-12-03T11:35:02+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_heap_growth_bytes,1014710,bytes (Python heap),lower
+20261203T113502Z-94b1ad5b,2026-12-03T11:35:02+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,controlled_leak_growth_bytes,3415910,bytes (Python heap),lower
+20261203T113502Z-94b1ad5b,2026-12-03T11:35:02+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,controlled_leak_expected_bytes,3276800,bytes,neutral
+20261203T113502Z-94b1ad5b,2026-12-03T11:35:02+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,leak_recovery_ratio,1.0424530029296875,ratio,higher
+20261203T113502Z-94b1ad5b,2026-12-03T11:35:02+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,detector_ratio,3.366390397256359,ratio,higher
+20261203T113502Z-94b1ad5b,2026-12-03T11:35:02+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_digest_mismatches,0,count,lower
+20261203T113502Z-94b1ad5b,2026-12-03T11:35:02+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_max_output_drift,0.0,logit units,lower
+20261203T113502Z-94b1ad5b,2026-12-03T11:35:02+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_iteration_p50_ms,0.7027997635304928,ms (desktop),lower
+20261203T113502Z-94b1ad5b,2026-12-03T11:35:02+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_iteration_p99_ms,2.8490844555199133,ms (desktop),lower
+20261203T113556Z-fbadd571,2026-12-03T11:35:56+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,iterations_per_mode,800,iterations,neutral
+20261203T113556Z-fbadd571,2026-12-03T11:35:56+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_heap_growth_bytes,65552,bytes (Python heap),lower
+20261203T113556Z-fbadd571,2026-12-03T11:35:56+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,controlled_leak_growth_bytes,3427563,bytes (Python heap),lower
+20261203T113556Z-fbadd571,2026-12-03T11:35:56+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,controlled_leak_expected_bytes,3276800,bytes,neutral
+20261203T113556Z-fbadd571,2026-12-03T11:35:56+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,leak_recovery_ratio,1.0460092163085937,ratio,higher
+20261203T113556Z-fbadd571,2026-12-03T11:35:56+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,detector_ratio,52.287695264827924,ratio,higher
+20261203T113556Z-fbadd571,2026-12-03T11:35:56+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_digest_mismatches,0,count,lower
+20261203T113556Z-fbadd571,2026-12-03T11:35:56+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_max_output_drift,0.0,logit units,lower
+20261203T113556Z-fbadd571,2026-12-03T11:35:56+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_iteration_p50_ms,0.697349663823843,ms (desktop),lower
+20261203T113556Z-fbadd571,2026-12-03T11:35:56+00:00,18-stress-fuzz-endurance,soak-test,desktop,2026,clean_iteration_p99_ms,1.508519416674971,ms (desktop),lower

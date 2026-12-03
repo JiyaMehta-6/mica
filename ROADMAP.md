@@ -32,7 +32,7 @@ Priority domains, implemented as measured desktop experiments with tests.
 | 06 Memory Management | Implemented (desktop estimates/simulations) |
 | 12 Latency & Throughput Profiling | Implemented (desktop) |
 | 16 Functional & Regression Testing | Implemented (desktop) |
-| 18 Stress, Fuzz & Endurance Testing | Planned |
+| 18 Stress, Fuzz & Endurance Testing | Implemented (desktop) |
 
 ## Phase 3 — Embedded integration
 

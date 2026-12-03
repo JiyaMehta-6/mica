@@ -1,0 +1,426 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T113110Z-fed95d17",
+  "timestamp_utc": "2026-12-03T11:31:10+00:00",
+  "experiment": {
+    "domain": "18-stress-fuzz-endurance",
+    "name": "input-fuzzing",
+    "title": "Input fuzzing of the reference CNN",
+    "description": "Run finite, extreme, non-finite and malformed inputs through the reference model; report crashes, non-finite outputs and rejection rates with Wilson intervals.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "model": "image-tiny-cnn",
+    "cases_per_category": 250,
+    "batch_sizes": [
+      1,
+      2,
+      4
+    ],
+    "categories": [
+      "uniform_unit",
+      "normal",
+      "large_magnitude",
+      "extreme_magnitude",
+      "zeros",
+      "ones",
+      "denormal",
+      "near_float32_max",
+      "float16_dtype",
+      "bool_dtype",
+      "empty_batch",
+      "int_dtype",
+      "nan",
+      "positive_inf",
+      "wrong_rank",
+      "wrong_channels"
+    ],
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:31:10+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "total_cases": {
+      "value": 4000,
+      "unit": "cases",
+      "direction": "neutral"
+    },
+    "total_failures": {
+      "value": 500,
+      "unit": "cases",
+      "direction": "lower"
+    },
+    "failure_rate": {
+      "value": 0.125,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "failure_rate_ci_lower": {
+      "value": 0.11510949565044129,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "failure_rate_ci_upper": {
+      "value": 0.1356100868168348,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "finite_cases": {
+      "value": 3000,
+      "unit": "cases",
+      "direction": "neutral"
+    },
+    "finite_failures": {
+      "value": 500,
+      "unit": "cases",
+      "direction": "lower"
+    },
+    "nonfinite_cases": {
+      "value": 500,
+      "unit": "cases",
+      "direction": "neutral"
+    },
+    "nonfinite_exceptions": {
+      "value": 0,
+      "unit": "cases",
+      "direction": "lower"
+    },
+    "malformed_cases": {
+      "value": 500,
+      "unit": "cases",
+      "direction": "neutral"
+    },
+    "malformed_silently_accepted": {
+      "value": 0,
+      "unit": "cases",
+      "direction": "lower"
+    },
+    "uniform_unit_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "normal_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "large_magnitude_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "extreme_magnitude_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "zeros_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "ones_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "denormal_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "near_float32_max_failure_rate": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "float16_dtype_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "bool_dtype_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "empty_batch_failure_rate": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "int_dtype_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "nan_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "positive_inf_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "wrong_rank_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "wrong_channels_failure_rate": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "category": "uniform_unit",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "normal",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "large_magnitude",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "extreme_magnitude",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "zeros",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "ones",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "denormal",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "near_float32_max",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 250,
+      "nonfinite_outputs": 250,
+      "failure_rate": 1.0,
+      "failure_rate_ci_lower": 0.9848667005045553,
+      "failure_rate_ci_upper": 0.9999999999999998,
+      "examples": "non-finite logits for shape (1, 1, 8, 8) | non-finite logits for shape (2, 1, 8, 8) | non-finite logits for shape (4, 1, 8, 8)"
+    },
+    {
+      "category": "float16_dtype",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "bool_dtype",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "empty_batch",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 250,
+      "nonfinite_outputs": 0,
+      "failure_rate": 1.0,
+      "failure_rate_ci_lower": 0.9848667005045553,
+      "failure_rate_ci_upper": 0.9999999999999998,
+      "examples": "unexpected output shape (0, 3) | unexpected output shape (0, 3) | unexpected output shape (0, 3)"
+    },
+    {
+      "category": "int_dtype",
+      "kind": "finite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "nan",
+      "kind": "nonfinite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 250,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "positive_inf",
+      "kind": "nonfinite",
+      "cases": 250,
+      "accepted": 250,
+      "rejected_validation": 0,
+      "failures": 0,
+      "nonfinite_outputs": 250,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "wrong_rank",
+      "kind": "malformed",
+      "cases": 250,
+      "accepted": 0,
+      "rejected_validation": 250,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    },
+    {
+      "category": "wrong_channels",
+      "kind": "malformed",
+      "cases": 250,
+      "accepted": 0,
+      "rejected_validation": 250,
+      "failures": 0,
+      "nonfinite_outputs": 0,
+      "failure_rate": 0.0,
+      "failure_rate_ci_lower": 8.673617379884035e-19,
+      "failure_rate_ci_upper": 0.015133299495444574,
+      "examples": ""
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/18-stress-fuzz-endurance/experiments/input-fuzzing/results/figures/fuzz-results-by-category.png"
+  ],
+  "notes": [
+    "Desktop software fuzzing of the NumPy reference path; it says nothing about a compiled kernel or MCU exception behaviour.",
+    "Finite inputs are expected to produce finite logits of shape (batch, 3); violations count as failures.",
+    "NaN and infinity inputs are expected to propagate non-finite values; only an exception from the arithmetic path counts as a failure for those categories.",
+    "Malformed shapes are expected to raise ValueError or TypeError; silent acceptance counts as a failure.",
+    "Random inputs are seeded and regenerated on every run; the committed result records the seed and the case count.",
+    "The Wilson interval describes uncertainty from the finite number of fuzz cases, not uncertainty about the model's correctness.",
+    "Reference model SHA-256: c8c0bfc2f6c48024..."
+  ]
+}

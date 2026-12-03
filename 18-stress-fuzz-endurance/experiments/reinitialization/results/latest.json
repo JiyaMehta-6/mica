@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T113302Z-0166f1ba",
+  "timestamp_utc": "2026-12-03T11:33:02+00:00",
+  "experiment": {
+    "domain": "18-stress-fuzz-endurance",
+    "name": "reinitialization",
+    "title": "Repeated model re-initialisation: reset and leak checks",
+    "description": "Load, run and destroy the reference model repeatedly; verify identical outputs and track the Python heap across cycles.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "cycles": 200,
+    "warmup_cycles": 10,
+    "model": "image-tiny-cnn",
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:33:02+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "cycles": {
+      "value": 200,
+      "unit": "cycles",
+      "direction": "neutral"
+    },
+    "max_abs_output_diff": {
+      "value": 0.0,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "reset_max_abs_diff": {
+      "value": 0.0,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "mutation_effect": {
+      "value": 0.6729698181152344,
+      "unit": "logit units",
+      "direction": "neutral"
+    },
+    "heap_growth_bytes": {
+      "value": 27645,
+      "unit": "bytes (Python heap)",
+      "direction": "lower"
+    },
+    "heap_growth_per_cycle_bytes": {
+      "value": 145,
+      "unit": "bytes/cycle (Python heap)",
+      "direction": "lower"
+    },
+    "heap_peak_bytes": {
+      "value": 384433,
+      "unit": "bytes (Python heap)",
+      "direction": "lower"
+    },
+    "median_load_ms": {
+      "value": 5.0803497433662415,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "max_load_ms": {
+      "value": 8.899900130927563,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "cycle": 0,
+      "load_ms": 5.600600503385067,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 2424,
+      "heap_peak_bytes": 252145
+    },
+    {
+      "cycle": 10,
+      "load_ms": 5.768300034105778,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 4781,
+      "heap_peak_bytes": 358305
+    },
+    {
+      "cycle": 20,
+      "load_ms": 5.084900185465813,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 6721,
+      "heap_peak_bytes": 359973
+    },
+    {
+      "cycle": 30,
+      "load_ms": 5.088000558316708,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 8553,
+      "heap_peak_bytes": 361733
+    },
+    {
+      "cycle": 40,
+      "load_ms": 5.0185006111860275,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 10207,
+      "heap_peak_bytes": 363291
+    },
+    {
+      "cycle": 50,
+      "load_ms": 5.698200315237045,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 11860,
+      "heap_peak_bytes": 365138
+    },
+    {
+      "cycle": 60,
+      "load_ms": 5.319399759173393,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 13391,
+      "heap_peak_bytes": 366620
+    },
+    {
+      "cycle": 70,
+      "load_ms": 4.831500351428986,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 15255,
+      "heap_peak_bytes": 368435
+    },
+    {
+      "cycle": 80,
+      "load_ms": 5.26219978928566,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 17063,
+      "heap_peak_bytes": 370292
+    },
+    {
+      "cycle": 90,
+      "load_ms": 4.960999824106693,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 18797,
+      "heap_peak_bytes": 371977
+    },
+    {
+      "cycle": 100,
+      "load_ms": 5.140399560332298,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 20320,
+      "heap_peak_bytes": 373500
+    },
+    {
+      "cycle": 110,
+      "load_ms": 5.143499933183193,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 21865,
+      "heap_peak_bytes": 375094
+    },
+    {
+      "cycle": 120,
+      "load_ms": 5.738699808716774,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 23221,
+      "heap_peak_bytes": 376450
+    },
+    {
+      "cycle": 130,
+      "load_ms": 4.8096999526023865,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 24668,
+      "heap_peak_bytes": 377946
+    },
+    {
+      "cycle": 140,
+      "load_ms": 5.231100134551525,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 25818,
+      "heap_peak_bytes": 378998
+    },
+    {
+      "cycle": 150,
+      "load_ms": 5.12080080807209,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 27268,
+      "heap_peak_bytes": 380497
+    },
+    {
+      "cycle": 160,
+      "load_ms": 4.684800282120705,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 28241,
+      "heap_peak_bytes": 381519
+    },
+    {
+      "cycle": 170,
+      "load_ms": 4.96939942240715,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 29229,
+      "heap_peak_bytes": 382409
+    },
+    {
+      "cycle": 180,
+      "load_ms": 4.901899956166744,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 30309,
+      "heap_peak_bytes": 383587
+    },
+    {
+      "cycle": 190,
+      "load_ms": 5.1520997658371925,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 31155,
+      "heap_peak_bytes": 384433
+    },
+    {
+      "cycle": 199,
+      "load_ms": 5.0384001806378365,
+      "max_abs_output_diff": 0.0,
+      "heap_current_bytes": 32242,
+      "heap_peak_bytes": 384433
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/18-stress-fuzz-endurance/experiments/reinitialization/results/figures/heap-across-cycles.png",
+    "D:/projects/2026/mica/18-stress-fuzz-endurance/experiments/reinitialization/results/figures/load-time-across-cycles.png"
+  ],
+  "notes": [
+    "Desktop software test of repeated load/forward/destroy cycles; it is not a firmware init/deinit test.",
+    "tracemalloc covers Python allocations only. Native NumPy buffers, file mappings and allocator arenas may not appear.",
+    "Outputs are compared with the first cycle in the same process; identical values show deterministic reload, not cross-platform equivalence.",
+    "The reset case mutates one weight by 0.5, shows the resulting output change, then reloads and verifies a zero difference from the baseline.",
+    "A small non-zero heap growth over hundreds of cycles is not proof of a leak; it can be allocator behaviour or tracing overhead. A monotonic slope would require investigation.",
+    "Reference model SHA-256: c8c0bfc2f6c48024..."
+  ]
+}

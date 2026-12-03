@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T113201Z-6303d144",
+  "timestamp_utc": "2026-12-03T11:32:01+00:00",
+  "experiment": {
+    "domain": "18-stress-fuzz-endurance",
+    "name": "resource-exhaustion",
+    "title": "Arena and queue exhaustion behaviour",
+    "description": "Allocate until the arena fails, verify recovery after free, and compare drop-oldest, drop-newest and blocking queue policies.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "arena": {
+      "capacities": [
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "block_size": 16,
+      "strategies": [
+        "first-fit",
+        "best-fit"
+      ],
+      "alignment": 8
+    },
+    "queue": {
+      "capacity": 8,
+      "ticks": 200,
+      "producer_per_tick": 4,
+      "consumer_per_tick": 3,
+      "policies": [
+        "drop-oldest",
+        "drop-newest",
+        "block"
+      ]
+    }
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:32:01+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "arena_scenarios": {
+      "value": 10,
+      "unit": "scenarios",
+      "direction": "neutral"
+    },
+    "arena_memory_errors": {
+      "value": 10,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "arena_recovered_after_free": {
+      "value": 10,
+      "unit": "scenarios",
+      "direction": "higher"
+    },
+    "queue_policies": {
+      "value": 3,
+      "unit": "policies",
+      "direction": "neutral"
+    },
+    "arena_64B_first_fit_allocations": {
+      "value": 4,
+      "unit": "count",
+      "direction": "higher"
+    },
+    "arena_64B_best_fit_allocations": {
+      "value": 4,
+      "unit": "count",
+      "direction": "higher"
+    },
+    "arena_128B_first_fit_allocations": {
+      "value": 8,
+      "unit": "count",
+      "direction": "higher"
+    },
+    "arena_128B_best_fit_allocations": {
+      "value": 8,
+      "unit": "count",
+      "direction": "higher"
+    },
+    "arena_256B_first_fit_allocations": {
+      "value": 16,
+      "unit": "count",
+      "direction": "higher"
+    },
+    "arena_256B_best_fit_allocations": {
+      "value": 16,
+      "unit": "count",
+      "direction": "higher"
+    },
+    "arena_512B_first_fit_allocations": {
+      "value": 32,
+      "unit": "count",
+      "direction": "higher"
+    },
+    "arena_512B_best_fit_allocations": {
+      "value": 32,
+      "unit": "count",
+      "direction": "higher"
+    },
+    "arena_1024B_first_fit_allocations": {
+      "value": 64,
+      "unit": "count",
+      "direction": "higher"
+    },
+    "arena_1024B_best_fit_allocations": {
+      "value": 64,
+      "unit": "count",
+      "direction": "higher"
+    },
+    "queue_drop_oldest_delivered": {
+      "value": 600,
+      "unit": "items",
+      "direction": "higher"
+    },
+    "queue_drop_oldest_dropped": {
+      "value": 195,
+      "unit": "items",
+      "direction": "lower"
+    },
+    "queue_drop_oldest_blocked": {
+      "value": 0,
+      "unit": "items",
+      "direction": "lower"
+    },
+    "queue_drop_oldest_max_depth": {
+      "value": 8,
+      "unit": "items",
+      "direction": "lower"
+    },
+    "queue_drop_newest_delivered": {
+      "value": 600,
+      "unit": "items",
+      "direction": "higher"
+    },
+    "queue_drop_newest_dropped": {
+      "value": 195,
+      "unit": "items",
+      "direction": "lower"
+    },
+    "queue_drop_newest_blocked": {
+      "value": 0,
+      "unit": "items",
+      "direction": "lower"
+    },
+    "queue_drop_newest_max_depth": {
+      "value": 8,
+      "unit": "items",
+      "direction": "lower"
+    },
+    "queue_block_delivered": {
+      "value": 600,
+      "unit": "items",
+      "direction": "higher"
+    },
+    "queue_block_dropped": {
+      "value": 0,
+      "unit": "items",
+      "direction": "lower"
+    },
+    "queue_block_blocked": {
+      "value": 195,
+      "unit": "items",
+      "direction": "lower"
+    },
+    "queue_block_max_depth": {
+      "value": 8,
+      "unit": "items",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "component": "arena",
+      "capacity_bytes": 64,
+      "strategy": "first-fit",
+      "block_size_bytes": 16,
+      "allocations_before_failure": 4,
+      "live_bytes_before_free": 64,
+      "high_water_bytes": 64,
+      "failure_count": 1,
+      "recovered_after_free": true,
+      "largest_free_block_bytes": 64
+    },
+    {
+      "component": "arena",
+      "capacity_bytes": 64,
+      "strategy": "best-fit",
+      "block_size_bytes": 16,
+      "allocations_before_failure": 4,
+      "live_bytes_before_free": 64,
+      "high_water_bytes": 64,
+      "failure_count": 1,
+      "recovered_after_free": true,
+      "largest_free_block_bytes": 64
+    },
+    {
+      "component": "arena",
+      "capacity_bytes": 128,
+      "strategy": "first-fit",
+      "block_size_bytes": 16,
+      "allocations_before_failure": 8,
+      "live_bytes_before_free": 128,
+      "high_water_bytes": 128,
+      "failure_count": 1,
+      "recovered_after_free": true,
+      "largest_free_block_bytes": 128
+    },
+    {
+      "component": "arena",
+      "capacity_bytes": 128,
+      "strategy": "best-fit",
+      "block_size_bytes": 16,
+      "allocations_before_failure": 8,
+      "live_bytes_before_free": 128,
+      "high_water_bytes": 128,
+      "failure_count": 1,
+      "recovered_after_free": true,
+      "largest_free_block_bytes": 128
+    },
+    {
+      "component": "arena",
+      "capacity_bytes": 256,
+      "strategy": "first-fit",
+      "block_size_bytes": 16,
+      "allocations_before_failure": 16,
+      "live_bytes_before_free": 256,
+      "high_water_bytes": 256,
+      "failure_count": 1,
+      "recovered_after_free": true,
+      "largest_free_block_bytes": 256
+    },
+    {
+      "component": "arena",
+      "capacity_bytes": 256,
+      "strategy": "best-fit",
+      "block_size_bytes": 16,
+      "allocations_before_failure": 16,
+      "live_bytes_before_free": 256,
+      "high_water_bytes": 256,
+      "failure_count": 1,
+      "recovered_after_free": true,
+      "largest_free_block_bytes": 256
+    },
+    {
+      "component": "arena",
+      "capacity_bytes": 512,
+      "strategy": "first-fit",
+      "block_size_bytes": 16,
+      "allocations_before_failure": 32,
+      "live_bytes_before_free": 512,
+      "high_water_bytes": 512,
+      "failure_count": 1,
+      "recovered_after_free": true,
+      "largest_free_block_bytes": 512
+    },
+    {
+      "component": "arena",
+      "capacity_bytes": 512,
+      "strategy": "best-fit",
+      "block_size_bytes": 16,
+      "allocations_before_failure": 32,
+      "live_bytes_before_free": 512,
+      "high_water_bytes": 512,
+      "failure_count": 1,
+      "recovered_after_free": true,
+      "largest_free_block_bytes": 512
+    },
+    {
+      "component": "arena",
+      "capacity_bytes": 1024,
+      "strategy": "first-fit",
+      "block_size_bytes": 16,
+      "allocations_before_failure": 64,
+      "live_bytes_before_free": 1024,
+      "high_water_bytes": 1024,
+      "failure_count": 1,
+      "recovered_after_free": true,
+      "largest_free_block_bytes": 1024
+    },
+    {
+      "component": "arena",
+      "capacity_bytes": 1024,
+      "strategy": "best-fit",
+      "block_size_bytes": 16,
+      "allocations_before_failure": 64,
+      "live_bytes_before_free": 1024,
+      "high_water_bytes": 1024,
+      "failure_count": 1,
+      "recovered_after_free": true,
+      "largest_free_block_bytes": 1024
+    },
+    {
+      "component": "queue",
+      "capacity_items": 8,
+      "policy": "drop-oldest",
+      "ticks": 200,
+      "produced": 800,
+      "delivered": 600,
+      "dropped": 195,
+      "blocked_productions": 0,
+      "max_depth": 8,
+      "final_depth": 5
+    },
+    {
+      "component": "queue",
+      "capacity_items": 8,
+      "policy": "drop-newest",
+      "ticks": 200,
+      "produced": 800,
+      "delivered": 600,
+      "dropped": 195,
+      "blocked_productions": 0,
+      "max_depth": 8,
+      "final_depth": 5
+    },
+    {
+      "component": "queue",
+      "capacity_items": 8,
+      "policy": "block",
+      "ticks": 200,
+      "produced": 605,
+      "delivered": 600,
+      "dropped": 0,
+      "blocked_productions": 195,
+      "max_depth": 8,
+      "final_depth": 5
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/18-stress-fuzz-endurance/experiments/resource-exhaustion/results/figures/allocations-before-failure.png",
+    "D:/projects/2026/mica/18-stress-fuzz-endurance/experiments/resource-exhaustion/results/figures/queue-policy-outcomes.png"
+  ],
+  "notes": [
+    "Simulation only: the arena models offsets, alignment and coalescing; no target heap or SRAM watermark was measured.",
+    "Every arena scenario is expected to fail eventually; the useful result is that failure is explicit, counted, and does not corrupt the free list.",
+    "Recovery is checked by freeing all successful allocations and requiring one free block equal to the full capacity.",
+    "The queue is an in-memory list with a fixed capacity. 'block' models producer backpressure by not creating excess items; it does not model a real blocking call or scheduler.",
+    "Drop policies discard work silently except for the counter; a real system must decide whether dropping is acceptable for the application.",
+    "Fixed-size allocation makes the arena bound trivial. Mixed-size traces and fragmentation are studied in domain 06."
+  ]
+}

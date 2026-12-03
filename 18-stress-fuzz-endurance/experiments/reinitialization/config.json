@@ -1,0 +1,6 @@
+{
+  "seed": 2026,
+  "cycles": 200,
+  "warmup_cycles": 10,
+  "model": "image-tiny-cnn"
+}

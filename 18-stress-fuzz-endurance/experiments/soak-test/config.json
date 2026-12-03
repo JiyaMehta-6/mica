@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "iterations": 800,
+  "block_size": 50,
+  "n_inputs": 8,
+  "warmup": 20,
+  "leak_buffer_elements": 1024
+}

@@ -173,6 +173,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Stress, Fuzz & Endurance Testing",
         "Soak tests, randomised inputs, protocol fuzzing, leak detection, "
         "resource exhaustion, re-initialisation and failure rates.",
+        status="implemented",
     ),
     Domain(
         "19",

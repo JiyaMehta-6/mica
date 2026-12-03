@@ -1,0 +1,16 @@
+{
+  "seed": 2026,
+  "arena": {
+    "capacities": [64, 128, 256, 512, 1024],
+    "block_size": 16,
+    "strategies": ["first-fit", "best-fit"],
+    "alignment": 8
+  },
+  "queue": {
+    "capacity": 8,
+    "ticks": 200,
+    "producer_per_tick": 4,
+    "consumer_per_tick": 3,
+    "policies": ["drop-oldest", "drop-newest", "block"]
+  }
+}

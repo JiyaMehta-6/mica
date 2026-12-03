@@ -15,6 +15,18 @@ from mica.datasets import (
     train_test_split_arrays,
 )
 from mica.testing import assert_allclose, load_golden, save_golden, sha256_arrays
+from mica.metrics import wilson_interval
+
+
+def test_wilson_interval_stays_in_unit_range_with_zero_failures() -> None:
+    interval = wilson_interval(0, 100)
+    assert interval["rate"] == 0.0
+    assert interval["lower"] == 0.0
+    assert 0.0 < interval["upper"] < 0.05
+    with pytest.raises(ValueError):
+        wilson_interval(0, 0)
+    with pytest.raises(ValueError):
+        wilson_interval(11, 10)
 
 
 def test_latency_summary_ordering() -> None:

@@ -68,3 +68,34 @@ def expected_calibration_error(
         gap = abs(confidence[mask].mean() - correct[mask].mean())
         error += gap * mask.mean()
     return float(error)
+
+
+def wilson_interval(successes: int, total: int, *, z: float = 1.959963984540054) -> dict[str, float]:
+    """Wilson score interval for a binomial proportion.
+
+    The normal approximation is unreliable when the observed rate is close to
+    0 or 1, which is common in fuzz and soak campaigns. The Wilson interval
+    stays inside [0, 1] and behaves sensibly with few failures.
+    """
+    if total <= 0:
+        raise ValueError("total must be > 0")
+    if successes < 0 or successes > total:
+        raise ValueError("successes must lie in [0, total]")
+    proportion = successes / total
+    denominator = 1.0 + z * z / total
+    centre = (proportion + z * z / (2.0 * total)) / denominator
+    half_width = (
+        z
+        * float(
+            np.sqrt(
+                proportion * (1.0 - proportion) / total
+                + z * z / (4.0 * total * total)
+            )
+        )
+        / denominator
+    )
+    return {
+        "rate": float(proportion),
+        "lower": 0.0 if successes == 0 else float(max(0.0, centre - half_width)),
+        "upper": 1.0 if successes == total else float(min(1.0, centre + half_width)),
+    }

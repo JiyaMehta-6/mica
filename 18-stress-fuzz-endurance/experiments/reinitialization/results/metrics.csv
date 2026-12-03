@@ -1,0 +1,19 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T113239Z-5598e665,2026-12-03T11:32:39+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,cycles,200,cycles,neutral
+20261203T113239Z-5598e665,2026-12-03T11:32:39+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,max_abs_output_diff,0.0,logit units,lower
+20261203T113239Z-5598e665,2026-12-03T11:32:39+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,reset_max_abs_diff,0.0,logit units,lower
+20261203T113239Z-5598e665,2026-12-03T11:32:39+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,mutation_effect,0.6729698181152344,logit units,neutral
+20261203T113239Z-5598e665,2026-12-03T11:32:39+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,heap_growth_bytes,10057,bytes (Python heap),lower
+20261203T113239Z-5598e665,2026-12-03T11:32:39+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,heap_growth_per_cycle_bytes,52,bytes/cycle (Python heap),lower
+20261203T113239Z-5598e665,2026-12-03T11:32:39+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,heap_peak_bytes,389596,bytes (Python heap),lower
+20261203T113239Z-5598e665,2026-12-03T11:32:39+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,median_load_ms,5.011549685150385,ms (desktop),lower
+20261203T113239Z-5598e665,2026-12-03T11:32:39+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,max_load_ms,12.170800007879734,ms (desktop),lower
+20261203T113302Z-0166f1ba,2026-12-03T11:33:02+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,cycles,200,cycles,neutral
+20261203T113302Z-0166f1ba,2026-12-03T11:33:02+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,max_abs_output_diff,0.0,logit units,lower
+20261203T113302Z-0166f1ba,2026-12-03T11:33:02+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,reset_max_abs_diff,0.0,logit units,lower
+20261203T113302Z-0166f1ba,2026-12-03T11:33:02+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,mutation_effect,0.6729698181152344,logit units,neutral
+20261203T113302Z-0166f1ba,2026-12-03T11:33:02+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,heap_growth_bytes,27645,bytes (Python heap),lower
+20261203T113302Z-0166f1ba,2026-12-03T11:33:02+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,heap_growth_per_cycle_bytes,145,bytes/cycle (Python heap),lower
+20261203T113302Z-0166f1ba,2026-12-03T11:33:02+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,heap_peak_bytes,384433,bytes (Python heap),lower
+20261203T113302Z-0166f1ba,2026-12-03T11:33:02+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,median_load_ms,5.0803497433662415,ms (desktop),lower
+20261203T113302Z-0166f1ba,2026-12-03T11:33:02+00:00,18-stress-fuzz-endurance,reinitialization,desktop,2026,max_load_ms,8.899900130927563,ms (desktop),lower
