@@ -30,7 +30,7 @@ an analysis of the trade-offs involved.
 | 01 | [Model Architecture](01-model-architecture/) | Lightweight CNNs, depthwise separable convolutions, parameter/MAC accounting | Implemented (desktop) |
 | 02 | [Model Graphs](02-model-graphs/) | ONNX/TFLite inspection, graph visualisation, operator compatibility | Planned |
 | 03 | [Quantization](03-quantization/) | FP32/FP16/INT8/INT4, PTQ, QAT, calibration, error analysis | Implemented (desktop) |
-| 04 | [Model Compression](04-model-compression/) | Structured/unstructured pruning, distillation, weight sharing | Planned |
+| 04 | [Model Compression](04-model-compression/) | Structured/unstructured pruning, distillation, weight sharing | Implemented (desktop) |
 | 05 | [Kernel Optimization](05-kernel-optimization/) | im2col convolution, fixed-point arithmetic, SIMD, operator fusion | Planned |
 | 06 | [Memory Management](06-memory-management/) | SRAM/flash budgets, tensor arenas, fragmentation, OOM handling | Planned |
 | 07 | [Inference Runtime](07-inference-runtime/) | Interpreter lifecycle, operator registration, scheduling, RTOS | Planned |

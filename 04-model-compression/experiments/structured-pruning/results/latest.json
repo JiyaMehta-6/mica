@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T111125Z-00ede5e5",
+  "timestamp_utc": "2026-12-03T11:11:25+00:00",
+  "experiment": {
+    "domain": "04-model-compression",
+    "name": "structured-pruning",
+    "title": "Structured hidden-unit pruning of a small MLP",
+    "description": "Rank hidden units by weight importance, physically remove the weakest units, and measure accuracy, parameters and MACs before and after fine-tuning.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "n_per_class": 80,
+    "test_fraction": 0.25,
+    "train": {
+      "hidden": 64,
+      "epochs": 60,
+      "batch_size": 16,
+      "learning_rate": 0.01
+    },
+    "keep_fractions": [
+      1.0,
+      0.75,
+      0.5,
+      0.375,
+      0.25,
+      0.125,
+      0.0625,
+      0.03125
+    ],
+    "finetune": {
+      "epochs": 20,
+      "batch_size": 16,
+      "learning_rate": 0.005
+    },
+    "hidden": 64,
+    "smallest_model_within_2pct": {
+      "technique": "structured-pruning",
+      "keep_fraction": 0.125,
+      "hidden_units": 8,
+      "parameters": 547,
+      "parameter_reduction_vs_base": 0.8743972445464983,
+      "macs": 547,
+      "mac_reduction_vs_base": 0.8743972445464983,
+      "weight_bytes_fp32": 2188,
+      "accuracy_before_finetune": 0.8333333333333334,
+      "accuracy_after_finetune": 0.9833333333333333,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 0.05623907696281094
+    }
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:11:25+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "baseline_accuracy": {
+      "value": 0.9833333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "baseline_parameters": {
+      "value": 4355,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "baseline_macs": {
+      "value": 4355,
+      "unit": "MACs/inference",
+      "direction": "lower"
+    },
+    "largest_reduction_within_2pct": {
+      "value": 0.8743972445464983,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "keep_100pct_parameters": {
+      "value": 4355,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "keep_100pct_accuracy": {
+      "value": 0.9833333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "keep_75pct_parameters": {
+      "value": 3267,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "keep_75pct_accuracy": {
+      "value": 0.9833333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "keep_50pct_parameters": {
+      "value": 2179,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "keep_50pct_accuracy": {
+      "value": 0.9833333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "keep_38pct_parameters": {
+      "value": 1635,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "keep_38pct_accuracy": {
+      "value": 0.9833333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "keep_25pct_parameters": {
+      "value": 1091,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "keep_25pct_accuracy": {
+      "value": 0.9833333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "keep_12pct_parameters": {
+      "value": 547,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "keep_12pct_accuracy": {
+      "value": 0.9833333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "keep_6pct_parameters": {
+      "value": 275,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "keep_6pct_accuracy": {
+      "value": 0.7,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "keep_3pct_parameters": {
+      "value": 139,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "keep_3pct_accuracy": {
+      "value": 0.5333333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "technique": "structured-pruning",
+      "keep_fraction": 1.0,
+      "hidden_units": 64,
+      "parameters": 4355,
+      "parameter_reduction_vs_base": 0.0,
+      "macs": 4355,
+      "mac_reduction_vs_base": 0.0,
+      "weight_bytes_fp32": 17420,
+      "accuracy_before_finetune": 0.9833333333333333,
+      "accuracy_after_finetune": 0.9833333333333333,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 5.469972492733177e-07
+    },
+    {
+      "technique": "structured-pruning",
+      "keep_fraction": 0.75,
+      "hidden_units": 48,
+      "parameters": 3267,
+      "parameter_reduction_vs_base": 0.24982778415614237,
+      "macs": 3267,
+      "mac_reduction_vs_base": 0.24982778415614237,
+      "weight_bytes_fp32": 13068,
+      "accuracy_before_finetune": 0.9833333333333333,
+      "accuracy_after_finetune": 0.9833333333333333,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 7.941087526811922e-07
+    },
+    {
+      "technique": "structured-pruning",
+      "keep_fraction": 0.5,
+      "hidden_units": 32,
+      "parameters": 2179,
+      "parameter_reduction_vs_base": 0.49965556831228475,
+      "macs": 2179,
+      "mac_reduction_vs_base": 0.49965556831228475,
+      "weight_bytes_fp32": 8716,
+      "accuracy_before_finetune": 0.9833333333333333,
+      "accuracy_after_finetune": 0.9833333333333333,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 3.4626725285609914e-06
+    },
+    {
+      "technique": "structured-pruning",
+      "keep_fraction": 0.375,
+      "hidden_units": 24,
+      "parameters": 1635,
+      "parameter_reduction_vs_base": 0.624569460390356,
+      "macs": 1635,
+      "mac_reduction_vs_base": 0.624569460390356,
+      "weight_bytes_fp32": 6540,
+      "accuracy_before_finetune": 0.9833333333333333,
+      "accuracy_after_finetune": 0.9833333333333333,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 1.2862368142426325e-05
+    },
+    {
+      "technique": "structured-pruning",
+      "keep_fraction": 0.25,
+      "hidden_units": 16,
+      "parameters": 1091,
+      "parameter_reduction_vs_base": 0.7494833524684271,
+      "macs": 1091,
+      "mac_reduction_vs_base": 0.7494833524684271,
+      "weight_bytes_fp32": 4364,
+      "accuracy_before_finetune": 0.9666666666666667,
+      "accuracy_after_finetune": 0.9833333333333333,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 0.0003727313984806339
+    },
+    {
+      "technique": "structured-pruning",
+      "keep_fraction": 0.125,
+      "hidden_units": 8,
+      "parameters": 547,
+      "parameter_reduction_vs_base": 0.8743972445464983,
+      "macs": 547,
+      "mac_reduction_vs_base": 0.8743972445464983,
+      "weight_bytes_fp32": 2188,
+      "accuracy_before_finetune": 0.8333333333333334,
+      "accuracy_after_finetune": 0.9833333333333333,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 0.05623907696281094
+    },
+    {
+      "technique": "structured-pruning",
+      "keep_fraction": 0.0625,
+      "hidden_units": 4,
+      "parameters": 275,
+      "parameter_reduction_vs_base": 0.9368541905855339,
+      "macs": 275,
+      "mac_reduction_vs_base": 0.9368541905855339,
+      "weight_bytes_fp32": 1100,
+      "accuracy_before_finetune": 0.6166666666666667,
+      "accuracy_after_finetune": 0.7,
+      "delta_vs_baseline": -0.2833333333333333,
+      "finetune_final_loss": 0.38919207950433093
+    },
+    {
+      "technique": "structured-pruning",
+      "keep_fraction": 0.03125,
+      "hidden_units": 2,
+      "parameters": 139,
+      "parameter_reduction_vs_base": 0.9680826636050517,
+      "macs": 139,
+      "mac_reduction_vs_base": 0.9680826636050517,
+      "weight_bytes_fp32": 556,
+      "accuracy_before_finetune": 0.3,
+      "accuracy_after_finetune": 0.5333333333333333,
+      "delta_vs_baseline": -0.44999999999999996,
+      "finetune_final_loss": 0.6402133032679558
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/04-model-compression/experiments/structured-pruning/results/figures/accuracy-vs-hidden-units.png"
+  ],
+  "notes": [
+    "Structured pruning removes entire hidden units, so both weight matrices shrink and MACs fall.",
+    "Unit importance is the product of the L2 norm of a unit's incoming weights and the L2 norm of its outgoing column.",
+    "Fine-tuning is short and unmasked because removed units no longer exist in the smaller model.",
+    "Parameter and MAC counts are exact for the resulting shapes; weight bytes assume FP32, not a deployment format.",
+    "The synthetic task is saturated, so the interesting result is the shape/reduction trade-off, not the absolute accuracy.",
+    "Baseline training loss: 0.000153."
+  ]
+}

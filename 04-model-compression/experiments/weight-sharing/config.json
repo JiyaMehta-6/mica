@@ -1,0 +1,11 @@
+{
+  "seed": 2026,
+  "n_per_class": 80,
+  "test_fraction": 0.25,
+  "clusters": [2, 4, 8, 16, 32, 64],
+  "scopes": ["per-layer", "global"],
+  "low_rank": {
+    "layer": "conv2",
+    "ranks": [1, 2, 4, 8, 12, 16]
+  }
+}

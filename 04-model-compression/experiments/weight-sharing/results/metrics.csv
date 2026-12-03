@@ -1,0 +1,103 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,baseline_accuracy,1.0,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_min_clusters_within_2pct,2,clusters,lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_min_clusters_within_2pct,2,clusters,lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_max_break_even_rank,12,rank,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_2_clusters_accuracy,1.0,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_2_clusters_stored_bytes,183,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_4_clusters_accuracy,0.5333333333333333,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_4_clusters_stored_bytes,366,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_8_clusters_accuracy,0.9666666666666667,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_8_clusters_stored_bytes,573,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_16_clusters_accuracy,1.0,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_16_clusters_stored_bytes,828,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_32_clusters_accuracy,1.0,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_32_clusters_stored_bytes,1179,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_64_clusters_accuracy,1.0,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_64_clusters_stored_bytes,1658,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_2_clusters_accuracy,1.0,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_2_clusters_stored_bytes,167,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_4_clusters_accuracy,0.3,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_4_clusters_stored_bytes,334,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_8_clusters_accuracy,0.65,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_8_clusters_stored_bytes,509,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_16_clusters_accuracy,1.0,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_16_clusters_stored_bytes,700,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_32_clusters_accuracy,1.0,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_32_clusters_stored_bytes,923,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_64_clusters_accuracy,1.0,ratio,higher
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,global_64_clusters_stored_bytes,1210,bytes (estimate),lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank1_relative_rmse,0.8091648614744771,ratio,lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank2_relative_rmse,0.5921863814899953,ratio,lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank4_relative_rmse,0.48486510462774735,ratio,lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank8_relative_rmse,0.3325543958992477,ratio,lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank12_relative_rmse,0.19551410870087116,ratio,lower
+20261203T111200Z-b8eced67,2026-12-03T11:12:00+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank16_relative_rmse,4.378556129660648e-15,ratio,lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,baseline_accuracy,1.0,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_min_clusters_within_2pct,2,clusters,lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_min_clusters_within_2pct,2,clusters,lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_max_break_even_rank,12,rank,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_2_clusters_accuracy,1.0,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_2_clusters_stored_bytes,183,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_4_clusters_accuracy,0.5333333333333333,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_4_clusters_stored_bytes,366,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_8_clusters_accuracy,0.95,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_8_clusters_stored_bytes,573,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_16_clusters_accuracy,1.0,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_16_clusters_stored_bytes,828,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_32_clusters_accuracy,1.0,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_32_clusters_stored_bytes,1179,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_64_clusters_accuracy,1.0,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_64_clusters_stored_bytes,1658,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_2_clusters_accuracy,1.0,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_2_clusters_stored_bytes,167,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_4_clusters_accuracy,0.3,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_4_clusters_stored_bytes,334,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_8_clusters_accuracy,0.9833333333333333,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_8_clusters_stored_bytes,509,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_16_clusters_accuracy,1.0,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_16_clusters_stored_bytes,700,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_32_clusters_accuracy,1.0,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_32_clusters_stored_bytes,923,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_64_clusters_accuracy,1.0,ratio,higher
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,global_64_clusters_stored_bytes,1210,bytes (estimate),lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank1_relative_rmse,0.807924606850304,ratio,lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank2_relative_rmse,0.5913122770731759,ratio,lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank4_relative_rmse,0.484276468890338,ratio,lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank8_relative_rmse,0.331944260230999,ratio,lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank12_relative_rmse,0.19585930687895112,ratio,lower
+20261203T111232Z-a4c9cd92,2026-12-03T11:12:32+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank16_relative_rmse,3.4488691788450198e-15,ratio,lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,baseline_accuracy,1.0,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_min_clusters_within_2pct,2,clusters,lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_min_clusters_within_2pct,2,clusters,lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_max_break_even_rank,12,rank,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_2_clusters_accuracy,1.0,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_2_clusters_stored_bytes,183,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_4_clusters_accuracy,0.5333333333333333,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_4_clusters_stored_bytes,366,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_8_clusters_accuracy,0.95,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_8_clusters_stored_bytes,573,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_16_clusters_accuracy,1.0,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_16_clusters_stored_bytes,828,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_32_clusters_accuracy,1.0,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_32_clusters_stored_bytes,1179,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_64_clusters_accuracy,1.0,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,per_layer_64_clusters_stored_bytes,1658,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_2_clusters_accuracy,1.0,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_2_clusters_stored_bytes,167,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_4_clusters_accuracy,0.3,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_4_clusters_stored_bytes,334,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_8_clusters_accuracy,0.9833333333333333,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_8_clusters_stored_bytes,509,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_16_clusters_accuracy,1.0,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_16_clusters_stored_bytes,700,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_32_clusters_accuracy,1.0,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_32_clusters_stored_bytes,923,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_64_clusters_accuracy,1.0,ratio,higher
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,global_64_clusters_stored_bytes,1210,bytes (estimate),lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank1_relative_rmse,0.807924606850304,ratio,lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank2_relative_rmse,0.5913122770731759,ratio,lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank4_relative_rmse,0.484276468890338,ratio,lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank8_relative_rmse,0.331944260230999,ratio,lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank12_relative_rmse,0.19585930687895112,ratio,lower
+20261203T111406Z-cd6601a6,2026-12-03T11:14:06+00:00,04-model-compression,weight-sharing,desktop,2026,low_rank_rank16_relative_rmse,3.4488691788450198e-15,ratio,lower

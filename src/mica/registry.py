@@ -71,6 +71,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Model Compression & Reduction",
         "Structured/unstructured pruning, sparsity, distillation, weight "
         "sharing and low-rank factorisation with accuracy accounting.",
+        status="implemented",
     ),
     Domain(
         "05",

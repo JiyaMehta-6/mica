@@ -1,0 +1,520 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T111200Z-b8eced67",
+  "timestamp_utc": "2026-12-03T11:12:00+00:00",
+  "experiment": {
+    "domain": "04-model-compression",
+    "name": "weight-sharing",
+    "title": "K-means weight sharing and low-rank factorisation",
+    "description": "Cluster weights into small codebooks and factorise a convolution weight matrix with SVD; compare reconstruction error, accuracy and estimated storage.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "n_per_class": 80,
+    "test_fraction": 0.25,
+    "clusters": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "scopes": [
+      "per-layer",
+      "global"
+    ],
+    "low_rank": {
+      "layer": "conv2",
+      "ranks": [
+        1,
+        2,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "total_weights": 1272,
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
+    "sparsity_of_reference": 0.0
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:12:00+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "baseline_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "per_layer_min_clusters_within_2pct": {
+      "value": 2,
+      "unit": "clusters",
+      "direction": "lower"
+    },
+    "global_min_clusters_within_2pct": {
+      "value": 2,
+      "unit": "clusters",
+      "direction": "lower"
+    },
+    "low_rank_max_break_even_rank": {
+      "value": 12,
+      "unit": "rank",
+      "direction": "higher"
+    },
+    "per_layer_2_clusters_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "per_layer_2_clusters_stored_bytes": {
+      "value": 183,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "per_layer_4_clusters_accuracy": {
+      "value": 0.5333333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "per_layer_4_clusters_stored_bytes": {
+      "value": 366,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "per_layer_8_clusters_accuracy": {
+      "value": 0.9666666666666667,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "per_layer_8_clusters_stored_bytes": {
+      "value": 573,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "per_layer_16_clusters_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "per_layer_16_clusters_stored_bytes": {
+      "value": 828,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "per_layer_32_clusters_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "per_layer_32_clusters_stored_bytes": {
+      "value": 1179,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "per_layer_64_clusters_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "per_layer_64_clusters_stored_bytes": {
+      "value": 1658,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "global_2_clusters_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_2_clusters_stored_bytes": {
+      "value": 167,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "global_4_clusters_accuracy": {
+      "value": 0.3,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_4_clusters_stored_bytes": {
+      "value": 334,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "global_8_clusters_accuracy": {
+      "value": 0.65,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_8_clusters_stored_bytes": {
+      "value": 509,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "global_16_clusters_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_16_clusters_stored_bytes": {
+      "value": 700,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "global_32_clusters_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_32_clusters_stored_bytes": {
+      "value": 923,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "global_64_clusters_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_64_clusters_stored_bytes": {
+      "value": 1210,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "low_rank_rank1_relative_rmse": {
+      "value": 0.8091648614744771,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "low_rank_rank2_relative_rmse": {
+      "value": 0.5921863814899953,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "low_rank_rank4_relative_rmse": {
+      "value": 0.48486510462774735,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "low_rank_rank8_relative_rmse": {
+      "value": 0.3325543958992477,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "low_rank_rank12_relative_rmse": {
+      "value": 0.19551410870087116,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "low_rank_rank16_relative_rmse": {
+      "value": 4.378556129660648e-15,
+      "unit": "ratio",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "technique": "weight-sharing",
+      "scope": "per-layer",
+      "clusters": 2,
+      "code_bits_per_weight": 1,
+      "codebook_bytes": 24,
+      "index_bytes": 159,
+      "stored_bytes": 183,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 27.80327868852459,
+      "weight_rmse": 0.22056784958421077,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0
+    },
+    {
+      "technique": "weight-sharing",
+      "scope": "per-layer",
+      "clusters": 4,
+      "code_bits_per_weight": 2,
+      "codebook_bytes": 48,
+      "index_bytes": 318,
+      "stored_bytes": 366,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 13.901639344262295,
+      "weight_rmse": 0.2096273971401214,
+      "test_accuracy": 0.5333333333333333,
+      "accuracy_delta": -0.4666666666666667
+    },
+    {
+      "technique": "weight-sharing",
+      "scope": "per-layer",
+      "clusters": 8,
+      "code_bits_per_weight": 3,
+      "codebook_bytes": 96,
+      "index_bytes": 477,
+      "stored_bytes": 573,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 8.879581151832461,
+      "weight_rmse": 0.13992190283692296,
+      "test_accuracy": 0.9666666666666667,
+      "accuracy_delta": -0.033333333333333326
+    },
+    {
+      "technique": "weight-sharing",
+      "scope": "per-layer",
+      "clusters": 16,
+      "code_bits_per_weight": 4,
+      "codebook_bytes": 192,
+      "index_bytes": 636,
+      "stored_bytes": 828,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 6.144927536231884,
+      "weight_rmse": 0.06522459222504078,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0
+    },
+    {
+      "technique": "weight-sharing",
+      "scope": "per-layer",
+      "clusters": 32,
+      "code_bits_per_weight": 5,
+      "codebook_bytes": 384,
+      "index_bytes": 795,
+      "stored_bytes": 1179,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 4.315521628498728,
+      "weight_rmse": 0.03501088927678673,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0
+    },
+    {
+      "technique": "weight-sharing",
+      "scope": "per-layer",
+      "clusters": 64,
+      "code_bits_per_weight": 6,
+      "codebook_bytes": 704,
+      "index_bytes": 954,
+      "stored_bytes": 1658,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 3.06875753920386,
+      "weight_rmse": 0.017085801305817657,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0
+    },
+    {
+      "technique": "weight-sharing",
+      "scope": "global",
+      "clusters": 2,
+      "code_bits_per_weight": 1,
+      "codebook_bytes": 8,
+      "index_bytes": 159,
+      "stored_bytes": 167,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 30.46706586826347,
+      "weight_rmse": 0.23009206521045464,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0
+    },
+    {
+      "technique": "weight-sharing",
+      "scope": "global",
+      "clusters": 4,
+      "code_bits_per_weight": 2,
+      "codebook_bytes": 16,
+      "index_bytes": 318,
+      "stored_bytes": 334,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 15.233532934131736,
+      "weight_rmse": 0.21462888098570254,
+      "test_accuracy": 0.3,
+      "accuracy_delta": -0.7
+    },
+    {
+      "technique": "weight-sharing",
+      "scope": "global",
+      "clusters": 8,
+      "code_bits_per_weight": 3,
+      "codebook_bytes": 32,
+      "index_bytes": 477,
+      "stored_bytes": 509,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 9.996070726915521,
+      "weight_rmse": 0.1564425547537965,
+      "test_accuracy": 0.65,
+      "accuracy_delta": -0.35
+    },
+    {
+      "technique": "weight-sharing",
+      "scope": "global",
+      "clusters": 16,
+      "code_bits_per_weight": 4,
+      "codebook_bytes": 64,
+      "index_bytes": 636,
+      "stored_bytes": 700,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 7.268571428571429,
+      "weight_rmse": 0.07845580432819965,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0
+    },
+    {
+      "technique": "weight-sharing",
+      "scope": "global",
+      "clusters": 32,
+      "code_bits_per_weight": 5,
+      "codebook_bytes": 128,
+      "index_bytes": 795,
+      "stored_bytes": 923,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 5.512459371614301,
+      "weight_rmse": 0.03850240592429972,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0
+    },
+    {
+      "technique": "weight-sharing",
+      "scope": "global",
+      "clusters": 64,
+      "code_bits_per_weight": 6,
+      "codebook_bytes": 256,
+      "index_bytes": 954,
+      "stored_bytes": 1210,
+      "dense_fp32_bytes": 5088,
+      "dense_int8_bytes": 1272,
+      "compression_ratio_vs_fp32": 4.20495867768595,
+      "weight_rmse": 0.018212227757267618,
+      "test_accuracy": 1.0,
+      "accuracy_delta": 0.0
+    },
+    {
+      "technique": "low-rank",
+      "layer": "conv2",
+      "matrix_shape": [
+        16,
+        72
+      ],
+      "rank": 1,
+      "original_parameters": 1152,
+      "factorized_parameters": 88,
+      "parameter_ratio": 0.0763888888888889,
+      "relative_rmse": 0.8091648614744771,
+      "mae": 0.19161323177183073
+    },
+    {
+      "technique": "low-rank",
+      "layer": "conv2",
+      "matrix_shape": [
+        16,
+        72
+      ],
+      "rank": 2,
+      "original_parameters": 1152,
+      "factorized_parameters": 176,
+      "parameter_ratio": 0.1527777777777778,
+      "relative_rmse": 0.5921863814899953,
+      "mae": 0.1460584539921066
+    },
+    {
+      "technique": "low-rank",
+      "layer": "conv2",
+      "matrix_shape": [
+        16,
+        72
+      ],
+      "rank": 4,
+      "original_parameters": 1152,
+      "factorized_parameters": 352,
+      "parameter_ratio": 0.3055555555555556,
+      "relative_rmse": 0.48486510462774735,
+      "mae": 0.121237843073837
+    },
+    {
+      "technique": "low-rank",
+      "layer": "conv2",
+      "matrix_shape": [
+        16,
+        72
+      ],
+      "rank": 8,
+      "original_parameters": 1152,
+      "factorized_parameters": 704,
+      "parameter_ratio": 0.6111111111111112,
+      "relative_rmse": 0.3325543958992477,
+      "mae": 0.08103393463246022
+    },
+    {
+      "technique": "low-rank",
+      "layer": "conv2",
+      "matrix_shape": [
+        16,
+        72
+      ],
+      "rank": 12,
+      "original_parameters": 1152,
+      "factorized_parameters": 1056,
+      "parameter_ratio": 0.9166666666666666,
+      "relative_rmse": 0.19551410870087116,
+      "mae": 0.04690651718040341
+    },
+    {
+      "technique": "low-rank",
+      "layer": "conv2",
+      "matrix_shape": [
+        16,
+        72
+      ],
+      "rank": 16,
+      "original_parameters": 1152,
+      "factorized_parameters": 1408,
+      "parameter_ratio": 1.2222222222222223,
+      "relative_rmse": 4.378556129660648e-15,
+      "mae": 9.799455927465684e-16
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/04-model-compression/experiments/weight-sharing/results/figures/accuracy-vs-codebook.png",
+    "D:/projects/2026/mica/04-model-compression/experiments/weight-sharing/results/figures/weight-rmse-vs-codebook.png",
+    "D:/projects/2026/mica/04-model-compression/experiments/weight-sharing/results/figures/low-rank-tradeoff.png"
+  ],
+  "notes": [
+    "K-means uses k-means++ seeding and Lloyd iterations; a per-layer codebook is independent per weight tensor, a global codebook is shared by all weights.",
+    "Storage estimates include FP32 codebook entries plus a ceil(log2(k))-bit index per weight. They exclude alignment, headers and kernel lookup overhead.",
+    "Low-rank factorisation is applied to the conv2 weight matrix only; it is a matrix-level study, not a deployed factorised convolution.",
+    "Weight sharing changes weight values but not tensor shapes, so dense MAC count is unchanged.",
+    "The synthetic task is saturated; accuracy is a controlled-task signal, not a generalisation claim.",
+    "Reference model SHA-256: c8c0bfc2f6c48024..."
+  ]
+}

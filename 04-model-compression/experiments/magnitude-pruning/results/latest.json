@@ -1,0 +1,478 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T111054Z-7ebc9f22",
+  "timestamp_utc": "2026-12-03T11:10:54+00:00",
+  "experiment": {
+    "domain": "04-model-compression",
+    "name": "magnitude-pruning",
+    "title": "Unstructured magnitude pruning with masked fine-tuning",
+    "description": "Sweep global and per-layer magnitude pruning of the reference CNN, report zero-shot and fine-tuned accuracy, and compare sparsity with realised sparse storage.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "n_per_class": 80,
+    "test_fraction": 0.25,
+    "sparsities": [
+      0.0,
+      0.25,
+      0.5,
+      0.7,
+      0.8,
+      0.9,
+      0.95,
+      0.98
+    ],
+    "scopes": [
+      "global",
+      "layer"
+    ],
+    "finetune": {
+      "epochs": 10,
+      "batch_size": 16,
+      "learning_rate": 0.005
+    },
+    "baseline_accuracy": 1.0,
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:10:54+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "baseline_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_max_surviving_sparsity": {
+      "value": 0.89937106918239,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "layer_max_surviving_sparsity": {
+      "value": 0.6988993710691824,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "global_0pct_zero_shot_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_0pct_fine_tuned_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_25pct_zero_shot_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_25pct_fine_tuned_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_50pct_zero_shot_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_50pct_fine_tuned_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_70pct_zero_shot_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_70pct_fine_tuned_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_80pct_zero_shot_accuracy": {
+      "value": 0.95,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_80pct_fine_tuned_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_90pct_zero_shot_accuracy": {
+      "value": 0.7,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_90pct_fine_tuned_accuracy": {
+      "value": 0.9833333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_95pct_zero_shot_accuracy": {
+      "value": 0.3,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_95pct_fine_tuned_accuracy": {
+      "value": 0.8333333333333334,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_98pct_zero_shot_accuracy": {
+      "value": 0.3,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "global_98pct_fine_tuned_accuracy": {
+      "value": 0.3,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_0pct_zero_shot_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_0pct_fine_tuned_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_25pct_zero_shot_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_25pct_fine_tuned_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_50pct_zero_shot_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_50pct_fine_tuned_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_70pct_zero_shot_accuracy": {
+      "value": 0.55,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_70pct_fine_tuned_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_80pct_zero_shot_accuracy": {
+      "value": 0.43333333333333335,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_80pct_fine_tuned_accuracy": {
+      "value": 0.8666666666666667,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_90pct_zero_shot_accuracy": {
+      "value": 0.3,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_90pct_fine_tuned_accuracy": {
+      "value": 0.7166666666666667,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_95pct_zero_shot_accuracy": {
+      "value": 0.3,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_95pct_fine_tuned_accuracy": {
+      "value": 0.3,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_98pct_zero_shot_accuracy": {
+      "value": 0.3,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "layer_98pct_fine_tuned_accuracy": {
+      "value": 0.3,
+      "unit": "ratio",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "technique": "unstructured-pruning",
+      "scope": "global",
+      "target_sparsity": 0.0,
+      "achieved_sparsity": 0.0,
+      "threshold": null,
+      "accuracy_zero_shot": 1.0,
+      "accuracy_fine_tuned": 1.0,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 1.9247336465374094e-08,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 6360,
+      "sparse_compression_ratio": 0.2
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "global",
+      "target_sparsity": 0.25,
+      "achieved_sparsity": 0.25,
+      "threshold": 0.08881688117980957,
+      "accuracy_zero_shot": 1.0,
+      "accuracy_fine_tuned": 1.0,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 7.69893649573324e-08,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 4770,
+      "sparse_compression_ratio": 0.26666666666666666
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "global",
+      "target_sparsity": 0.5,
+      "achieved_sparsity": 0.5,
+      "threshold": 0.18371333181858063,
+      "accuracy_zero_shot": 1.0,
+      "accuracy_fine_tuned": 1.0,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 9.474701402704492e-07,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 3180,
+      "sparse_compression_ratio": 0.4
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "global",
+      "target_sparsity": 0.7,
+      "achieved_sparsity": 0.699685534591195,
+      "threshold": 0.29451417922973633,
+      "accuracy_zero_shot": 1.0,
+      "accuracy_fine_tuned": 1.0,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 4.820991337813515e-05,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 1910,
+      "sparse_compression_ratio": 0.6659685863874345
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "global",
+      "target_sparsity": 0.8,
+      "achieved_sparsity": 0.7995283018867925,
+      "threshold": 0.39277929067611694,
+      "accuracy_zero_shot": 0.95,
+      "accuracy_fine_tuned": 1.0,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 0.001052014455732812,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 1275,
+      "sparse_compression_ratio": 0.9976470588235294
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "global",
+      "target_sparsity": 0.9,
+      "achieved_sparsity": 0.89937106918239,
+      "threshold": 0.5504788160324097,
+      "accuracy_zero_shot": 0.7,
+      "accuracy_fine_tuned": 0.9833333333333333,
+      "delta_vs_baseline": -0.01666666666666672,
+      "finetune_final_loss": 0.24841347717059156,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 640,
+      "sparse_compression_ratio": 1.9875
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "global",
+      "target_sparsity": 0.95,
+      "achieved_sparsity": 0.949685534591195,
+      "threshold": 0.7063151597976685,
+      "accuracy_zero_shot": 0.3,
+      "accuracy_fine_tuned": 0.8333333333333334,
+      "delta_vs_baseline": -0.16666666666666663,
+      "finetune_final_loss": 0.5454569359620413,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 320,
+      "sparse_compression_ratio": 3.975
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "global",
+      "target_sparsity": 0.98,
+      "achieved_sparsity": 0.9795597484276729,
+      "threshold": 0.9161595702171326,
+      "accuracy_zero_shot": 0.3,
+      "accuracy_fine_tuned": 0.3,
+      "delta_vs_baseline": -0.7,
+      "finetune_final_loss": 1.0995693306128185,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 130,
+      "sparse_compression_ratio": 9.784615384615385
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "layer",
+      "target_sparsity": 0.0,
+      "achieved_sparsity": 0.0,
+      "threshold": null,
+      "accuracy_zero_shot": 1.0,
+      "accuracy_fine_tuned": 1.0,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 1.9247336465374094e-08,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 6360,
+      "sparse_compression_ratio": 0.2
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "layer",
+      "target_sparsity": 0.25,
+      "achieved_sparsity": 0.25,
+      "threshold": 0.17091402411460876,
+      "accuracy_zero_shot": 1.0,
+      "accuracy_fine_tuned": 1.0,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 1.3969847974711533e-07,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 4770,
+      "sparse_compression_ratio": 0.26666666666666666
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "layer",
+      "target_sparsity": 0.5,
+      "achieved_sparsity": 0.5,
+      "threshold": 0.3116672933101654,
+      "accuracy_zero_shot": 1.0,
+      "accuracy_fine_tuned": 1.0,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 3.827014408367783e-05,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 3180,
+      "sparse_compression_ratio": 0.4
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "layer",
+      "target_sparsity": 0.7,
+      "achieved_sparsity": 0.6988993710691824,
+      "threshold": 0.4702418843905131,
+      "accuracy_zero_shot": 0.55,
+      "accuracy_fine_tuned": 1.0,
+      "delta_vs_baseline": 0.0,
+      "finetune_final_loss": 0.11694846333314975,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 1915,
+      "sparse_compression_ratio": 0.6642297650130549
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "layer",
+      "target_sparsity": 0.8,
+      "achieved_sparsity": 0.7987421383647799,
+      "threshold": 0.5853849550088247,
+      "accuracy_zero_shot": 0.43333333333333335,
+      "accuracy_fine_tuned": 0.8666666666666667,
+      "delta_vs_baseline": -0.1333333333333333,
+      "finetune_final_loss": 0.37333272645870846,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 1280,
+      "sparse_compression_ratio": 0.99375
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "layer",
+      "target_sparsity": 0.9,
+      "achieved_sparsity": 0.8985849056603774,
+      "threshold": 0.7389953235785166,
+      "accuracy_zero_shot": 0.3,
+      "accuracy_fine_tuned": 0.7166666666666667,
+      "delta_vs_baseline": -0.2833333333333333,
+      "finetune_final_loss": 0.8628928661346436,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 645,
+      "sparse_compression_ratio": 1.972093023255814
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "layer",
+      "target_sparsity": 0.95,
+      "achieved_sparsity": 0.9488993710691824,
+      "threshold": 0.8717156847318014,
+      "accuracy_zero_shot": 0.3,
+      "accuracy_fine_tuned": 0.3,
+      "delta_vs_baseline": -0.7,
+      "finetune_final_loss": 1.0991627474625905,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 325,
+      "sparse_compression_ratio": 3.913846153846154
+    },
+    {
+      "technique": "unstructured-pruning",
+      "scope": "layer",
+      "target_sparsity": 0.98,
+      "achieved_sparsity": 0.9787735849056604,
+      "threshold": 1.100456714630127,
+      "accuracy_zero_shot": 0.3,
+      "accuracy_fine_tuned": 0.3,
+      "delta_vs_baseline": -0.7,
+      "finetune_final_loss": 1.0993750194708507,
+      "dense_int8_bytes": 1272,
+      "sparse_int8_index32_bytes": 135,
+      "sparse_compression_ratio": 9.422222222222222
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/04-model-compression/experiments/magnitude-pruning/results/figures/accuracy-vs-sparsity.png"
+  ],
+  "notes": [
+    "Unstructured pruning zeros individual weights; it does not change tensor shapes or dense MAC counts.",
+    "Fine-tuning uses Adam with the pruning mask re-applied after every optimiser step, so removed weights cannot regrow.",
+    "Reported storage is an estimate: a sparse format storing an 8-bit value plus a 32-bit index per nonzero. It ignores block/index compression and kernel overhead.",
+    "Random or magnitude sparsity does not by itself accelerate a dense kernel; a sparse kernel or hardware zero-skip is required.",
+    "The task is the saturated synthetic 8x8 classification problem; accuracy is not a general vision claim.",
+    "Reference model SHA-256: c8c0bfc2f6c48024..."
+  ]
+}

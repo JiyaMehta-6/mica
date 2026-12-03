@@ -83,6 +83,7 @@ def train(
     seed: int = 42,
     x_val: np.ndarray | None = None,
     y_val: np.ndarray | None = None,
+    masks: dict[int, np.ndarray] | None = None,
     verbose: bool = False,
 ) -> dict[str, Any]:
     """Train a model with Adam and return loss/accuracy history.
@@ -90,6 +91,11 @@ def train(
     The loop is deterministic for a given seed, data and initial parameters.
     Validation is optional; when supplied, accuracy is evaluated after each
     epoch without updating parameters.
+
+    ``masks`` maps a layer index to a boolean array with the same shape as that
+    layer's ``weight``. When supplied, the mask is re-applied after every
+    optimiser step, which is the correct way to fine-tune a pruned model
+    without letting the optimiser regrow removed weights.
     """
     if len(x_train) != len(y_train):
         raise ValueError("x_train and y_train must have the same length")
@@ -113,6 +119,10 @@ def train(
             loss, gradient = cross_entropy(logits, y_train[indices])
             model.backward(gradient)
             optimizer.update(model.parameters, model.gradients)
+            if masks:
+                for layer_index, mask in masks.items():
+                    layer = model.layers[layer_index]
+                    layer.params["weight"] = layer.params["weight"] * mask
             epoch_losses.append(loss)
 
         history["loss"].append(float(np.mean(epoch_losses)))

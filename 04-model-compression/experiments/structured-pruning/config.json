@@ -1,0 +1,17 @@
+{
+  "seed": 2026,
+  "n_per_class": 80,
+  "test_fraction": 0.25,
+  "train": {
+    "hidden": 64,
+    "epochs": 60,
+    "batch_size": 16,
+    "learning_rate": 0.01
+  },
+  "keep_fractions": [1.0, 0.75, 0.5, 0.375, 0.25, 0.125, 0.0625, 0.03125],
+  "finetune": {
+    "epochs": 20,
+    "batch_size": 16,
+    "learning_rate": 0.005
+  }
+}
