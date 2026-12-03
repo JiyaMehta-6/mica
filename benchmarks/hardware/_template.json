@@ -1,0 +1,32 @@
+{
+  "profile_schema_version": "1.0",
+  "name": "<board or host name>",
+  "kind": "hardware",
+  "board": null,
+  "silicon": null,
+  "processor_core": null,
+  "clock_hz": null,
+  "sram_bytes": null,
+  "flash_bytes": null,
+  "fpu": null,
+  "operating_voltage_v": null,
+  "framework": null,
+  "framework_version": null,
+  "compiler": null,
+  "compiler_version": null,
+  "optimization_flags": null,
+  "debug_probe": null,
+  "power_measurement": {
+    "method": null,
+    "instrument": null,
+    "shunt_ohm": null,
+    "sample_rate_hz": null
+  },
+  "timing_measurement": {
+    "method": null,
+    "resolution_ns": null
+  },
+  "notes": [
+    "Template only. Replace nulls with sourced values and record how each value was obtained."
+  ]
+}

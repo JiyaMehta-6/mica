@@ -1,0 +1,33 @@
+{
+  "profile_schema_version": "1.0",
+  "name": "MICA development host (fill in before publishing measurements)",
+  "kind": "desktop",
+  "board": null,
+  "silicon": null,
+  "processor_core": null,
+  "clock_hz": null,
+  "sram_bytes": null,
+  "flash_bytes": null,
+  "fpu": null,
+  "operating_voltage_v": null,
+  "framework": "Python / NumPy",
+  "framework_version": null,
+  "compiler": "CPython",
+  "compiler_version": null,
+  "optimization_flags": null,
+  "debug_probe": null,
+  "power_measurement": {
+    "method": null,
+    "instrument": null,
+    "shunt_ohm": null,
+    "sample_rate_hz": null
+  },
+  "timing_measurement": {
+    "method": "time.perf_counter_ns",
+    "resolution_ns": null
+  },
+  "notes": [
+    "Template for a desktop reference machine. Desktop results are not microcontroller measurements.",
+    "Populate processor, clock and power-plan fields when publishing timing comparisons."
+  ]
+}

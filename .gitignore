@@ -1,0 +1,50 @@
+# Python-generated files
+__pycache__/
+*.py[cod]
+*.pyo
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+
+# Virtual environments (the user's existing environment is not tracked)
+.venv/
+venv/
+
+# Test and tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local generated artifacts that are large or machine-specific
+*.tmp
+*.log
+benchmarks/raw-results/local/
+**/results/artifacts/*.bin
+**/results/artifacts/*.tflite
+**/results/artifacts/*.onnx
+
+# Compiled firmware output
+*.elf
+*.hex
+*.bin
+*.map
+.pio/
+build/
+sdkconfig
+sdkconfig.old
+
+# Keep small, deliberate golden files and published result documents.
+!**/golden/**
+!**/results/latest.json
+!**/results/runs/*.json
+!**/results/metrics.csv

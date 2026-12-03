@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mica.dev/schemas/result-1.0.json",
+  "title": "MICA experiment result",
+  "description": "A single MICA experiment run. Measurement kind is explicit; desktop, simulated-hardware and hardware results are not interchangeable.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "timestamp_utc",
+    "experiment",
+    "seed",
+    "config",
+    "environment",
+    "metrics",
+    "measurements",
+    "artifacts",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "timestamp_utc": {"type": "string", "format": "date-time"},
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "name", "title", "description", "kind"],
+      "properties": {
+        "domain": {"type": "string", "pattern": "^[0-9]{2}-[a-z0-9-]+$"},
+        "name": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 1},
+        "description": {"type": "string"},
+        "kind": {
+          "enum": ["desktop", "simulated-hardware", "hardware"],
+          "description": "Measurement class. Desktop results must never be presented as microcontroller results."
+        }
+      }
+    },
+    "seed": {"type": ["integer", "null"], "minimum": 0},
+    "config": {"type": "object"},
+    "environment": {
+      "type": "object",
+      "required": ["kind", "captured_at_utc", "platform", "python_version", "packages"],
+      "properties": {
+        "kind": {"enum": ["desktop", "simulated-hardware", "hardware"]},
+        "captured_at_utc": {"type": "string", "format": "date-time"},
+        "platform": {"type": "string"},
+        "python_version": {"type": "string"},
+        "python_executable": {"type": "string"},
+        "processor": {"type": "string"},
+        "cpu_count": {"type": ["integer", "null"]},
+        "packages": {
+          "type": "object",
+          "additionalProperties": {"type": ["string", "null"]}
+        },
+        "interpretation": {"type": "string"},
+        "board": {"type": "string"},
+        "clock_hz": {"type": ["integer", "number"]},
+        "framework": {"type": "string"},
+        "compiler": {"type": "string"},
+        "optimization": {"type": "string"},
+        "input_shape": {"type": "array"},
+        "iterations": {"type": "integer", "minimum": 1},
+        "measurement_method": {"type": "string"}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value", "unit", "direction"],
+        "properties": {
+          "value": {"type": ["number", "integer", "string", "boolean", "array", "object", "null"]},
+          "unit": {"type": "string"},
+          "direction": {"enum": ["higher", "lower", "neutral"]}
+        }
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "items": {"type": "object"}
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "notes": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"experiment": {"properties": {"kind": {"const": "hardware"}}}}},
+      "then": {
+        "properties": {
+          "environment": {
+            "required": [
+              "board",
+              "processor",
+              "clock_hz",
+              "framework",
+              "compiler",
+              "optimization",
+              "input_shape",
+              "iterations",
+              "measurement_method"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

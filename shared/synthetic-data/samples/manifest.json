@@ -1,0 +1,62 @@
+{
+  "generator": "shared/synthetic-data/generate_samples.py",
+  "mica_seed_base": 2026,
+  "note": "Controlled synthetic probes, not representative field data. See shared/synthetic-data/README.md.",
+  "datasets": {
+    "synthetic-images": {
+      "path": "shared/synthetic-data/samples/synthetic-images.npz",
+      "features_shape": [
+        90,
+        8,
+        8
+      ],
+      "features_dtype": "float32",
+      "labels_shape": [
+        90
+      ],
+      "class_counts": {
+        "0": 30,
+        "1": 30,
+        "2": 30
+      },
+      "features_sha256": "b7d39b0084b940a61d96316bdfbb1f1dcf064efc0cf1a663c2f6a81b6180ed63",
+      "labels_sha256": "e5378badf63a30c56759e3335a2821729bf71a58ff64aecc3622bee285ba8c20"
+    },
+    "sensor-windows": {
+      "path": "shared/synthetic-data/samples/sensor-windows.npz",
+      "features_shape": [
+        60,
+        64,
+        3
+      ],
+      "features_dtype": "float32",
+      "labels_shape": [
+        60
+      ],
+      "class_counts": {
+        "0": 40,
+        "1": 20
+      },
+      "features_sha256": "14a1d3a973c609c2cb675883ffad6700f0ac5c5e09e98afe25a59abac8b04853",
+      "labels_sha256": "07417a9b0e006597909a0faf6a788ed6b24a1b72b40d54d5ed6e4f9dac77d226"
+    },
+    "tone-clips": {
+      "path": "shared/synthetic-data/samples/tone-clips.npz",
+      "features_shape": [
+        24,
+        1000
+      ],
+      "features_dtype": "float32",
+      "labels_shape": [
+        24
+      ],
+      "class_counts": {
+        "0": 8,
+        "1": 8,
+        "2": 8
+      },
+      "features_sha256": "a5a29641bf5b47346bd5ae286fc001a85cb67ee60c94f97c7f907c223fe868c6",
+      "labels_sha256": "f982ec703e22985986071535009ec77ad0fe39534ecdf1f1504306d2525e234c"
+    }
+  }
+}

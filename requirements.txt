@@ -1,0 +1,8 @@
+# MICA core runtime dependencies (Python 3.14).
+# Pinned to versions verified against the project's existing .venv.
+# Optional groups: requirements-optional.txt, requirements-dev.txt.
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+scipy==1.18.1
+scikit-learn==1.9.1

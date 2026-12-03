@@ -1,0 +1,94 @@
+# MICA Roadmap
+
+The roadmap tracks implementation, not aspiration. A domain moves to
+**Implemented** only when its experiments, tests, results and documentation are
+committed. **Hardware validated** requires a physical board, recorded clock and
+toolchain, and a measurement method.
+
+Status legend: **Planned** · **In progress** · **Implemented** · **Hardware validated**
+
+## Phase 1 — Foundation
+
+| Item | Status |
+|---|---|
+| Repository structure and conventions | Implemented |
+| Existing virtual environment detection (`mica doctor`) | Implemented |
+| Result schema and environment capture | Implemented |
+| Deterministic synthetic data generators | Implemented |
+| Timing and statistical utilities | Implemented |
+| Experiment lifecycle and CLI discovery | Implemented |
+| Core documentation and contribution standards | Implemented |
+| Automated foundation tests | Implemented |
+
+## Phase 2 — First functional release
+
+Priority domains, implemented as measured desktop experiments with tests.
+
+| Domain | Status |
+|---|---|
+| 01 Model Architecture & Design | Planned |
+| 03 Quantization & Numerical Representation | Planned |
+| 04 Model Compression & Reduction | Planned |
+| 06 Memory Management | Planned |
+| 12 Latency & Throughput Profiling | Planned |
+| 16 Functional & Regression Testing | Planned |
+| 18 Stress, Fuzz & Endurance Testing | Planned |
+
+## Phase 3 — Embedded integration
+
+| Item | Status |
+|---|---|
+| Portable C reference kernels | Planned |
+| TFLite Micro / LiteRT Micro integration | Planned |
+| CMSIS-NN and ESP-NN mapping notes | Planned |
+| Firmware builds (PlatformIO/ESP-IDF/CMake) | Planned |
+| Serial log capture and hardware result ingestion | Planned |
+| Board measurement protocol (GPIO, current shunt) | Planned |
+
+## Phase 4 — Remaining domains
+
+| Domain | Status |
+|---|---|
+| 02 Model Graphs & Interoperability | Planned |
+| 05 Operator & Kernel Optimization | Planned |
+| 07 Inference Runtime & Scheduling | Planned |
+| 08 Input Pipeline & Preprocessing | Planned |
+| 09 Sensor Acquisition & Calibration | Planned |
+| 10 Streaming Inference | Planned |
+| 11 Sensor Fusion | Planned |
+| 13 Power & Energy Profiling | Planned |
+| 14 Thermal & Frequency Characterization | Planned |
+| 15 Numerical Correctness & Model Parity | Planned |
+| 17 Robustness & Distribution Shift | Planned |
+| 19 Fault Tolerance & Recovery | Planned |
+| 20 Deployment, Portability & Security | Planned |
+
+## Phase 5 — Shared tooling
+
+| Tool | Status |
+|---|---|
+| MICA CLI (`list`, `info`, `run`, `doctor`) | Implemented (foundation subset) |
+| Model inspector (ONNX/TFLite) | Planned |
+| Memory estimator | Planned |
+| Latency analyzer | Planned |
+| Power analyzer | Planned |
+| Serial log parser | Planned |
+| Report generator | Planned |
+| Benchmark aggregation and `mica benchmark` | Planned |
+
+## Phase 6 — Validation
+
+| Item | Status |
+|---|---|
+| Full test suite | In progress (foundation complete) |
+| Reproduce every documented experiment | In progress |
+| Dependency license audit | In progress |
+| Link and documentation check | Planned |
+| Hardware result review and provenance audit | Planned |
+
+## Explicit non-goals
+
+- A hosted service, dashboard or model zoo with paid hosting.
+- Automatic downloads of large datasets or pretrained models.
+- Claims of microcontroller performance from desktop measurements.
+- Supporting every framework. Each experiment uses the smallest dependency set.

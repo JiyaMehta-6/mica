@@ -1,0 +1,11 @@
+# Optional dependencies. Install only the groups an experiment needs.
+#
+# Graph inspection and ONNX interchange (Apache-2.0):
+onnx==1.23.2
+onnxruntime==1.32.0
+
+# Framework-specific experiments (install separately; both are large):
+# tensorflow==2.22.0   # Apache-2.0; provides Keras, TFLite converter and TFLite interpreter
+# torch==2.15.0        # BSD-3-Clause
+#
+# Hardware toolchains are not Python packages. See docs/software-setup.md.
