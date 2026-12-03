@@ -29,7 +29,7 @@ Priority domains, implemented as measured desktop experiments with tests.
 | 01 Model Architecture & Design | Implemented (desktop) |
 | 03 Quantization & Numerical Representation | Implemented (desktop) |
 | 04 Model Compression & Reduction | Implemented (desktop) |
-| 06 Memory Management | Planned |
+| 06 Memory Management | Implemented (desktop estimates/simulations) |
 | 12 Latency & Throughput Profiling | Planned |
 | 16 Functional & Regression Testing | Planned |
 | 18 Stress, Fuzz & Endurance Testing | Planned |

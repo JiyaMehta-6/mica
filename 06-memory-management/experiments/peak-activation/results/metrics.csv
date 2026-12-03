@@ -1,0 +1,67 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,mlp_fp32_peak_activation_bytes,512,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,mlp_fp32_naive_activation_sum_bytes,528,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,mlp_fp32_reuse_saving,0.030303030303030276,ratio,higher
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_parameter_bytes,2179,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_total_bytes,2307,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_2048B,0,boolean,higher
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_8192B,1,boolean,higher
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_32768B,1,boolean,higher
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,cnn_fp32_peak_activation_bytes,2304,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,cnn_fp32_naive_activation_sum_bytes,4432,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,cnn_fp32_reuse_saving,0.48014440433213,ratio,higher
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_parameter_bytes,1299,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_total_bytes,1939,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_2048B,1,boolean,higher
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_8192B,1,boolean,higher
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_32768B,1,boolean,higher
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_fp32_peak_activation_bytes,4608,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_fp32_naive_activation_sum_bytes,9296,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_fp32_reuse_saving,0.504302925989673,ratio,higher
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_parameter_bytes,355,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_total_bytes,1571,bytes (estimate),lower
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_2048B,1,boolean,higher
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_8192B,1,boolean,higher
+20261203T111645Z-401c6c90,2026-12-03T11:16:45+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_32768B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_fp32_peak_activation_bytes,512,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_fp32_naive_activation_sum_bytes,528,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_fp32_reuse_saving,0.030303030303030276,ratio,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_parameter_bytes,2179,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_total_bytes,2307,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_combined_2048B,0,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_combined_8192B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_combined_32768B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_activation_2048B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_activation_8192B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_activation_32768B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_parameters_2048B,0,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_parameters_8192B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,mlp_int8_fits_parameters_32768B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_fp32_peak_activation_bytes,2304,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_fp32_naive_activation_sum_bytes,4432,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_fp32_reuse_saving,0.48014440433213,ratio,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_parameter_bytes,1299,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_total_bytes,1939,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_combined_2048B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_combined_8192B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_combined_32768B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_activation_2048B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_activation_8192B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_activation_32768B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_parameters_2048B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_parameters_8192B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,cnn_int8_fits_parameters_32768B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_fp32_peak_activation_bytes,4608,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_fp32_naive_activation_sum_bytes,9296,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_fp32_reuse_saving,0.504302925989673,ratio,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_parameter_bytes,355,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_total_bytes,1571,bytes (estimate),lower
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_combined_2048B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_combined_8192B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_combined_32768B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_activation_2048B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_activation_8192B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_activation_32768B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_parameters_2048B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_parameters_8192B,1,boolean,higher
+20261203T111723Z-7d8d62a7,2026-12-03T11:17:23+00:00,06-memory-management,peak-activation,desktop,2026,depthwise-cnn_int8_fits_parameters_32768B,1,boolean,higher

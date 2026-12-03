@@ -8,29 +8,50 @@ reuse, alignment, fragmentation and predictable out-of-memory behaviour.
 
 ## Questions
 
-- What is the peak live activation memory of a small CNN, and how does an
-  arena allocator exploit liveness?
+- What is the peak live activation memory of a small CNN, and how does an arena
+  allocator exploit liveness?
 - How much overhead do alignment and allocator metadata add?
 - When does fragmentation make a feasible total budget fail in practice?
 - What should firmware do when the arena is too small: fail at init, degrade, or
   recover?
 
-## Planned experiments
+## Experiments
 
-| Experiment | Purpose | Kind |
-|---|---|---|
-| `tensor-arena` | Implement a deterministic arena allocator with liveness-based reuse; compare peak bytes | Desktop (simulation) |
-| `peak-activation` | Compute layer-wise activation sizes and peak for the reference CNN | Desktop (estimate) |
-| `fragmentation` | First-fit/best-fit simulations with aligned blocks; fragmentation ratios | Desktop (simulation) |
-| `oom-handling` | Measure init-failure and inference-failure paths; define a safe-state policy | Desktop + firmware plan |
+| Experiment | Purpose | Kind | Status |
+|---|---|---|---|
+| [`peak-activation`](experiments/peak-activation/) | Per-layer activation sizes, sequential-liveness peak, arena high-water and weight bytes for three models at FP32/FP16/INT8 | Desktop (estimate) | Implemented |
+| [`fragmentation`](experiments/fragmentation/) | First-fit/best-fit simulation on a deterministic trace plus an adversarial case where policy decides success | Desktop (simulation) | Implemented |
+| `oom-handling` | Init-failure and inference-failure paths; safe-state policy | Desktop + firmware plan | Planned |
 
-## Measurement notes
+## Measured summary
 
-Clearly separate: file size, estimated activation bytes, arena bytes and
-measured SRAM watermark. The Python experiments are **estimates and
-simulations** unless a board reports actual usage. Alignment and allocator
-overhead are explicit parameters.
+FP32 estimates with 8-byte alignment (run `20261203T111723Z-7d8d62a7`):
+
+| Model | Parameters | Weight bytes | Peak live activations | Naive sum | Arena high-water |
+|---|---:|---:|---:|---:|---:|
+| MLP | 2,179 | 8,716 | 512 | 528 | 512 |
+| CNN | 1,299 | 5,196 | 2,304 | 4,432 | 2,560 |
+| Depthwise CNN | 355 | 1,420 | 4,608 | 9,296 | 4,864 |
+
+The depthwise model has 3.7× fewer weights than the standard CNN but a 2× larger
+FP32 activation peak, because its padded layers keep a 6×6 map at 16 channels.
+Weight count and activation memory are independent budgets.
+
+The fragmentation simulation shows that a capacity slightly above the observed
+peak live demand (1,856 vs 1,816 bytes) still fails one allocation due to holes.
+A 1.25× margin succeeds. In the adversarial trace, first-fit fails and best-fit
+succeeds with identical total free memory.
+
+## Important limits
+
+Everything here is an **estimate or a simulation**. There is no heap watermark,
+linker map or measured SRAM usage. Operator workspaces (im2col), allocator
+metadata, stack and DMA buffers are excluded. A firmware result must be recorded
+as `hardware` with board, toolchain and measurement method, and must not be
+inferred from these numbers.
 
 ## Status
 
-**Planned.** Scope documented; implementation follows the foundation release.
+**Implemented (desktop estimates/simulations).** Two experiments with committed
+results, figures, allocator tests and regression tests. Out-of-memory policy and
+hardware watermark measurement remain planned.

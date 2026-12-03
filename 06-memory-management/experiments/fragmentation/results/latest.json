@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T111652Z-f802e0df",
+  "timestamp_utc": "2026-12-03T11:16:52+00:00",
+  "experiment": {
+    "domain": "06-memory-management",
+    "name": "fragmentation",
+    "title": "Arena fragmentation: first-fit vs best-fit",
+    "description": "Replay a deterministic allocation trace at several capacities and compare first-fit and best-fit placement, failures and fragmentation.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "alignment": 8,
+    "random_trace": {
+      "operations": 200,
+      "free_probability": 0.4,
+      "sizes": [
+        8,
+        16,
+        24,
+        32,
+        48,
+        64,
+        96,
+        128
+      ],
+      "size_weights": [
+        0.18,
+        0.2,
+        0.18,
+        0.16,
+        0.12,
+        0.08,
+        0.05,
+        0.03
+      ]
+    },
+    "capacity_multipliers": [
+      1.0,
+      1.25,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "adversarial_trace": {
+      "capacity": 72,
+      "allocations": [
+        [
+          "a",
+          40
+        ],
+        [
+          "x",
+          8
+        ],
+        [
+          "b",
+          20
+        ]
+      ],
+      "frees": [
+        "a",
+        "b"
+      ],
+      "final_requests": [
+        [
+          "c",
+          18
+        ],
+        [
+          "d",
+          30
+        ]
+      ]
+    },
+    "peak_live_bytes": 1816
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:16:52+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "trace_peak_live_bytes": {
+      "value": 1816,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "first_fit_min_capacity_zero_failures": {
+      "value": 2304,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "best_fit_min_capacity_zero_failures": {
+      "value": 2304,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "adversarial_first_fit_failures": {
+      "value": 1,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "adversarial_best_fit_failures": {
+      "value": 0,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "fragmentation_at_125pct_first_fit": {
+      "value": 0.31999999999999995,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "fragmentation_at_125pct_best_fit": {
+      "value": 0.29333333333333333,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "first_fit_at_100pct_high_water_bytes": {
+      "value": 1848,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "best_fit_at_100pct_high_water_bytes": {
+      "value": 1832,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "first_fit_at_125pct_high_water_bytes": {
+      "value": 1896,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "best_fit_at_125pct_high_water_bytes": {
+      "value": 1880,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "first_fit_at_150pct_high_water_bytes": {
+      "value": 1896,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "best_fit_at_150pct_high_water_bytes": {
+      "value": 1880,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "first_fit_at_200pct_high_water_bytes": {
+      "value": 1896,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "best_fit_at_200pct_high_water_bytes": {
+      "value": 1880,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "first_fit_at_300pct_high_water_bytes": {
+      "value": 1896,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "best_fit_at_300pct_high_water_bytes": {
+      "value": 1880,
+      "unit": "bytes",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "capacity_bytes": 1856,
+      "strategy": "first-fit",
+      "failures": 1,
+      "completed_allocations": 119,
+      "high_water_bytes": 1848,
+      "peak_live_bytes": 1768,
+      "final_live_bytes": 1656,
+      "external_fragmentation": 0.6799999999999999,
+      "largest_free_block_bytes": 64,
+      "trace": "random",
+      "capacity_multiplier": 1.0
+    },
+    {
+      "capacity_bytes": 1856,
+      "strategy": "best-fit",
+      "failures": 1,
+      "completed_allocations": 119,
+      "high_water_bytes": 1832,
+      "peak_live_bytes": 1768,
+      "final_live_bytes": 1656,
+      "external_fragmentation": 0.6799999999999999,
+      "largest_free_block_bytes": 64,
+      "trace": "random",
+      "capacity_multiplier": 1.0
+    },
+    {
+      "capacity_bytes": 2304,
+      "strategy": "first-fit",
+      "failures": 0,
+      "completed_allocations": 120,
+      "high_water_bytes": 1896,
+      "peak_live_bytes": 1816,
+      "final_live_bytes": 1704,
+      "external_fragmentation": 0.31999999999999995,
+      "largest_free_block_bytes": 408,
+      "trace": "random",
+      "capacity_multiplier": 1.25
+    },
+    {
+      "capacity_bytes": 2304,
+      "strategy": "best-fit",
+      "failures": 0,
+      "completed_allocations": 120,
+      "high_water_bytes": 1880,
+      "peak_live_bytes": 1816,
+      "final_live_bytes": 1704,
+      "external_fragmentation": 0.29333333333333333,
+      "largest_free_block_bytes": 424,
+      "trace": "random",
+      "capacity_multiplier": 1.25
+    },
+    {
+      "capacity_bytes": 2752,
+      "strategy": "first-fit",
+      "failures": 0,
+      "completed_allocations": 120,
+      "high_water_bytes": 1896,
+      "peak_live_bytes": 1816,
+      "final_live_bytes": 1704,
+      "external_fragmentation": 0.18320610687022898,
+      "largest_free_block_bytes": 856,
+      "trace": "random",
+      "capacity_multiplier": 1.5
+    },
+    {
+      "capacity_bytes": 2752,
+      "strategy": "best-fit",
+      "failures": 0,
+      "completed_allocations": 120,
+      "high_water_bytes": 1880,
+      "peak_live_bytes": 1816,
+      "final_live_bytes": 1704,
+      "external_fragmentation": 0.16793893129770987,
+      "largest_free_block_bytes": 872,
+      "trace": "random",
+      "capacity_multiplier": 1.5
+    },
+    {
+      "capacity_bytes": 3648,
+      "strategy": "first-fit",
+      "failures": 0,
+      "completed_allocations": 120,
+      "high_water_bytes": 1896,
+      "peak_live_bytes": 1816,
+      "final_live_bytes": 1704,
+      "external_fragmentation": 0.09876543209876543,
+      "largest_free_block_bytes": 1752,
+      "trace": "random",
+      "capacity_multiplier": 2.0
+    },
+    {
+      "capacity_bytes": 3648,
+      "strategy": "best-fit",
+      "failures": 0,
+      "completed_allocations": 120,
+      "high_water_bytes": 1880,
+      "peak_live_bytes": 1816,
+      "final_live_bytes": 1704,
+      "external_fragmentation": 0.09053497942386834,
+      "largest_free_block_bytes": 1768,
+      "trace": "random",
+      "capacity_multiplier": 2.0
+    },
+    {
+      "capacity_bytes": 5504,
+      "strategy": "first-fit",
+      "failures": 0,
+      "completed_allocations": 120,
+      "high_water_bytes": 1896,
+      "peak_live_bytes": 1816,
+      "final_live_bytes": 1704,
+      "external_fragmentation": 0.05052631578947364,
+      "largest_free_block_bytes": 3608,
+      "trace": "random",
+      "capacity_multiplier": 3.0
+    },
+    {
+      "capacity_bytes": 5504,
+      "strategy": "best-fit",
+      "failures": 0,
+      "completed_allocations": 120,
+      "high_water_bytes": 1880,
+      "peak_live_bytes": 1816,
+      "final_live_bytes": 1704,
+      "external_fragmentation": 0.0463157894736842,
+      "largest_free_block_bytes": 3624,
+      "trace": "random",
+      "capacity_multiplier": 3.0
+    },
+    {
+      "trace": "adversarial",
+      "capacity_multiplier": null,
+      "capacity_bytes": 72,
+      "strategy": "first-fit",
+      "failures": 1,
+      "completed_allocations": 4,
+      "high_water_bytes": 72,
+      "peak_live_bytes": 72,
+      "final_live_bytes": 32,
+      "external_fragmentation": 0.4,
+      "largest_free_block_bytes": 24
+    },
+    {
+      "trace": "adversarial",
+      "capacity_multiplier": null,
+      "capacity_bytes": 72,
+      "strategy": "best-fit",
+      "failures": 0,
+      "completed_allocations": 5,
+      "high_water_bytes": 72,
+      "peak_live_bytes": 72,
+      "final_live_bytes": 64,
+      "external_fragmentation": 0.0,
+      "largest_free_block_bytes": 8
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/06-memory-management/experiments/fragmentation/results/figures/failures-vs-capacity.png",
+    "D:/projects/2026/mica/06-memory-management/experiments/fragmentation/results/figures/fragmentation-vs-capacity.png"
+  ],
+  "notes": [
+    "Simulation only: the allocator models offsets, alignment and coalescing; it does not measure a heap or SRAM watermark.",
+    "The random trace is generated deterministically from the configured seed and size distribution.",
+    "At exactly the observed peak live demand, a real allocator can still fail because the peak may require a contiguous block that is no longer available.",
+    "The adversarial trace is constructed so first-fit splits a large early block while best-fit consumes an exact-fit block; it demonstrates policy sensitivity, not a general ranking.",
+    "Metadata, stack, static buffers and operator workspaces are excluded from every capacity figure."
+  ]
+}

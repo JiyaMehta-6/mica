@@ -86,6 +86,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Memory Management",
         "SRAM/flash budgeting, tensor arenas, peak activation memory, buffer "
         "reuse, fragmentation and out-of-memory behaviour.",
+        status="implemented",
     ),
     Domain(
         "07",

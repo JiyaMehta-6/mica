@@ -1,0 +1,7 @@
+{
+  "seed": 2026,
+  "models": ["mlp", "cnn", "depthwise-cnn"],
+  "precision_bits": [32, 16, 8],
+  "alignment": 8,
+  "sram_budgets_bytes": [2048, 8192, 32768]
+}

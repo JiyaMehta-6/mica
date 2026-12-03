@@ -1,0 +1,17 @@
+{
+  "seed": 2026,
+  "alignment": 8,
+  "random_trace": {
+    "operations": 200,
+    "free_probability": 0.4,
+    "sizes": [8, 16, 24, 32, 48, 64, 96, 128],
+    "size_weights": [0.18, 0.2, 0.18, 0.16, 0.12, 0.08, 0.05, 0.03]
+  },
+  "capacity_multipliers": [1.0, 1.25, 1.5, 2.0, 3.0],
+  "adversarial_trace": {
+    "capacity": 72,
+    "allocations": [["a", 40], ["x", 8], ["b", 20]],
+    "frees": ["a", "b"],
+    "final_requests": [["c", 18], ["d", 30]]
+  }
+}
