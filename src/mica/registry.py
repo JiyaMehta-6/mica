@@ -48,6 +48,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Model Architecture & Design",
         "Lightweight CNNs, depthwise separable convolutions, parameter/MAC "
         "accounting and accuracy-versus-cost architecture selection.",
+        status="implemented",
     ),
     Domain(
         "02",

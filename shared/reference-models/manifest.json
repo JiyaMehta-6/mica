@@ -1,0 +1,35 @@
+{
+  "manifest_version": "1.0",
+  "generator": "shared/reference-models/train_reference_models.py",
+  "note": "Trained on deterministic synthetic 8x8 images. Accuracy is a controlled-task result, not a general vision benchmark.",
+  "seed": 2026,
+  "dataset": {
+    "generator": "mica.datasets.make_synthetic_images",
+    "n_per_class": 80,
+    "image_shape": [
+      8,
+      8
+    ],
+    "classes": 3,
+    "split": "75/25 deterministic"
+  },
+  "models": {
+    "image-tiny-cnn": {
+      "file": "image-tiny-cnn.npz",
+      "sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
+      "input_shape": [
+        1,
+        1,
+        8,
+        8
+      ],
+      "parameters": 1299,
+      "macs": 21099,
+      "model_bytes": 7222,
+      "test_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "final_train_loss": 1.1802489837009489e-05,
+      "kind": "desktop-synthetic"
+    }
+  }
+}

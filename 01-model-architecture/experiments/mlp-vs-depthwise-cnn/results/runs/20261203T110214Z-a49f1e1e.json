@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T110214Z-a49f1e1e",
+  "timestamp_utc": "2026-12-03T11:02:14+00:00",
+  "experiment": {
+    "domain": "01-model-architecture",
+    "name": "mlp-vs-depthwise-cnn",
+    "title": "MLP vs standard CNN vs depthwise-separable CNN",
+    "description": "Train three image classifiers on the same synthetic split and compare accuracy, parameters, MACs, weight bytes and host latency.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "models": [
+      "mlp",
+      "cnn",
+      "depthwise-cnn"
+    ],
+    "train": {
+      "n_per_class": 80,
+      "epochs": 60,
+      "batch_size": 16,
+      "learning_rate": 0.01,
+      "test_fraction": 0.25
+    },
+    "latency": {
+      "warmup": 20,
+      "iterations": 200
+    },
+    "comparison": [
+      {
+        "model": "mlp",
+        "parameters": 2179,
+        "macs": 2179,
+        "weight_bytes_fp32": 8716,
+        "estimated_activation_peak_bytes": 512,
+        "test_accuracy": 0.9833333333333333,
+        "macro_f1": 0.9839402427637722,
+        "train_seconds": 0.13127660006284714,
+        "p50_latency_ms": 0.0093,
+        "p99_latency_ms": 0.010202999999999999,
+        "final_train_loss": 0.00021970242354048727
+      },
+      {
+        "model": "cnn",
+        "parameters": 1299,
+        "macs": 21099,
+        "weight_bytes_fp32": 5196,
+        "estimated_activation_peak_bytes": 2304,
+        "test_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "train_seconds": 0.6843974003568292,
+        "p50_latency_ms": 0.1883,
+        "p99_latency_ms": 0.2565329999999999,
+        "final_train_loss": 2.1649999553119414e-05
+      },
+      {
+        "model": "depthwise-cnn",
+        "parameters": 355,
+        "macs": 9875,
+        "weight_bytes_fp32": 1420,
+        "estimated_activation_peak_bytes": 4608,
+        "test_accuracy": 1.0,
+        "macro_f1": 1.0,
+        "train_seconds": 1.8299835994839668,
+        "p50_latency_ms": 0.7772,
+        "p99_latency_ms": 1.1323209999999995,
+        "final_train_loss": 3.0732309445132465e-05
+      }
+    ],
+    "best_model": "depthwise-cnn"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:02:14+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "mlp_test_accuracy": {
+      "value": 0.9833333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "mlp_macro_f1": {
+      "value": 0.9839402427637722,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "mlp_parameters": {
+      "value": 2179,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "mlp_macs": {
+      "value": 2179,
+      "unit": "MACs/inference",
+      "direction": "lower"
+    },
+    "mlp_weight_bytes_fp32": {
+      "value": 8716,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "mlp_estimated_activation_peak_bytes": {
+      "value": 512,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "mlp_p50_latency_ms": {
+      "value": 0.0093,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "cnn_test_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "cnn_macro_f1": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "cnn_parameters": {
+      "value": 1299,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "cnn_macs": {
+      "value": 21099,
+      "unit": "MACs/inference",
+      "direction": "lower"
+    },
+    "cnn_weight_bytes_fp32": {
+      "value": 5196,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "cnn_estimated_activation_peak_bytes": {
+      "value": 2304,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "cnn_p50_latency_ms": {
+      "value": 0.1883,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "depthwise_cnn_test_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "depthwise_cnn_macro_f1": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "depthwise_cnn_parameters": {
+      "value": 355,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "depthwise_cnn_macs": {
+      "value": 9875,
+      "unit": "MACs/inference",
+      "direction": "lower"
+    },
+    "depthwise_cnn_weight_bytes_fp32": {
+      "value": 1420,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "depthwise_cnn_estimated_activation_peak_bytes": {
+      "value": 4608,
+      "unit": "bytes (estimate)",
+      "direction": "lower"
+    },
+    "depthwise_cnn_p50_latency_ms": {
+      "value": 0.7772,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "model": "mlp",
+      "parameters": 2179,
+      "macs": 2179,
+      "weight_bytes_fp32": 8716,
+      "estimated_activation_peak_bytes": 512,
+      "test_accuracy": 0.9833333333333333,
+      "macro_f1": 0.9839402427637722,
+      "train_seconds": 0.13127660006284714,
+      "p50_latency_ms": 0.0093,
+      "p99_latency_ms": 0.010202999999999999,
+      "final_train_loss": 0.00021970242354048727
+    },
+    {
+      "model": "cnn",
+      "parameters": 1299,
+      "macs": 21099,
+      "weight_bytes_fp32": 5196,
+      "estimated_activation_peak_bytes": 2304,
+      "test_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "train_seconds": 0.6843974003568292,
+      "p50_latency_ms": 0.1883,
+      "p99_latency_ms": 0.2565329999999999,
+      "final_train_loss": 2.1649999553119414e-05
+    },
+    {
+      "model": "depthwise-cnn",
+      "parameters": 355,
+      "macs": 9875,
+      "weight_bytes_fp32": 1420,
+      "estimated_activation_peak_bytes": 4608,
+      "test_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "train_seconds": 1.8299835994839668,
+      "p50_latency_ms": 0.7772,
+      "p99_latency_ms": 1.1323209999999995,
+      "final_train_loss": 3.0732309445132465e-05
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/01-model-architecture/experiments/mlp-vs-depthwise-cnn/results/figures/accuracy-by-model.png",
+    "D:/projects/2026/mica/01-model-architecture/experiments/mlp-vs-depthwise-cnn/results/figures/macs-by-model.png",
+    "D:/projects/2026/mica/01-model-architecture/experiments/mlp-vs-depthwise-cnn/results/figures/desktop-latency-by-model.png"
+  ],
+  "notes": [
+    "All models use the same deterministic 75/25 split and seed.",
+    "MAC counts are per single inference and include bias additions.",
+    "Activation peak is an analytic estimate, not a target SRAM measurement.",
+    "Latency was measured on the host CPU; it is not microcontroller latency.",
+    "The synthetic task saturates near 100% accuracy, so accuracy differences are not a general vision claim."
+  ]
+}

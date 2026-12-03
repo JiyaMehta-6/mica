@@ -1,0 +1,15 @@
+{
+  "seed": 2026,
+  "models": ["mlp", "cnn", "depthwise-cnn"],
+  "train": {
+    "n_per_class": 80,
+    "epochs": 60,
+    "batch_size": 16,
+    "learning_rate": 0.01,
+    "test_fraction": 0.25
+  },
+  "latency": {
+    "warmup": 20,
+    "iterations": 200
+  }
+}

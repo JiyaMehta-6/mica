@@ -1,0 +1,43 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_test_accuracy,0.9833333333333333,ratio,higher
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_macro_f1,0.9839402427637722,ratio,higher
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_parameters,2179,count,lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_macs,2179,MACs/inference,lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_weight_bytes_fp32,8716,bytes,lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_estimated_activation_peak_bytes,512,bytes (estimate),lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_p50_latency_ms,0.0093,ms (desktop),lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_test_accuracy,1.0,ratio,higher
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_macro_f1,1.0,ratio,higher
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_parameters,1299,count,lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_macs,21099,MACs/inference,lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_weight_bytes_fp32,5196,bytes,lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_estimated_activation_peak_bytes,2304,bytes (estimate),lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_p50_latency_ms,0.1883,ms (desktop),lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_test_accuracy,1.0,ratio,higher
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_macro_f1,1.0,ratio,higher
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_parameters,355,count,lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_macs,9875,MACs/inference,lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_weight_bytes_fp32,1420,bytes,lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_estimated_activation_peak_bytes,4608,bytes (estimate),lower
+20261203T110214Z-a49f1e1e,2026-12-03T11:02:14+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_p50_latency_ms,0.7772,ms (desktop),lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_test_accuracy,0.9833333333333333,ratio,higher
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_macro_f1,0.9839402427637722,ratio,higher
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_parameters,2179,count,lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_macs,2179,MACs/inference,lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_weight_bytes_fp32,8716,bytes,lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_estimated_activation_peak_bytes,512,bytes (estimate),lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,mlp_p50_latency_ms,0.0094,ms (desktop),lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_test_accuracy,1.0,ratio,higher
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_macro_f1,1.0,ratio,higher
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_parameters,1299,count,lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_macs,21619,MACs/inference,lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_weight_bytes_fp32,5196,bytes,lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_estimated_activation_peak_bytes,2304,bytes (estimate),lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,cnn_p50_latency_ms,0.18685000000000002,ms (desktop),lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_test_accuracy,1.0,ratio,higher
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_macro_f1,1.0,ratio,higher
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_parameters,355,count,lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_macs,10995,MACs/inference,lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_weight_bytes_fp32,1420,bytes,lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_estimated_activation_peak_bytes,4608,bytes (estimate),lower
+20261203T110251Z-2532d221,2026-12-03T11:02:51+00:00,01-model-architecture,mlp-vs-depthwise-cnn,desktop,2026,depthwise_cnn_p50_latency_ms,0.8054,ms (desktop),lower

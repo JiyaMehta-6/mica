@@ -1,0 +1,9 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T110238Z-af170108,2026-12-03T11:02:38+00:00,01-model-architecture,parameter-mac-accounting,desktop,2026,mlp_parameters,2179,count,lower
+20261203T110238Z-af170108,2026-12-03T11:02:38+00:00,01-model-architecture,parameter-mac-accounting,desktop,2026,mlp_macs,2179,MACs/inference,lower
+20261203T110238Z-af170108,2026-12-03T11:02:38+00:00,01-model-architecture,parameter-mac-accounting,desktop,2026,cnn_parameters,1299,count,lower
+20261203T110238Z-af170108,2026-12-03T11:02:38+00:00,01-model-architecture,parameter-mac-accounting,desktop,2026,cnn_macs,21619,MACs/inference,lower
+20261203T110238Z-af170108,2026-12-03T11:02:38+00:00,01-model-architecture,parameter-mac-accounting,desktop,2026,depthwise-cnn_parameters,355,count,lower
+20261203T110238Z-af170108,2026-12-03T11:02:38+00:00,01-model-architecture,parameter-mac-accounting,desktop,2026,depthwise-cnn_macs,10995,MACs/inference,lower
+20261203T110238Z-af170108,2026-12-03T11:02:38+00:00,01-model-architecture,parameter-mac-accounting,desktop,2026,mismatches,0,count,lower
+20261203T110238Z-af170108,2026-12-03T11:02:38+00:00,01-model-architecture,parameter-mac-accounting,desktop,2026,layers_checked,18,count,neutral
