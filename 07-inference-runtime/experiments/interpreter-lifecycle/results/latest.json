@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T104633Z-1b9e25cf",
+  "timestamp_utc": "2026-12-04T10:46:33+00:00",
+  "experiment": {
+    "domain": "07-inference-runtime",
+    "name": "interpreter-lifecycle",
+    "title": "Interpreter lifecycle and dispatch overhead",
+    "description": "Build an explicit operation graph for the reference CNN, compare direct and interpreted invocation, and exercise prepare/reset/close errors.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "samples": 5,
+    "iterations": 100,
+    "warmup": 10,
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
+    "operator_types": [
+      "conv2d",
+      "dense",
+      "flatten",
+      "global_average_pool",
+      "relu"
+    ]
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-04T10:46:33+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "operator_types": {
+      "value": 5,
+      "unit": "operators",
+      "direction": "neutral"
+    },
+    "graph_operations": {
+      "value": 7,
+      "unit": "nodes",
+      "direction": "neutral"
+    },
+    "prepare_p50_ms": {
+      "value": 0.06684999999999999,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "direct_p50_ms": {
+      "value": 0.673,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "interpreted_p50_ms": {
+      "value": 0.6960999999999999,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "dispatch_overhead_ratio": {
+      "value": 1.0343239227340266,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "output_max_abs_diff": {
+      "value": 0.0,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "reset_max_abs_diff": {
+      "value": 0.0,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "reset_invoke_count": {
+      "value": 1,
+      "unit": "invocations",
+      "direction": "neutral"
+    },
+    "traced_operator_total_ms": {
+      "value": 0.60455,
+      "unit": "ms (desktop)",
+      "direction": "neutral"
+    },
+    "error_cases_detected": {
+      "value": 4,
+      "unit": "cases",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "operator_timing",
+      "name": "conv1",
+      "op_type": "conv2d",
+      "elapsed_ms": 0.2542,
+      "samples": 30
+    },
+    {
+      "kind": "operator_timing",
+      "name": "relu1",
+      "op_type": "relu",
+      "elapsed_ms": 0.01555,
+      "samples": 30
+    },
+    {
+      "kind": "operator_timing",
+      "name": "conv2",
+      "op_type": "conv2d",
+      "elapsed_ms": 0.2599,
+      "samples": 30
+    },
+    {
+      "kind": "operator_timing",
+      "name": "relu2",
+      "op_type": "relu",
+      "elapsed_ms": 0.015,
+      "samples": 30
+    },
+    {
+      "kind": "operator_timing",
+      "name": "global_average_pool",
+      "op_type": "global_average_pool",
+      "elapsed_ms": 0.0416,
+      "samples": 30
+    },
+    {
+      "kind": "operator_timing",
+      "name": "flatten",
+      "op_type": "flatten",
+      "elapsed_ms": 0.0033499999999999997,
+      "samples": 30
+    },
+    {
+      "kind": "operator_timing",
+      "name": "classifier",
+      "op_type": "dense",
+      "elapsed_ms": 0.01495,
+      "samples": 30
+    },
+    {
+      "kind": "error_case",
+      "case": "unknown_operator",
+      "error": "KeyError"
+    },
+    {
+      "kind": "error_case",
+      "case": "invoke_before_prepare",
+      "error": "RuntimeError"
+    },
+    {
+      "kind": "error_case",
+      "case": "missing_input",
+      "error": "ValueError"
+    },
+    {
+      "kind": "error_case",
+      "case": "invoke_after_close",
+      "error": "RuntimeError"
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/07-inference-runtime/experiments/interpreter-lifecycle/results/figures/per-operator-time.png"
+  ],
+  "notes": [
+    "The interpreter is a Python reference runtime: explicit graph, operator registry, constants and per-node timing.",
+    "Timing includes a perf_counter call around every operator, so the dispatch overhead is an upper bound for this implementation.",
+    "Direct model.forward uses the same convolution and dense arithmetic; the output difference checks that the graph is equivalent.",
+    "prepare() validates operator registration, tensor availability and single assignment before the first invocation.",
+    "reset() clears per-run counters and timings; it does not reload weights or reallocate the graph.",
+    "close() makes further invocation an error; the object is not reused in this experiment.",
+    "Desktop only. No RTOS, interrupt, thread or MCU interpreter was involved."
+  ]
+}

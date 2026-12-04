@@ -1,0 +1,23 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T104504Z-32362a03,2026-12-04T10:45:04+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,operator_types,5,operators,neutral
+20261204T104504Z-32362a03,2026-12-04T10:45:04+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,graph_operations,7,nodes,neutral
+20261204T104504Z-32362a03,2026-12-04T10:45:04+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,prepare_p50_ms,0.04285,ms (desktop),lower
+20261204T104504Z-32362a03,2026-12-04T10:45:04+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,direct_p50_ms,0.7164999999999999,ms (desktop),lower
+20261204T104504Z-32362a03,2026-12-04T10:45:04+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,interpreted_p50_ms,0.72675,ms (desktop),lower
+20261204T104504Z-32362a03,2026-12-04T10:45:04+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,dispatch_overhead_ratio,1.0143056524773204,ratio,lower
+20261204T104504Z-32362a03,2026-12-04T10:45:04+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,output_max_abs_diff,0.0,logit units,lower
+20261204T104504Z-32362a03,2026-12-04T10:45:04+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,reset_max_abs_diff,0.0,logit units,lower
+20261204T104504Z-32362a03,2026-12-04T10:45:04+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,reset_invoke_count,1,invocations,neutral
+20261204T104504Z-32362a03,2026-12-04T10:45:04+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,traced_operator_total_ms,1.1985999999999999,ms (desktop),neutral
+20261204T104504Z-32362a03,2026-12-04T10:45:04+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,error_cases_detected,4,cases,higher
+20261204T104633Z-1b9e25cf,2026-12-04T10:46:33+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,operator_types,5,operators,neutral
+20261204T104633Z-1b9e25cf,2026-12-04T10:46:33+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,graph_operations,7,nodes,neutral
+20261204T104633Z-1b9e25cf,2026-12-04T10:46:33+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,prepare_p50_ms,0.06684999999999999,ms (desktop),lower
+20261204T104633Z-1b9e25cf,2026-12-04T10:46:33+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,direct_p50_ms,0.673,ms (desktop),lower
+20261204T104633Z-1b9e25cf,2026-12-04T10:46:33+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,interpreted_p50_ms,0.6960999999999999,ms (desktop),lower
+20261204T104633Z-1b9e25cf,2026-12-04T10:46:33+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,dispatch_overhead_ratio,1.0343239227340266,ratio,lower
+20261204T104633Z-1b9e25cf,2026-12-04T10:46:33+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,output_max_abs_diff,0.0,logit units,lower
+20261204T104633Z-1b9e25cf,2026-12-04T10:46:33+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,reset_max_abs_diff,0.0,logit units,lower
+20261204T104633Z-1b9e25cf,2026-12-04T10:46:33+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,reset_invoke_count,1,invocations,neutral
+20261204T104633Z-1b9e25cf,2026-12-04T10:46:33+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,traced_operator_total_ms,0.60455,ms (desktop),neutral
+20261204T104633Z-1b9e25cf,2026-12-04T10:46:33+00:00,07-inference-runtime,interpreter-lifecycle,desktop,2026,error_cases_detected,4,cases,higher

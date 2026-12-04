@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T104844Z-b6e5460d",
+  "timestamp_utc": "2026-12-04T10:48:44+00:00",
+  "experiment": {
+    "domain": "07-inference-runtime",
+    "name": "scheduling-deadlines",
+    "title": "Periodic scheduling and deadline misses",
+    "description": "Simulate non-preemptive fixed-priority tasks across a utilisation sweep; count deadline misses and response times.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "duration_ms": 1000.0,
+    "jitter": 0.1,
+    "scales": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0,
+      2.5
+    ],
+    "tasks": [
+      {
+        "name": "sensor",
+        "period_ms": 10,
+        "execution_ms": 2,
+        "priority": 1
+      },
+      {
+        "name": "inference",
+        "period_ms": 20,
+        "execution_ms": 6,
+        "priority": 2
+      },
+      {
+        "name": "telemetry",
+        "period_ms": 50,
+        "execution_ms": 4,
+        "priority": 3
+      }
+    ]
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-04T10:48:44+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "tasks": {
+      "value": 3,
+      "unit": "tasks",
+      "direction": "neutral"
+    },
+    "scales": {
+      "value": 8,
+      "unit": "points",
+      "direction": "neutral"
+    },
+    "max_zero_miss_utilisation": {
+      "value": 0.87,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "first_miss_utilisation": {
+      "value": 1.0150000000000001,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "total_deadline_misses": {
+      "value": 233,
+      "unit": "jobs",
+      "direction": "lower"
+    },
+    "total_unfinished": {
+      "value": 57,
+      "unit": "jobs",
+      "direction": "lower"
+    },
+    "max_response_ms": {
+      "value": 345.1624435670302,
+      "unit": "ms (simulated)",
+      "direction": "lower"
+    },
+    "base_utilisation": {
+      "value": 0.58,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "scale_0_50_utilisation": {
+      "value": 0.29,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "scale_0_50_misses": {
+      "value": 0,
+      "unit": "jobs",
+      "direction": "lower"
+    },
+    "scale_0_50_max_response_ms": {
+      "value": 6.261051669164999,
+      "unit": "ms (simulated)",
+      "direction": "lower"
+    },
+    "scale_0_75_utilisation": {
+      "value": 0.435,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "scale_0_75_misses": {
+      "value": 0,
+      "unit": "jobs",
+      "direction": "lower"
+    },
+    "scale_0_75_max_response_ms": {
+      "value": 9.492633799563919,
+      "unit": "ms (simulated)",
+      "direction": "lower"
+    },
+    "scale_1_00_utilisation": {
+      "value": 0.58,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "scale_1_00_misses": {
+      "value": 0,
+      "unit": "jobs",
+      "direction": "lower"
+    },
+    "scale_1_00_max_response_ms": {
+      "value": 12.666205420891288,
+      "unit": "ms (simulated)",
+      "direction": "lower"
+    },
+    "scale_1_25_utilisation": {
+      "value": 0.725,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "scale_1_25_misses": {
+      "value": 0,
+      "unit": "jobs",
+      "direction": "lower"
+    },
+    "scale_1_25_max_response_ms": {
+      "value": 18.315689013299902,
+      "unit": "ms (simulated)",
+      "direction": "lower"
+    },
+    "scale_1_50_utilisation": {
+      "value": 0.87,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "scale_1_50_misses": {
+      "value": 0,
+      "unit": "jobs",
+      "direction": "lower"
+    },
+    "scale_1_50_max_response_ms": {
+      "value": 22.0001715205442,
+      "unit": "ms (simulated)",
+      "direction": "lower"
+    },
+    "scale_1_75_utilisation": {
+      "value": 1.0150000000000001,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "scale_1_75_misses": {
+      "value": 50,
+      "unit": "jobs",
+      "direction": "lower"
+    },
+    "scale_1_75_max_response_ms": {
+      "value": 143.38612246237255,
+      "unit": "ms (simulated)",
+      "direction": "lower"
+    },
+    "scale_2_00_utilisation": {
+      "value": 1.16,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "scale_2_00_misses": {
+      "value": 85,
+      "unit": "jobs",
+      "direction": "lower"
+    },
+    "scale_2_00_max_response_ms": {
+      "value": 66.68638338684205,
+      "unit": "ms (simulated)",
+      "direction": "lower"
+    },
+    "scale_2_50_utilisation": {
+      "value": 1.45,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "scale_2_50_misses": {
+      "value": 98,
+      "unit": "jobs",
+      "direction": "lower"
+    },
+    "scale_2_50_max_response_ms": {
+      "value": 345.1624435670302,
+      "unit": "ms (simulated)",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "scale": 0.5,
+      "utilisation": 0.29,
+      "released": 170,
+      "completed": 170,
+      "unfinished": 0,
+      "deadline_misses": 0,
+      "miss_rate": 0.0,
+      "max_response_ms": 6.261051669164999,
+      "mean_response_ms": 2.3005015106002857,
+      "sensor_misses": 0,
+      "inference_misses": 0,
+      "telemetry_misses": 0
+    },
+    {
+      "scale": 0.75,
+      "utilisation": 0.435,
+      "released": 170,
+      "completed": 170,
+      "unfinished": 0,
+      "deadline_misses": 0,
+      "miss_rate": 0.0,
+      "max_response_ms": 9.492633799563919,
+      "mean_response_ms": 3.451207633344416,
+      "sensor_misses": 0,
+      "inference_misses": 0,
+      "telemetry_misses": 0
+    },
+    {
+      "scale": 1.0,
+      "utilisation": 0.58,
+      "released": 170,
+      "completed": 170,
+      "unfinished": 0,
+      "deadline_misses": 0,
+      "miss_rate": 0.0,
+      "max_response_ms": 12.666205420891288,
+      "mean_response_ms": 4.702652930507719,
+      "sensor_misses": 0,
+      "inference_misses": 0,
+      "telemetry_misses": 0
+    },
+    {
+      "scale": 1.25,
+      "utilisation": 0.725,
+      "released": 170,
+      "completed": 170,
+      "unfinished": 0,
+      "deadline_misses": 0,
+      "miss_rate": 0.0,
+      "max_response_ms": 18.315689013299902,
+      "mean_response_ms": 6.138734876823471,
+      "sensor_misses": 0,
+      "inference_misses": 0,
+      "telemetry_misses": 0
+    },
+    {
+      "scale": 1.5,
+      "utilisation": 0.87,
+      "released": 170,
+      "completed": 170,
+      "unfinished": 0,
+      "deadline_misses": 0,
+      "miss_rate": 0.0,
+      "max_response_ms": 22.0001715205442,
+      "mean_response_ms": 8.325533098483671,
+      "sensor_misses": 0,
+      "inference_misses": 0,
+      "telemetry_misses": 0
+    },
+    {
+      "scale": 1.75,
+      "utilisation": 1.0150000000000001,
+      "released": 170,
+      "completed": 168,
+      "unfinished": 2,
+      "deadline_misses": 50,
+      "miss_rate": 0.29411764705882354,
+      "max_response_ms": 143.38612246237255,
+      "mean_response_ms": 19.37246751248394,
+      "sensor_misses": 32,
+      "inference_misses": 5,
+      "telemetry_misses": 13
+    },
+    {
+      "scale": 2.0,
+      "utilisation": 1.16,
+      "released": 169,
+      "completed": 150,
+      "unfinished": 19,
+      "deadline_misses": 85,
+      "miss_rate": 0.5029585798816568,
+      "max_response_ms": 66.68638338684205,
+      "mean_response_ms": 14.78378276848665,
+      "sensor_misses": 48,
+      "inference_misses": 36,
+      "telemetry_misses": 1
+    },
+    {
+      "scale": 2.5,
+      "utilisation": 1.45,
+      "released": 169,
+      "completed": 133,
+      "unfinished": 36,
+      "deadline_misses": 98,
+      "miss_rate": 0.5798816568047337,
+      "max_response_ms": 345.1624435670302,
+      "mean_response_ms": 55.45035244539508,
+      "sensor_misses": 65,
+      "inference_misses": 33,
+      "telemetry_misses": 0
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/07-inference-runtime/experiments/scheduling-deadlines/results/figures/miss-rate-vs-utilisation.png",
+    "D:/projects/2026/mica/07-inference-runtime/experiments/scheduling-deadlines/results/figures/response-time-vs-utilisation.png"
+  ],
+  "notes": [
+    "Deterministic simulation of non-preemptive fixed-priority execution with implicit deadlines equal to periods.",
+    "A job runs to completion once started; a long lower-priority job can delay a higher-priority release.",
+    "Execution times are scaled uniformly; jitter is a seeded uniform \u00b110% perturbation per job.",
+    "Utilisation is the sum of execution demand divided by period, before blocking and jitter.",
+    "The simulation uses no RTOS, interrupt controller, cache model or board. It is a scheduling model, not a measurement.",
+    "Backlog is allowed to grow in overload; the simulation stops at duration_ms without draining the ready queue, so unfinished counts jobs released but not completed in the window."
+  ]
+}

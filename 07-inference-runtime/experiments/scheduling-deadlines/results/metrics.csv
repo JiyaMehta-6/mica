@@ -1,0 +1,64 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,tasks,3,tasks,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scales,8,points,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,max_zero_miss_utilisation,0.87,ratio,higher
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,first_miss_utilisation,1.0150000000000001,ratio,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,total_deadline_misses,233,jobs,lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,max_response_ms,345.1624435670302,ms (simulated),lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,base_utilisation,0.58,ratio,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_50_utilisation,0.29,ratio,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_50_misses,0,jobs,lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_50_max_response_ms,6.261051669164999,ms (simulated),lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_75_utilisation,0.435,ratio,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_75_misses,0,jobs,lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_75_max_response_ms,9.492633799563919,ms (simulated),lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_00_utilisation,0.58,ratio,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_00_misses,0,jobs,lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_00_max_response_ms,12.666205420891288,ms (simulated),lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_25_utilisation,0.725,ratio,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_25_misses,0,jobs,lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_25_max_response_ms,18.315689013299902,ms (simulated),lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_50_utilisation,0.87,ratio,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_50_misses,0,jobs,lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_50_max_response_ms,22.0001715205442,ms (simulated),lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_75_utilisation,1.0150000000000001,ratio,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_75_misses,50,jobs,lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_75_max_response_ms,143.38612246237255,ms (simulated),lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_00_utilisation,1.16,ratio,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_00_misses,85,jobs,lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_00_max_response_ms,66.68638338684205,ms (simulated),lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_50_utilisation,1.45,ratio,neutral
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_50_misses,98,jobs,lower
+20261204T104722Z-79a97b14,2026-12-04T10:47:22+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_50_max_response_ms,345.1624435670302,ms (simulated),lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,tasks,3,tasks,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scales,8,points,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,max_zero_miss_utilisation,0.87,ratio,higher
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,first_miss_utilisation,1.0150000000000001,ratio,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,total_deadline_misses,233,jobs,lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,total_unfinished,57,jobs,lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,max_response_ms,345.1624435670302,ms (simulated),lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,base_utilisation,0.58,ratio,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_50_utilisation,0.29,ratio,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_50_misses,0,jobs,lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_50_max_response_ms,6.261051669164999,ms (simulated),lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_75_utilisation,0.435,ratio,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_75_misses,0,jobs,lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_0_75_max_response_ms,9.492633799563919,ms (simulated),lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_00_utilisation,0.58,ratio,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_00_misses,0,jobs,lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_00_max_response_ms,12.666205420891288,ms (simulated),lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_25_utilisation,0.725,ratio,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_25_misses,0,jobs,lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_25_max_response_ms,18.315689013299902,ms (simulated),lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_50_utilisation,0.87,ratio,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_50_misses,0,jobs,lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_50_max_response_ms,22.0001715205442,ms (simulated),lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_75_utilisation,1.0150000000000001,ratio,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_75_misses,50,jobs,lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_1_75_max_response_ms,143.38612246237255,ms (simulated),lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_00_utilisation,1.16,ratio,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_00_misses,85,jobs,lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_00_max_response_ms,66.68638338684205,ms (simulated),lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_50_utilisation,1.45,ratio,neutral
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_50_misses,98,jobs,lower
+20261204T104844Z-b6e5460d,2026-12-04T10:48:44+00:00,07-inference-runtime,scheduling-deadlines,simulated-hardware,2026,scale_2_50_max_response_ms,345.1624435670302,ms (simulated),lower

@@ -33,7 +33,7 @@ an analysis of the trade-offs involved.
 | 04 | [Model Compression](04-model-compression/) | Structured/unstructured pruning, distillation, weight sharing | Implemented (desktop) |
 | 05 | [Kernel Optimization](05-kernel-optimization/) | im2col convolution, fixed-point arithmetic, SIMD, operator fusion | Implemented (desktop) |
 | 06 | [Memory Management](06-memory-management/) | SRAM/flash budgets, tensor arenas, fragmentation, OOM handling | Implemented (desktop estimates/simulations) |
-| 07 | [Inference Runtime](07-inference-runtime/) | Interpreter lifecycle, operator registration, scheduling, RTOS | Planned |
+| 07 | [Inference Runtime](07-inference-runtime/) | Interpreter lifecycle, operator registration, scheduling, RTOS | Implemented (desktop + simulation) |
 | 08 | [Input Preprocessing](08-input-preprocessing/) | Normalisation, image transforms, FFT/MFCC, parity | Planned |
 | 09 | [Sensor Acquisition](09-sensor-acquisition/) | ADC sampling, calibration, noise, sampling jitter | Planned |
 | 10 | [Streaming Inference](10-streaming-inference/) | Sliding/tumbling windows, circular buffers, continuous inference | Planned |

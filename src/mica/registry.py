@@ -96,6 +96,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Inference Runtime & Scheduling",
         "Interpreter lifecycle, operator registration, scheduling, RTOS "
         "integration patterns, concurrency and deadline analysis.",
+        status="implemented",
     ),
     Domain(
         "08",
