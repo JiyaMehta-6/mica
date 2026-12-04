@@ -1,0 +1,41 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,calibration_images,240,images,neutral
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,eval_images,120,images,neutral
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,calibration_mean,0.38819968700408936,pixel value,neutral
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,calibration_std,0.43400055170059204,pixel value,neutral
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,raw_accuracy,1.0,fraction,higher
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,float_zscore_accuracy,0.8166666666666667,fraction,higher
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,float_zscore_logit_drift,0.0,logit units,lower
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_saturating_accuracy,0.6666666666666666,fraction,higher
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_saturating_logit_drift,7.446502685546875,logit units,lower
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_saturating_input_error,0.4097068661417991,normalised units,lower
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_saturating_fraction,0.3287760416666667,fraction,lower
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_scaled_accuracy,0.8166666666666667,fraction,higher
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_scaled_logit_drift,0.009674072265625,logit units,lower
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_scaled_input_error,0.00035396325314596133,normalised units,lower
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_scaled_fraction,0.0,fraction,lower
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,int8_accuracy,0.8166666666666667,fraction,higher
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,int8_logit_drift,0.053070068359375,logit units,lower
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,int8_input_error,0.004515996963931568,normalised units,lower
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,int8_agreement,1.0,fraction,higher
+20261204T105824Z-1a0d1e7a,2026-12-04T10:58:24+00:00,08-input-preprocessing,normalization-parity,desktop,2026,pipeline_count,5,pipelines,neutral
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,calibration_images,240,images,neutral
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,eval_images,120,images,neutral
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,calibration_mean,0.38819968700408936,pixel value,neutral
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,calibration_std,0.43400055170059204,pixel value,neutral
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,raw_accuracy,1.0,fraction,higher
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,float_zscore_accuracy,0.8166666666666667,fraction,higher
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,float_zscore_logit_drift,0.0,logit units,lower
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_saturating_accuracy,0.6666666666666666,fraction,higher
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_saturating_logit_drift,7.446502685546875,logit units,lower
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_saturating_input_error,0.4097068661417991,normalised units,lower
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_saturating_clipped_fraction,0.32864583333333336,fraction,lower
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_scaled_accuracy,0.8166666666666667,fraction,higher
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_scaled_logit_drift,0.009674072265625,logit units,lower
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_scaled_input_error,0.00035396325314596133,normalised units,lower
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,q15_scaled_clipped_fraction,0.0,fraction,lower
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,int8_accuracy,0.8166666666666667,fraction,higher
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,int8_logit_drift,0.053070068359375,logit units,lower
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,int8_input_error,0.004515996963931568,normalised units,lower
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,int8_agreement,1.0,fraction,higher
+20261204T105856Z-bc410c91,2026-12-04T10:58:56+00:00,08-input-preprocessing,normalization-parity,desktop,2026,pipeline_count,5,pipelines,neutral

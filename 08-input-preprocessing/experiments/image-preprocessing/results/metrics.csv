@@ -1,0 +1,19 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,images,120,images,neutral
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,capture_size,32,pixels,neutral
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,target_size,8,pixels,neutral
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,native_accuracy,1.0,fraction,higher
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,bilinear_accuracy,1.0,fraction,higher
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,bilinear_input_rmse,0.07569398095778707,pixel value,lower
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,bilinear_logit_drift,4.753573417663574,logit units,lower
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,nearest_accuracy,1.0,fraction,higher
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,nearest_input_rmse,0.08765616827978079,pixel value,lower
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,nearest_logit_drift,4.877839088439941,logit units,lower
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,crop_accuracy,0.425,fraction,higher
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,crop_input_rmse,0.5328403830013682,pixel value,lower
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,crop_logit_drift,23.295509338378906,logit units,lower
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,int8_accuracy,1.0,fraction,higher
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,int8_input_rmse,0.07573044147998213,pixel value,lower
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,int8_logit_drift,4.762787818908691,logit units,lower
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,int8_agreement,1.0,fraction,higher
+20261204T105941Z-dc0a7d2d,2026-12-04T10:59:41+00:00,08-input-preprocessing,image-preprocessing,desktop,2026,pipelines,5,pipelines,neutral

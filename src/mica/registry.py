@@ -104,6 +104,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Input Pipeline & Preprocessing",
         "Normalisation, image transforms, FFT/MFCC, integer preprocessing and "
         "training/deployment parity.",
+        status="implemented",
     ),
     Domain(
         "09",

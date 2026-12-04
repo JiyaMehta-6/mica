@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T105856Z-bc410c91",
+  "timestamp_utc": "2026-12-04T10:58:56+00:00",
+  "experiment": {
+    "domain": "08-input-preprocessing",
+    "name": "normalization-parity",
+    "title": "Normalisation parity: float, fixed-point and int8",
+    "description": "Run raw, float z-score, Q1.15 and int8 input pipelines through the reference CNN; measure input error, logit drift and agreement.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "calibration_seed": 2026,
+    "calibration_per_class": 80,
+    "eval_seed": 777,
+    "eval_per_class": 40,
+    "q15_scales": [
+      1.0,
+      2.0
+    ],
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
+    "dataset": "synthetic-images"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-04T10:58:56+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "calibration_images": {
+      "value": 240,
+      "unit": "images",
+      "direction": "neutral"
+    },
+    "eval_images": {
+      "value": 120,
+      "unit": "images",
+      "direction": "neutral"
+    },
+    "calibration_mean": {
+      "value": 0.38819968700408936,
+      "unit": "pixel value",
+      "direction": "neutral"
+    },
+    "calibration_std": {
+      "value": 0.43400055170059204,
+      "unit": "pixel value",
+      "direction": "neutral"
+    },
+    "raw_accuracy": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "float_zscore_accuracy": {
+      "value": 0.8166666666666667,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "float_zscore_logit_drift": {
+      "value": 0.0,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "q15_saturating_accuracy": {
+      "value": 0.6666666666666666,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "q15_saturating_logit_drift": {
+      "value": 7.446502685546875,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "q15_saturating_input_error": {
+      "value": 0.4097068661417991,
+      "unit": "normalised units",
+      "direction": "lower"
+    },
+    "q15_saturating_clipped_fraction": {
+      "value": 0.32864583333333336,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "q15_scaled_accuracy": {
+      "value": 0.8166666666666667,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "q15_scaled_logit_drift": {
+      "value": 0.009674072265625,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "q15_scaled_input_error": {
+      "value": 0.00035396325314596133,
+      "unit": "normalised units",
+      "direction": "lower"
+    },
+    "q15_scaled_clipped_fraction": {
+      "value": 0.0,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "int8_accuracy": {
+      "value": 0.8166666666666667,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "int8_logit_drift": {
+      "value": 0.053070068359375,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "int8_input_error": {
+      "value": 0.004515996963931568,
+      "unit": "normalised units",
+      "direction": "lower"
+    },
+    "int8_agreement": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "pipeline_count": {
+      "value": 5,
+      "unit": "pipelines",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "pipeline",
+      "pipeline": "raw_float",
+      "accuracy": 1.0,
+      "logit_max_abs_diff_vs_float": 32.20661163330078,
+      "prediction_agreement_vs_float": 0.8166666666666667,
+      "input_max_abs_error_vs_float_zscore": null,
+      "clipped_fraction": 0.0
+    },
+    {
+      "kind": "pipeline",
+      "pipeline": "zscore_float",
+      "accuracy": 0.8166666666666667,
+      "logit_max_abs_diff_vs_float": null,
+      "prediction_agreement_vs_float": null,
+      "input_max_abs_error_vs_float_zscore": 0.0,
+      "clipped_fraction": 0.0
+    },
+    {
+      "kind": "pipeline",
+      "pipeline": "q15_scale_1_0",
+      "accuracy": 0.6666666666666666,
+      "logit_max_abs_diff_vs_float": 7.446502685546875,
+      "prediction_agreement_vs_float": 0.85,
+      "input_max_abs_error_vs_float_zscore": 0.4097068661417991,
+      "clipped_fraction": 0.32864583333333336
+    },
+    {
+      "kind": "pipeline",
+      "pipeline": "q15_scale_2_0",
+      "accuracy": 0.8166666666666667,
+      "logit_max_abs_diff_vs_float": 0.009674072265625,
+      "prediction_agreement_vs_float": 1.0,
+      "input_max_abs_error_vs_float_zscore": 0.00035396325314596133,
+      "clipped_fraction": 0.0
+    },
+    {
+      "kind": "pipeline",
+      "pipeline": "zscore_int8",
+      "accuracy": 0.8166666666666667,
+      "logit_max_abs_diff_vs_float": 0.053070068359375,
+      "prediction_agreement_vs_float": 1.0,
+      "input_max_abs_error_vs_float_zscore": 0.004515996963931568,
+      "clipped_fraction": 0.0
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/08-input-preprocessing/experiments/normalization-parity/results/figures/pipeline-accuracy.png",
+    "D:/projects/2026/mica/08-input-preprocessing/experiments/normalization-parity/results/figures/logit-drift.png"
+  ],
+  "notes": [
+    "The model was trained on raw pixels in [0, 1]; the z-score pipelines deliberately test a distribution shift as well as numerical parity.",
+    "The calibration set is the 240-image generator run used for the reference model; the evaluation set uses a different seed.",
+    "Q1.15 inputs and the mean are quantised to 15 fractional bits; the reciprocal is Q8.8 and products are accumulated in int64.",
+    "value_scale 1.0 gives a [-1, 1) output range; value_scale 2.0 behaves like Q2.14 and represents z-scores up to 2.0.",
+    "Clipped fraction counts inputs whose z-score magnitude exceeds the chosen output range; int8 parameters are fitted to the tensor range, so it does not clip.",
+    "int8 uses per-tensor asymmetric affine parameters fitted to the float z-score tensor, then dequantises before the model.",
+    "All inference is float32 NumPy on a desktop; the fixed-point path quantises the input representation but the model itself is not an integer kernel.",
+    "Accuracy is on a synthetic 3-class generator, not a general vision benchmark."
+  ]
+}

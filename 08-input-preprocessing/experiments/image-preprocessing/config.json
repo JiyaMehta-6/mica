@@ -1,0 +1,8 @@
+{
+  "seed": 2026,
+  "eval_seed": 777,
+  "eval_per_class": 40,
+  "capture_size": 32,
+  "target_size": 8,
+  "int8_scale": 0.00392156862745098
+}

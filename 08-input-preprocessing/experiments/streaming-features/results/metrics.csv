@@ -1,0 +1,24 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,clips,24,clips,neutral
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_sizes,6,chunk sizes,neutral
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,batch_frames_per_clip,7,frames,neutral
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,batch_total_frames,168,frames,neutral
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,parity_pass,1,boolean,higher
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,max_abs_diff,4.440892098500626e-15,coefficient units,lower
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,naive_retention_100,0.0,fraction,higher
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,naive_retention_500,0.5714285714285714,fraction,higher
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,batch_p50_ms,0.9377,ms (desktop),lower
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,streaming_p50_ms_100,3.66635,ms (desktop),lower
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,streaming_overhead_ratio_100,3.9099392129679003,ratio,lower
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_64_frames,168,frames,neutral
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_64_p50_ms,3.7598000000000003,ms (desktop),lower
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_100_frames,168,frames,neutral
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_100_p50_ms,3.66635,ms (desktop),lower
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_137_frames,168,frames,neutral
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_137_p50_ms,1.9148,ms (desktop),lower
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_250_frames,168,frames,neutral
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_250_p50_ms,1.4555500000000001,ms (desktop),lower
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_500_frames,168,frames,neutral
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_500_p50_ms,1.27125,ms (desktop),lower
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_1000_frames,168,frames,neutral
+20261204T110034Z-0abbb077,2026-12-04T11:00:34+00:00,08-input-preprocessing,streaming-features,desktop,2026,chunk_1000_p50_ms,1.061,ms (desktop),lower

@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T105636Z-397ced9e",
+  "timestamp_utc": "2026-12-04T10:56:36+00:00",
+  "experiment": {
+    "domain": "08-input-preprocessing",
+    "name": "mfcc-from-scratch",
+    "title": "MFCC from scratch and direct-transform validation",
+    "description": "Frame synthetic tones, compute FFT/mel/DCT features, validate against a direct DFT and cosine-sum implementation, and check class separation.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "sample_rate": 4000.0,
+    "frame_length": 256,
+    "hop_length": 128,
+    "n_fft": 256,
+    "n_mels": 26,
+    "n_mfcc": 13,
+    "pad_end": true,
+    "dataset": "tone-clips"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-04T10:56:36+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "clips": {
+      "value": 24,
+      "unit": "clips",
+      "direction": "neutral"
+    },
+    "frames_per_clip": {
+      "value": 7,
+      "unit": "frames",
+      "direction": "neutral"
+    },
+    "feature_elements": {
+      "value": 91,
+      "unit": "coefficients",
+      "direction": "neutral"
+    },
+    "spectrum_max_abs_diff": {
+      "value": 1.3642420526593924e-12,
+      "unit": "power units",
+      "direction": "lower"
+    },
+    "dct_max_abs_diff": {
+      "value": 0.0,
+      "unit": "coefficient units",
+      "direction": "lower"
+    },
+    "filter_max_abs_diff": {
+      "value": 0.0,
+      "unit": "gain",
+      "direction": "lower"
+    },
+    "mfcc_max_abs_diff": {
+      "value": 3.588240815588506e-13,
+      "unit": "coefficient units",
+      "direction": "lower"
+    },
+    "validation_pass": {
+      "value": 1,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "nearest_centroid_accuracy": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "within_class_mean_distance": {
+      "value": 0.6884933282240251,
+      "unit": "coefficient distance",
+      "direction": "lower"
+    },
+    "between_class_min_distance": {
+      "value": 15.586625086776355,
+      "unit": "coefficient distance",
+      "direction": "higher"
+    },
+    "separation_ratio": {
+      "value": 22.638745283098384,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "class_0_count": {
+      "value": 8,
+      "unit": "clips",
+      "direction": "neutral"
+    },
+    "class_1_count": {
+      "value": 8,
+      "unit": "clips",
+      "direction": "neutral"
+    },
+    "class_2_count": {
+      "value": 8,
+      "unit": "clips",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "check": "fft_vs_direct_dft",
+      "max_abs_diff": 1.3642420526593924e-12
+    },
+    {
+      "check": "matrix_vs_direct_dct",
+      "max_abs_diff": 0.0
+    },
+    {
+      "check": "vectorised_vs_direct_mfcc",
+      "max_abs_diff": 3.588240815588506e-13,
+      "clips": 24
+    },
+    {
+      "check": "nearest_centroid",
+      "accuracy": 1.0,
+      "within_class_mean_distance": 0.6884933282240251,
+      "between_class_min_distance": 15.586625086776355
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/08-input-preprocessing/experiments/mfcc-from-scratch/results/figures/mfcc-heatmap.png"
+  ],
+  "notes": [
+    "Tone clips are the committed synthetic samples (3 classes, 8 clips each) and are not a speech corpus.",
+    "The direct path uses an explicit complex DFT and cosine-sum DCT; the mel band geometry is shared by construction.",
+    "Framing is 256 samples at 4 kHz (64 ms) with a 128-sample hop (32 ms); pad_end produces one zero-padded final frame.",
+    "Features are 13 orthonormal DCT coefficients per frame; no deltas, cepstral mean normalisation or liftering is applied.",
+    "Nearest-centroid accuracy uses the mean MFCC over frames as a single feature vector; it is a sanity check, not a classifier benchmark.",
+    "The pipeline is float64 and runs on a desktop. No fixed-point MFCC, CMSIS-DSP or MCU implementation is measured.",
+    "The sample rate is 4 kHz, so the 0-2 kHz band is narrow compared with speech at 16 kHz. Band edges and mel spacing are config-specific."
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T105941Z-dc0a7d2d",
+  "timestamp_utc": "2026-12-04T10:59:41+00:00",
+  "experiment": {
+    "domain": "08-input-preprocessing",
+    "name": "image-preprocessing",
+    "title": "Image resize and int8 pipeline parity",
+    "description": "Upsample synthetic images, downsample with bilinear, nearest and crop paths, quantise to int8, and compare accuracy and logits.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "eval_seed": 777,
+    "eval_per_class": 40,
+    "capture_size": 32,
+    "target_size": 8,
+    "int8_scale": 0.00392156862745098,
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
+    "dataset": "synthetic-images"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-04T10:59:41+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "images": {
+      "value": 120,
+      "unit": "images",
+      "direction": "neutral"
+    },
+    "capture_size": {
+      "value": 32,
+      "unit": "pixels",
+      "direction": "neutral"
+    },
+    "target_size": {
+      "value": 8,
+      "unit": "pixels",
+      "direction": "neutral"
+    },
+    "native_accuracy": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "bilinear_accuracy": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "bilinear_input_rmse": {
+      "value": 0.07569398095778707,
+      "unit": "pixel value",
+      "direction": "lower"
+    },
+    "bilinear_logit_drift": {
+      "value": 4.753573417663574,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "nearest_accuracy": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "nearest_input_rmse": {
+      "value": 0.08765616827978079,
+      "unit": "pixel value",
+      "direction": "lower"
+    },
+    "nearest_logit_drift": {
+      "value": 4.877839088439941,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "crop_accuracy": {
+      "value": 0.425,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "crop_input_rmse": {
+      "value": 0.5328403830013682,
+      "unit": "pixel value",
+      "direction": "lower"
+    },
+    "crop_logit_drift": {
+      "value": 23.295509338378906,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "int8_accuracy": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "int8_input_rmse": {
+      "value": 0.07573044147998213,
+      "unit": "pixel value",
+      "direction": "lower"
+    },
+    "int8_logit_drift": {
+      "value": 4.762787818908691,
+      "unit": "logit units",
+      "direction": "lower"
+    },
+    "int8_agreement": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "pipelines": {
+      "value": 5,
+      "unit": "pipelines",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "pipeline": "native_float",
+      "description": "original 8x8 input",
+      "accuracy": 1.0,
+      "logit_max_abs_diff_vs_native": 0.0,
+      "prediction_agreement_vs_native": 1.0,
+      "input_rmse_vs_native": 0.0,
+      "input_max_abs_error_vs_native": 0.0
+    },
+    {
+      "pipeline": "bilinear_float",
+      "description": "bilinear 32->8",
+      "accuracy": 1.0,
+      "logit_max_abs_diff_vs_native": 4.753573417663574,
+      "prediction_agreement_vs_native": 1.0,
+      "input_rmse_vs_native": 0.07569398095778707,
+      "input_max_abs_error_vs_native": 0.15623456239700317
+    },
+    {
+      "pipeline": "nearest_float",
+      "description": "nearest 32->8",
+      "accuracy": 1.0,
+      "logit_max_abs_diff_vs_native": 4.877839088439941,
+      "prediction_agreement_vs_native": 1.0,
+      "input_rmse_vs_native": 0.08765616827978079,
+      "input_max_abs_error_vs_native": 0.234375
+    },
+    {
+      "pipeline": "center_crop_float",
+      "description": "centered 8x8 crop",
+      "accuracy": 0.425,
+      "logit_max_abs_diff_vs_native": 23.295509338378906,
+      "prediction_agreement_vs_native": 0.425,
+      "input_rmse_vs_native": 0.5328403830013682,
+      "input_max_abs_error_vs_native": 1.0
+    },
+    {
+      "pipeline": "bilinear_int8",
+      "description": "bilinear 32->8, int8 input",
+      "accuracy": 1.0,
+      "logit_max_abs_diff_vs_native": 4.762787818908691,
+      "prediction_agreement_vs_native": 1.0,
+      "input_rmse_vs_native": 0.07573044147998213,
+      "input_max_abs_error_vs_native": 0.1568627506494522
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/08-input-preprocessing/experiments/image-preprocessing/results/figures/pipeline-accuracy.png",
+    "D:/projects/2026/mica/08-input-preprocessing/experiments/image-preprocessing/results/figures/input-error.png"
+  ],
+  "notes": [
+    "Native 8x8 images are upsampled to 32x32 and then downsampled; the capture step is synthetic and adds no new information.",
+    "Bilinear resize uses half-pixel centres and edge clamping; nearest-neighbour uses floor((dst + 0.5) * in / out).",
+    "The centre crop keeps the middle 8x8 pixels of the 32x32 image without resampling, so it changes the field of view.",
+    "The int8 path uses a fixed [0, 1] input mapping with scale 1/255 and zero point -128, not per-tensor calibration.",
+    "All pipelines use the same reference CNN weights and the same evaluation labels; the native pipeline is the comparison baseline.",
+    "Accuracy is on a synthetic 3-class generator, not a real camera or vision benchmark.",
+    "NumPy float32 inference on a desktop; no camera driver, ISP, DMA or integer inference kernel is involved."
+  ]
+}

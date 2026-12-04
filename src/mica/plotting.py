@@ -212,3 +212,30 @@ def plot_operator_chain(
     if footnote:
         ax.text(0.0, 0.06, footnote, fontsize=7.0, color="#4a5b64", ha="left")
     return save_figure(fig, path)
+
+
+def plot_heatmap(
+    matrix: np.ndarray,
+    path: Path,
+    *,
+    title: str,
+    xlabel: str,
+    ylabel: str,
+    colorbar_label: str | None = None,
+):
+    """Draw a 2-D matrix as a heatmap with a colour bar."""
+    plt = _pyplot()
+    values = np.asarray(matrix, dtype=float)
+    if values.ndim != 2:
+        raise ValueError("heatmap input must be 2-D")
+    height, width = values.shape
+    fig, ax = plt.subplots(figsize=(max(4.0, width * 0.34), max(2.4, height * 0.24)))
+    image = ax.imshow(values, aspect="auto", origin="lower", cmap="viridis")
+    ax.set_title(title, fontsize=10)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    ax.grid(False)
+    colorbar = fig.colorbar(image, ax=ax)
+    if colorbar_label:
+        colorbar.set_label(colorbar_label)
+    return save_figure(fig, path)

@@ -1,0 +1,16 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,clips,24,clips,neutral
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,frames_per_clip,7,frames,neutral
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,feature_elements,91,coefficients,neutral
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,spectrum_max_abs_diff,1.3642420526593924e-12,power units,lower
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,dct_max_abs_diff,0.0,coefficient units,lower
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,filter_max_abs_diff,0.0,gain,lower
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,mfcc_max_abs_diff,3.588240815588506e-13,coefficient units,lower
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,validation_pass,1,boolean,higher
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,nearest_centroid_accuracy,1.0,fraction,higher
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,within_class_mean_distance,0.6884933282240251,coefficient distance,lower
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,between_class_min_distance,15.586625086776355,coefficient distance,higher
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,separation_ratio,22.638745283098384,ratio,higher
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,class_0_count,8,clips,neutral
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,class_1_count,8,clips,neutral
+20261204T105636Z-397ced9e,2026-12-04T10:56:36+00:00,08-input-preprocessing,mfcc-from-scratch,desktop,2026,class_2_count,8,clips,neutral

@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T110034Z-0abbb077",
+  "timestamp_utc": "2026-12-04T11:00:34+00:00",
+  "experiment": {
+    "domain": "08-input-preprocessing",
+    "name": "streaming-features",
+    "title": "Streaming MFCC parity across chunk sizes",
+    "description": "Carry frame overlap across arbitrary chunks, compare with batch MFCC, quantify the frames lost by naive per-chunk extraction, and time both.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "sample_rate": 4000.0,
+    "frame_length": 256,
+    "hop_length": 128,
+    "n_fft": 256,
+    "n_mels": 26,
+    "n_mfcc": 13,
+    "pad_end": true,
+    "chunk_sizes": [
+      64,
+      100,
+      137,
+      250,
+      500,
+      1000
+    ],
+    "iterations": 40,
+    "warmup": 5,
+    "dataset": "tone-clips"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-04T11:00:34+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "clips": {
+      "value": 24,
+      "unit": "clips",
+      "direction": "neutral"
+    },
+    "chunk_sizes": {
+      "value": 6,
+      "unit": "chunk sizes",
+      "direction": "neutral"
+    },
+    "batch_frames_per_clip": {
+      "value": 7,
+      "unit": "frames",
+      "direction": "neutral"
+    },
+    "batch_total_frames": {
+      "value": 168,
+      "unit": "frames",
+      "direction": "neutral"
+    },
+    "parity_pass": {
+      "value": 1,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "max_abs_diff": {
+      "value": 4.440892098500626e-15,
+      "unit": "coefficient units",
+      "direction": "lower"
+    },
+    "naive_retention_100": {
+      "value": 0.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "naive_retention_500": {
+      "value": 0.5714285714285714,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "batch_p50_ms": {
+      "value": 0.9377,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "streaming_p50_ms_100": {
+      "value": 3.66635,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "streaming_overhead_ratio_100": {
+      "value": 3.9099392129679003,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "chunk_64_frames": {
+      "value": 168,
+      "unit": "frames",
+      "direction": "neutral"
+    },
+    "chunk_64_p50_ms": {
+      "value": 3.7598000000000003,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "chunk_100_frames": {
+      "value": 168,
+      "unit": "frames",
+      "direction": "neutral"
+    },
+    "chunk_100_p50_ms": {
+      "value": 3.66635,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "chunk_137_frames": {
+      "value": 168,
+      "unit": "frames",
+      "direction": "neutral"
+    },
+    "chunk_137_p50_ms": {
+      "value": 1.9148,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "chunk_250_frames": {
+      "value": 168,
+      "unit": "frames",
+      "direction": "neutral"
+    },
+    "chunk_250_p50_ms": {
+      "value": 1.4555500000000001,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "chunk_500_frames": {
+      "value": 168,
+      "unit": "frames",
+      "direction": "neutral"
+    },
+    "chunk_500_p50_ms": {
+      "value": 1.27125,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "chunk_1000_frames": {
+      "value": 168,
+      "unit": "frames",
+      "direction": "neutral"
+    },
+    "chunk_1000_p50_ms": {
+      "value": 1.061,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "streaming",
+      "chunk_size": 64,
+      "total_frames": 168,
+      "frames_per_clip": 7.0,
+      "shape_matches": true,
+      "max_abs_diff_vs_batch": 4.440892098500626e-15,
+      "p50_ms": 3.7598000000000003,
+      "p99_ms": 4.277444
+    },
+    {
+      "kind": "streaming",
+      "chunk_size": 100,
+      "total_frames": 168,
+      "frames_per_clip": 7.0,
+      "shape_matches": true,
+      "max_abs_diff_vs_batch": 4.440892098500626e-15,
+      "p50_ms": 3.66635,
+      "p99_ms": 4.22619
+    },
+    {
+      "kind": "streaming",
+      "chunk_size": 137,
+      "total_frames": 168,
+      "frames_per_clip": 7.0,
+      "shape_matches": true,
+      "max_abs_diff_vs_batch": 4.440892098500626e-15,
+      "p50_ms": 1.9148,
+      "p99_ms": 4.285634
+    },
+    {
+      "kind": "streaming",
+      "chunk_size": 250,
+      "total_frames": 168,
+      "frames_per_clip": 7.0,
+      "shape_matches": true,
+      "max_abs_diff_vs_batch": 1.7763568394002505e-15,
+      "p50_ms": 1.4555500000000001,
+      "p99_ms": 1.9647419999999998
+    },
+    {
+      "kind": "streaming",
+      "chunk_size": 500,
+      "total_frames": 168,
+      "frames_per_clip": 7.0,
+      "shape_matches": true,
+      "max_abs_diff_vs_batch": 1.7763568394002505e-15,
+      "p50_ms": 1.27125,
+      "p99_ms": 1.924353
+    },
+    {
+      "kind": "streaming",
+      "chunk_size": 1000,
+      "total_frames": 168,
+      "frames_per_clip": 7.0,
+      "shape_matches": true,
+      "max_abs_diff_vs_batch": 1.7763568394002505e-15,
+      "p50_ms": 1.061,
+      "p99_ms": 2.3169769999999996
+    },
+    {
+      "kind": "naive",
+      "chunk_size": 100,
+      "total_frames": 0,
+      "frame_retention": 0.0
+    },
+    {
+      "kind": "naive",
+      "chunk_size": 500,
+      "total_frames": 96,
+      "frame_retention": 0.5714285714285714
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/08-input-preprocessing/experiments/streaming-features/results/figures/extraction-time.png"
+  ],
+  "notes": [
+    "Batch and streaming use the same framing, window, mel filters and DCT; the only difference is how samples arrive.",
+    "Streaming keeps frame_length - hop_length overlap samples between pushes, so features are identical to the batch path.",
+    "The naive path computes MFCCs on each chunk independently with no overlap; it cannot see frames that cross a chunk boundary.",
+    "Frames include one zero-padded final frame when pad_end is true; the batch and streaming paths apply the same rule.",
+    "Timing is desktop Python/NumPy and includes per-push loop overhead; it is not an MCU streaming cost.",
+    "The clips are synthetic tones, 1,000 samples at 4 kHz. No microphone, DMA, ring buffer or interrupt-driven capture is modelled."
+  ]
+}

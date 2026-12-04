@@ -1,0 +1,13 @@
+{
+  "seed": 2026,
+  "sample_rate": 4000,
+  "frame_length": 256,
+  "hop_length": 128,
+  "n_fft": 256,
+  "n_mels": 26,
+  "n_mfcc": 13,
+  "pad_end": true,
+  "chunk_sizes": [64, 100, 137, 250, 500, 1000],
+  "iterations": 40,
+  "warmup": 5
+}
