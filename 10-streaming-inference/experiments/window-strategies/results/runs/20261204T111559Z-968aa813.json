@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T111559Z-968aa813",
+  "timestamp_utc": "2026-12-04T11:15:59+00:00",
+  "experiment": {
+    "domain": "10-streaming-inference",
+    "name": "window-strategies",
+    "title": "Sliding versus tumbling windows: latency, misses and compute",
+    "description": "Score a fixed RMS detector on a synthetic event stream across four window hops, reporting detection delay, missed events, false positives and evaluations per second.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "n_samples": 20000,
+    "sample_rate_hz": 1000.0,
+    "event_starts": [
+      2000,
+      5000,
+      8500,
+      12000,
+      16000
+    ],
+    "event_length": 80,
+    "event_amplitude": 0.6,
+    "noise_std": 0.03,
+    "window_length": 128,
+    "threshold": 0.2,
+    "hops": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "iterations": 60,
+    "warmup": 5
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-04T11:15:59+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "events": {
+      "value": 5,
+      "unit": "events",
+      "direction": "neutral"
+    },
+    "stream_duration_s": {
+      "value": 20.0,
+      "unit": "s",
+      "direction": "neutral"
+    },
+    "window_length": {
+      "value": 128,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "hop_16_detected": {
+      "value": 5,
+      "unit": "events",
+      "direction": "higher"
+    },
+    "hop_16_latency_samples": {
+      "value": 64.0,
+      "unit": "samples",
+      "direction": "lower"
+    },
+    "hop_16_evaluations_per_s": {
+      "value": 62.15,
+      "unit": "evaluations/s",
+      "direction": "neutral"
+    },
+    "hop_64_detected": {
+      "value": 5,
+      "unit": "events",
+      "direction": "higher"
+    },
+    "hop_64_latency_samples": {
+      "value": 96.0,
+      "unit": "samples",
+      "direction": "lower"
+    },
+    "hop_64_evaluations_per_s": {
+      "value": 15.55,
+      "unit": "evaluations/s",
+      "direction": "neutral"
+    },
+    "tumbling_detected": {
+      "value": 3,
+      "unit": "events",
+      "direction": "higher"
+    },
+    "tumbling_latency_samples": {
+      "value": 120.0,
+      "unit": "samples",
+      "direction": "lower"
+    },
+    "tumbling_evaluations_per_s": {
+      "value": 7.8,
+      "unit": "evaluations/s",
+      "direction": "neutral"
+    },
+    "evaluation_reduction_16_to_64": {
+      "value": 3.9967845659163985,
+      "unit": "ratio",
+      "direction": "neutral"
+    },
+    "false_positives_total": {
+      "value": 0,
+      "unit": "windows",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "strategy",
+      "strategy": "sliding_hop_16",
+      "hop": 16,
+      "windows": 1243,
+      "evaluations_per_second": 62.15,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 64.0,
+      "max_latency_samples": 72,
+      "latencies": [
+        64,
+        72,
+        60,
+        64,
+        64
+      ],
+      "batch_rms_p50_ms": 2.50115,
+      "batch_rms_p99_ms": 3.4331849999999973
+    },
+    {
+      "kind": "strategy",
+      "strategy": "sliding_hop_32",
+      "hop": 32,
+      "windows": 622,
+      "evaluations_per_second": 31.1,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 76.0,
+      "max_latency_samples": 88,
+      "latencies": [
+        80,
+        88,
+        76,
+        64,
+        64
+      ],
+      "batch_rms_p50_ms": 1.65795,
+      "batch_rms_p99_ms": 2.12299
+    },
+    {
+      "kind": "strategy",
+      "strategy": "sliding_hop_64",
+      "hop": 64,
+      "windows": 311,
+      "evaluations_per_second": 15.55,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 96.0,
+      "max_latency_samples": 120,
+      "latencies": [
+        112,
+        120,
+        76,
+        96,
+        64
+      ],
+      "batch_rms_p50_ms": 0.32015,
+      "batch_rms_p99_ms": 0.6762769999999994
+    },
+    {
+      "kind": "strategy",
+      "strategy": "sliding_hop_128",
+      "hop": 128,
+      "windows": 156,
+      "evaluations_per_second": 7.8,
+      "detected_events": 3,
+      "missed_events": 2,
+      "false_positive_windows": 0,
+      "median_latency_samples": 120.0,
+      "max_latency_samples": 128,
+      "latencies": [
+        null,
+        120,
+        76,
+        null,
+        128
+      ],
+      "batch_rms_p50_ms": 0.20629999999999998,
+      "batch_rms_p99_ms": 0.4327839999999999
+    },
+    {
+      "kind": "strategy",
+      "strategy": "tumbling",
+      "hop": 128,
+      "windows": 156,
+      "evaluations_per_second": 7.8,
+      "detected_events": 3,
+      "missed_events": 2,
+      "false_positive_windows": 0,
+      "median_latency_samples": 120.0,
+      "max_latency_samples": 128,
+      "latencies": [
+        null,
+        120,
+        76,
+        null,
+        128
+      ],
+      "batch_rms_p50_ms": 0.21015,
+      "batch_rms_p99_ms": 0.46693099999999993
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/10-streaming-inference/experiments/window-strategies/results/figures/latency-vs-hop.png",
+    "D:/projects/2026/mica/10-streaming-inference/experiments/window-strategies/results/figures/evaluations-vs-hop.png"
+  ],
+  "notes": [
+    "Events are Hann-windowed 50 Hz bursts of 80 samples in Gaussian baseline noise; the truth mask is known exactly.",
+    "The detector is the window RMS compared with a fixed threshold of 0.2; it is not a learned model.",
+    "Latency is measured in stream samples from event start to the end of the first detecting window; it is algorithmic delay, not wall-clock inference time.",
+    "A false positive is a detecting window that does not overlap any event sample.",
+    "Tumbling windows are non-overlapping 128-sample blocks; an event that straddles a block boundary is split between two windows.",
+    "The RMS cost is measured on the host in batch over all windows of a strategy; it excludes buffer management and detection logic.",
+    "Evaluations per second is windows divided by stream duration; it is the model-side compute rate for this detector, not an MCU benchmark.",
+    "No interrupts, DMA, sensor clock, RTOS scheduling or real-time deadline is modelled."
+  ]
+}

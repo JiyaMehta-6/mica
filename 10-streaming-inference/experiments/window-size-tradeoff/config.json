@@ -1,0 +1,14 @@
+{
+  "seed": 2026,
+  "n_samples": 20000,
+  "sample_rate_hz": 1000,
+  "event_starts": [2000, 5000, 8500, 12000, 16000],
+  "event_length": 80,
+  "event_amplitude": 0.6,
+  "noise_std": 0.03,
+  "window_lengths": [32, 64, 128, 256, 512],
+  "hop_fraction": 0.25,
+  "threshold": 0.2,
+  "iterations": 50,
+  "warmup": 5
+}

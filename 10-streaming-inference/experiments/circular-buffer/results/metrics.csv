@@ -1,0 +1,25 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,capacity,256,samples,neutral
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,pushes_per_sequence,10000,pushes,neutral
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,sequences,5,sequences,neutral
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,total_mismatches,1280,samples,lower
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,expected_overwrites,48720,pushes,neutral
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,buffer_bytes,1024,bytes,lower
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,p50_push_ns,293.6,ns (desktop),lower
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,p99_push_ns,537.9360000000003,ns (desktop),lower
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,pushes_per_second,3405994.550408719,pushes/s (desktop),higher
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,underrun_returns_available,5,samples,neutral
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,overwrite_head_value,3.0,sample value,neutral
+20261204T111449Z-66fe4166,2026-12-04T11:14:49+00:00,10-streaming-inference,circular-buffer,desktop,2026,overwrite_tail_value,10.0,sample value,neutral
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,capacity,256,samples,neutral
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,pushes_per_sequence,10000,pushes,neutral
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,sequences,5,sequences,neutral
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,total_mismatches,0,samples,lower
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,expected_overwrites,48720,pushes,neutral
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,buffer_bytes,1024,bytes,lower
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,p50_push_ns,826.1,ns (desktop),lower
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,p99_push_ns,2571.058,ns (desktop),lower
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,pushes_per_second,1210507.202517855,pushes/s (desktop),higher
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,underrun_returns_available,5,samples,neutral
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,overwrite_head_value,3.0,sample value,neutral
+20261204T111504Z-a7db87bf,2026-12-04T11:15:04+00:00,10-streaming-inference,circular-buffer,desktop,2026,overwrite_tail_value,10.0,sample value,neutral

@@ -1,0 +1,537 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T111716Z-e850f773",
+  "timestamp_utc": "2026-12-04T11:17:16+00:00",
+  "experiment": {
+    "domain": "10-streaming-inference",
+    "name": "missing-samples",
+    "title": "Detection under dropped, duplicated and delayed samples",
+    "description": "Corrupt a known event stream and score a fixed RMS detector: note missed events, false positives, latency and filled-signal error.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "n_samples": 20000,
+    "sample_rate_hz": 1000.0,
+    "event_starts": [
+      2000,
+      5000,
+      8500,
+      12000,
+      16000
+    ],
+    "event_length": 80,
+    "event_amplitude": 0.6,
+    "noise_std": 0.03,
+    "window_length": 128,
+    "hop": 32,
+    "threshold": 0.2,
+    "drop_rates": [
+      0.0,
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "duplicate_rates": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "delays": [
+      10,
+      50,
+      100
+    ],
+    "fill_strategies": [
+      "hold",
+      "zero"
+    ]
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-04T11:17:16+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "events": {
+      "value": 5,
+      "unit": "events",
+      "direction": "neutral"
+    },
+    "clean_detected": {
+      "value": 5,
+      "unit": "events",
+      "direction": "higher"
+    },
+    "clean_latency_samples": {
+      "value": 76.0,
+      "unit": "samples",
+      "direction": "lower"
+    },
+    "drop_10_hold_detected": {
+      "value": 5,
+      "unit": "events",
+      "direction": "higher"
+    },
+    "drop_10_hold_latency_samples": {
+      "value": 76.0,
+      "unit": "samples",
+      "direction": "lower"
+    },
+    "drop_10_hold_rmse": {
+      "value": 0.013929398942686319,
+      "unit": "sensor units",
+      "direction": "lower"
+    },
+    "drop_10_zero_detected": {
+      "value": 1,
+      "unit": "events",
+      "direction": "higher"
+    },
+    "drop_20_hold_detected": {
+      "value": 4,
+      "unit": "events",
+      "direction": "higher"
+    },
+    "drop_20_zero_detected": {
+      "value": 0,
+      "unit": "events",
+      "direction": "higher"
+    },
+    "duplicate_10_detected": {
+      "value": 4,
+      "unit": "events",
+      "direction": "higher"
+    },
+    "duplicate_10_false_positives": {
+      "value": 0,
+      "unit": "windows",
+      "direction": "lower"
+    },
+    "delay_50_detected": {
+      "value": 5,
+      "unit": "events",
+      "direction": "higher"
+    },
+    "delay_50_false_positives": {
+      "value": 0,
+      "unit": "windows",
+      "direction": "lower"
+    },
+    "delay_100_detected": {
+      "value": 5,
+      "unit": "events",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "clean",
+      "mode": "clean",
+      "rate": 0.0,
+      "fill": "none",
+      "rmse_vs_clean": 0.0,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 76.0,
+      "max_latency_samples": 88,
+      "nan_windows": 0,
+      "latencies": [
+        80,
+        88,
+        76,
+        64,
+        64
+      ]
+    },
+    {
+      "kind": "drop",
+      "mode": "drop",
+      "rate": 0.0,
+      "fill": "hold",
+      "missing_samples": 0,
+      "rmse_vs_clean": 0.0,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 76.0,
+      "max_latency_samples": 88,
+      "nan_windows": 0,
+      "latencies": [
+        80,
+        88,
+        76,
+        64,
+        64
+      ]
+    },
+    {
+      "kind": "drop",
+      "mode": "drop",
+      "rate": 0.0,
+      "fill": "zero",
+      "missing_samples": 0,
+      "rmse_vs_clean": 0.0,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 76.0,
+      "max_latency_samples": 88,
+      "nan_windows": 0,
+      "latencies": [
+        80,
+        88,
+        76,
+        64,
+        64
+      ]
+    },
+    {
+      "kind": "drop",
+      "mode": "drop",
+      "rate": 0.01,
+      "fill": "hold",
+      "missing_samples": 177,
+      "rmse_vs_clean": 0.0039550984304053734,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 76.0,
+      "max_latency_samples": 88,
+      "nan_windows": 0,
+      "latencies": [
+        80,
+        88,
+        76,
+        64,
+        64
+      ]
+    },
+    {
+      "kind": "drop",
+      "mode": "drop",
+      "rate": 0.01,
+      "fill": "zero",
+      "missing_samples": 177,
+      "rmse_vs_clean": 0.002992246066797694,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 76.0,
+      "max_latency_samples": 88,
+      "nan_windows": 0,
+      "latencies": [
+        80,
+        88,
+        76,
+        64,
+        64
+      ]
+    },
+    {
+      "kind": "drop",
+      "mode": "drop",
+      "rate": 0.05,
+      "fill": "hold",
+      "missing_samples": 949,
+      "rmse_vs_clean": 0.009949952358470484,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 76.0,
+      "max_latency_samples": 88,
+      "nan_windows": 0,
+      "latencies": [
+        80,
+        88,
+        76,
+        64,
+        64
+      ]
+    },
+    {
+      "kind": "drop",
+      "mode": "drop",
+      "rate": 0.05,
+      "fill": "zero",
+      "missing_samples": 949,
+      "rmse_vs_clean": 0.011256302077911718,
+      "windows": 622,
+      "detected_events": 2,
+      "missed_events": 3,
+      "false_positive_windows": 0,
+      "median_latency_samples": 76.0,
+      "max_latency_samples": 88,
+      "nan_windows": 0,
+      "latencies": [
+        null,
+        88,
+        null,
+        null,
+        64
+      ]
+    },
+    {
+      "kind": "drop",
+      "mode": "drop",
+      "rate": 0.1,
+      "fill": "hold",
+      "missing_samples": 1965,
+      "rmse_vs_clean": 0.013929398942686319,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 76.0,
+      "max_latency_samples": 88,
+      "nan_windows": 0,
+      "latencies": [
+        80,
+        88,
+        76,
+        64,
+        64
+      ]
+    },
+    {
+      "kind": "drop",
+      "mode": "drop",
+      "rate": 0.1,
+      "fill": "zero",
+      "missing_samples": 1965,
+      "rmse_vs_clean": 0.014562224446918813,
+      "windows": 622,
+      "detected_events": 1,
+      "missed_events": 4,
+      "false_positive_windows": 0,
+      "median_latency_samples": 64.0,
+      "max_latency_samples": 64,
+      "nan_windows": 0,
+      "latencies": [
+        null,
+        null,
+        null,
+        null,
+        64
+      ]
+    },
+    {
+      "kind": "drop",
+      "mode": "drop",
+      "rate": 0.2,
+      "fill": "hold",
+      "missing_samples": 3954,
+      "rmse_vs_clean": 0.019730038212780132,
+      "windows": 622,
+      "detected_events": 4,
+      "missed_events": 1,
+      "false_positive_windows": 0,
+      "median_latency_samples": 78.0,
+      "max_latency_samples": 88,
+      "nan_windows": 0,
+      "latencies": [
+        80,
+        88,
+        76,
+        null,
+        64
+      ]
+    },
+    {
+      "kind": "drop",
+      "mode": "drop",
+      "rate": 0.2,
+      "fill": "zero",
+      "missing_samples": 3954,
+      "rmse_vs_clean": 0.02091739426300766,
+      "windows": 622,
+      "detected_events": 0,
+      "missed_events": 5,
+      "false_positive_windows": 0,
+      "median_latency_samples": null,
+      "max_latency_samples": null,
+      "nan_windows": 0,
+      "latencies": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "mode": "duplicate",
+      "rate": 0.01,
+      "fill": "none",
+      "changed_samples": 221,
+      "rmse_vs_clean": 0.0039036867638311376,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 76.0,
+      "max_latency_samples": 88,
+      "nan_windows": 0,
+      "latencies": [
+        80,
+        88,
+        76,
+        64,
+        64
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "mode": "duplicate",
+      "rate": 0.05,
+      "fill": "none",
+      "changed_samples": 983,
+      "rmse_vs_clean": 0.009385446254397939,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 64.0,
+      "max_latency_samples": 80,
+      "nan_windows": 0,
+      "latencies": [
+        80,
+        56,
+        76,
+        64,
+        64
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "mode": "duplicate",
+      "rate": 0.1,
+      "fill": "none",
+      "changed_samples": 1969,
+      "rmse_vs_clean": 0.013631461072651204,
+      "windows": 622,
+      "detected_events": 4,
+      "missed_events": 1,
+      "false_positive_windows": 0,
+      "median_latency_samples": 70.0,
+      "max_latency_samples": 96,
+      "nan_windows": 0,
+      "latencies": [
+        null,
+        56,
+        76,
+        96,
+        64
+      ]
+    },
+    {
+      "kind": "delay",
+      "mode": "delay",
+      "rate": 0.0,
+      "fill": "zero",
+      "delay_samples": 10,
+      "rmse_vs_clean": 0.08334627760122038,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 88.0,
+      "max_latency_samples": 96,
+      "nan_windows": 0,
+      "latencies": [
+        80,
+        88,
+        76,
+        96,
+        96
+      ]
+    },
+    {
+      "kind": "delay",
+      "mode": "delay",
+      "rate": 0.0,
+      "fill": "zero",
+      "delay_samples": 50,
+      "rmse_vs_clean": 0.0684103604933962,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 0,
+      "median_latency_samples": 120.0,
+      "max_latency_samples": 128,
+      "nan_windows": 0,
+      "latencies": [
+        112,
+        120,
+        108,
+        128,
+        128
+      ]
+    },
+    {
+      "kind": "delay",
+      "mode": "delay",
+      "rate": 0.0,
+      "fill": "zero",
+      "delay_samples": 100,
+      "rmse_vs_clean": 0.06726089277931047,
+      "windows": 622,
+      "detected_events": 5,
+      "missed_events": 0,
+      "false_positive_windows": 7,
+      "median_latency_samples": 172.0,
+      "max_latency_samples": 184,
+      "nan_windows": 0,
+      "latencies": [
+        176,
+        184,
+        172,
+        160,
+        160
+      ]
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/10-streaming-inference/experiments/missing-samples/results/figures/drop-detection.png",
+    "D:/projects/2026/mica/10-streaming-inference/experiments/missing-samples/results/figures/drop-error.png"
+  ],
+  "notes": [
+    "Missing samples are marked NaN and then filled by holding the previous value or by zero; a real driver might also interpolate or request retransmission.",
+    "Duplicate corruption replaces a sample with the previous value, modelling a repeated read rather than inserted extra samples.",
+    "Delay corruption shifts the whole stream and zero-fills the start, modelling timestamp misalignment without changing sample count.",
+    "The detector and threshold are identical across settings; a production system might adapt the threshold to the error rate.",
+    "The truth mask is from the uncorrupted stream, so latency is measured against the real event positions, not the corrupted signal.",
+    "False positives are detecting windows that do not overlap any true event sample, including the startup zero-fill for delayed streams.",
+    "This is a host simulation of stream corruption, not a bus, DMA, FIFO overrun or real-time scheduler experiment."
+  ]
+}

@@ -36,7 +36,7 @@ an analysis of the trade-offs involved.
 | 07 | [Inference Runtime](07-inference-runtime/) | Interpreter lifecycle, operator registration, scheduling, RTOS | Implemented (desktop + simulation) |
 | 08 | [Input Preprocessing](08-input-preprocessing/) | Normalisation, image transforms, FFT/MFCC, parity | Implemented (desktop) |
 | 09 | [Sensor Acquisition](09-sensor-acquisition/) | ADC sampling, calibration, noise, sampling jitter | Implemented (simulated hardware) |
-| 10 | [Streaming Inference](10-streaming-inference/) | Sliding/tumbling windows, circular buffers, continuous inference | Planned |
+| 10 | [Streaming Inference](10-streaming-inference/) | Sliding/tumbling windows, circular buffers, continuous inference | Implemented (desktop) |
 | 11 | [Sensor Fusion](11-sensor-fusion/) | Early/late fusion, complementary and Kalman filters | Planned |
 | 12 | [Latency Profiling](12-latency-profiling/) | P50/P90/P99, cold start, throughput, layer profiles | Implemented (desktop) |
 | 13 | [Power Profiling](13-power-profiling/) | Energy per inference, sleep/wake, duty cycling, battery life | Planned |

@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T111504Z-a7db87bf",
+  "timestamp_utc": "2026-12-04T11:15:04+00:00",
+  "experiment": {
+    "domain": "10-streaming-inference",
+    "name": "circular-buffer",
+    "title": "Fixed-capacity circular buffer semantics and cost",
+    "description": "Compare a preallocated ring buffer with deque(maxlen) on random streams, then measure steady-state push cost and footprint.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "capacity": 256,
+    "pushes": 10000,
+    "sequences": 5,
+    "iterations": 120,
+    "warmup": 10,
+    "inner_loops": 500
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-04T11:15:04+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "capacity": {
+      "value": 256,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "pushes_per_sequence": {
+      "value": 10000,
+      "unit": "pushes",
+      "direction": "neutral"
+    },
+    "sequences": {
+      "value": 5,
+      "unit": "sequences",
+      "direction": "neutral"
+    },
+    "total_mismatches": {
+      "value": 0,
+      "unit": "samples",
+      "direction": "lower"
+    },
+    "expected_overwrites": {
+      "value": 48720,
+      "unit": "pushes",
+      "direction": "neutral"
+    },
+    "buffer_bytes": {
+      "value": 1024,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "p50_push_ns": {
+      "value": 826.1,
+      "unit": "ns (desktop)",
+      "direction": "lower"
+    },
+    "p99_push_ns": {
+      "value": 2571.058,
+      "unit": "ns (desktop)",
+      "direction": "lower"
+    },
+    "pushes_per_second": {
+      "value": 1210507.202517855,
+      "unit": "pushes/s (desktop)",
+      "direction": "higher"
+    },
+    "underrun_returns_available": {
+      "value": 5,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "overwrite_head_value": {
+      "value": 3.0,
+      "unit": "sample value",
+      "direction": "neutral"
+    },
+    "overwrite_tail_value": {
+      "value": 10.0,
+      "unit": "sample value",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "sequence",
+      "sequence": 0,
+      "pushes": 10000,
+      "capacity": 256,
+      "overwritten": 9744,
+      "final_count": 256,
+      "mismatches": 0,
+      "dropped_counter_matches": true
+    },
+    {
+      "kind": "sequence",
+      "sequence": 1,
+      "pushes": 10000,
+      "capacity": 256,
+      "overwritten": 9744,
+      "final_count": 256,
+      "mismatches": 0,
+      "dropped_counter_matches": true
+    },
+    {
+      "kind": "sequence",
+      "sequence": 2,
+      "pushes": 10000,
+      "capacity": 256,
+      "overwritten": 9744,
+      "final_count": 256,
+      "mismatches": 0,
+      "dropped_counter_matches": true
+    },
+    {
+      "kind": "sequence",
+      "sequence": 3,
+      "pushes": 10000,
+      "capacity": 256,
+      "overwritten": 9744,
+      "final_count": 256,
+      "mismatches": 0,
+      "dropped_counter_matches": true
+    },
+    {
+      "kind": "sequence",
+      "sequence": 4,
+      "pushes": 10000,
+      "capacity": 256,
+      "overwritten": 9744,
+      "final_count": 256,
+      "mismatches": 0,
+      "dropped_counter_matches": true
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/10-streaming-inference/experiments/circular-buffer/results/figures/push-latency.png"
+  ],
+  "notes": [
+    "The ring buffer allocates its backing array once; push and latest use modular indexing and copies only when the caller asks for a contiguous view.",
+    "Overwrite-oldest semantics are compared against collections.deque(maxlen=capacity) on five independent random streams.",
+    "The measured push cost is a Python method call in steady state where the buffer is already full; it includes the overwrite bookkeeping.",
+    "The 4-byte element size assumes float32 sample storage. The Python object overhead is not included.",
+    "No interrupt, DMA, lock, ISR-to-thread hand-off or MCU memory model is modelled.",
+    "This is a host measurement, not an embedded cycle count."
+  ]
+}

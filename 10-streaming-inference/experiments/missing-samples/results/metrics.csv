@@ -1,0 +1,15 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,events,5,events,neutral
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,clean_detected,5,events,higher
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,clean_latency_samples,76.0,samples,lower
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,drop_10_hold_detected,5,events,higher
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,drop_10_hold_latency_samples,76.0,samples,lower
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,drop_10_hold_rmse,0.013929398942686319,sensor units,lower
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,drop_10_zero_detected,1,events,higher
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,drop_20_hold_detected,4,events,higher
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,drop_20_zero_detected,0,events,higher
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,duplicate_10_detected,4,events,higher
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,duplicate_10_false_positives,0,windows,lower
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,delay_50_detected,5,events,higher
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,delay_50_false_positives,0,windows,lower
+20261204T111716Z-e850f773,2026-12-04T11:17:16+00:00,10-streaming-inference,missing-samples,simulated-hardware,2026,delay_100_detected,5,events,higher

@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "capacity": 256,
+  "pushes": 10000,
+  "sequences": 5,
+  "iterations": 120,
+  "warmup": 10,
+  "inner_loops": 500
+}

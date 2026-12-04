@@ -120,6 +120,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Streaming Inference",
         "Sliding/tumbling windows, circular buffers, continuous inference, "
         "segmentation and missing-sample behaviour.",
+        status="implemented",
     ),
     Domain(
         "11",

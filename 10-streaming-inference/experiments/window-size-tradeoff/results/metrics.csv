@@ -1,0 +1,13 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,window_lengths,5,settings,neutral
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,events,5,events,neutral
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,event_length,80,samples,neutral
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,best_detected,5,events,higher
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,window_32_detected,5,events,higher
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,window_64_detected,5,events,higher
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,window_128_detected,5,events,higher
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,window_512_detected,0,events,higher
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,window_32_latency_samples,40.0,samples,lower
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,window_128_latency_samples,76.0,samples,lower
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,window_32_evaluations_per_s,124.85,evaluations/s,neutral
+20261204T111633Z-ffce7d8e,2026-12-04T11:16:33+00:00,10-streaming-inference,window-size-tradeoff,desktop,2026,window_512_evaluations_per_s,7.65,evaluations/s,neutral

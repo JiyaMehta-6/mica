@@ -1,0 +1,15 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,events,5,events,neutral
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,stream_duration_s,20.0,s,neutral
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,window_length,128,samples,neutral
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,hop_16_detected,5,events,higher
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,hop_16_latency_samples,64.0,samples,lower
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,hop_16_evaluations_per_s,62.15,evaluations/s,neutral
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,hop_64_detected,5,events,higher
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,hop_64_latency_samples,96.0,samples,lower
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,hop_64_evaluations_per_s,15.55,evaluations/s,neutral
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,tumbling_detected,3,events,higher
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,tumbling_latency_samples,120.0,samples,lower
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,tumbling_evaluations_per_s,7.8,evaluations/s,neutral
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,evaluation_reduction_16_to_64,3.9967845659163985,ratio,neutral
+20261204T111559Z-968aa813,2026-12-04T11:15:59+00:00,10-streaming-inference,window-strategies,desktop,2026,false_positives_total,0,windows,lower
