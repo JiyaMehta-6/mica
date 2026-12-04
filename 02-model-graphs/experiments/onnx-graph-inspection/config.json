@@ -1,0 +1,6 @@
+{
+  "seed": 2026,
+  "opset": 17,
+  "samples": 30,
+  "tolerance": 1e-05
+}

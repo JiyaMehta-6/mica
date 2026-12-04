@@ -1,0 +1,25 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,nodes,7,nodes,lower
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,unique_operators,5,operators,lower
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,initializer_tensors,6,tensors,neutral
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,initializer_bytes,5196,bytes,lower
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,file_bytes,5903,bytes,lower
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,opset,17,version,neutral
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,ir_version,14,version,neutral
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,inferred_tensors,8,tensors,neutral
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,parity_max_abs_diff,3.682896614074707,logit units,lower
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,parity_mean_abs_diff,1.279185175895691,logit units,lower
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,prediction_agreement,1.0,ratio,higher
+20261203T114024Z-72c6e5e1,2026-12-03T11:40:24+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,parity_pass,0,boolean,higher
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,nodes,7,nodes,lower
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,unique_operators,5,operators,lower
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,initializer_tensors,6,tensors,neutral
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,initializer_bytes,5196,bytes,lower
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,file_bytes,5884,bytes,lower
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,opset,17,version,neutral
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,ir_version,14,version,neutral
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,inferred_tensors,8,tensors,neutral
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,parity_max_abs_diff,2.384185791015625e-06,logit units,lower
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,parity_mean_abs_diff,3.470314879905345e-07,logit units,lower
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,prediction_agreement,1.0,ratio,higher
+20261203T114041Z-e6d1723e,2026-12-03T11:40:41+00:00,02-model-graphs,onnx-graph-inspection,desktop,2026,parity_pass,1,boolean,higher

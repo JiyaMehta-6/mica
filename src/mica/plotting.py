@@ -134,3 +134,81 @@ def plot_grouped_bars(
     ax.set_ylabel(ylabel)
     ax.legend(frameon=False)
     return save_figure(fig, path)
+
+
+def plot_operator_chain(
+    steps: Sequence[dict[str, str]],
+    path: Path,
+    *,
+    title: str,
+    footnote: str | None = None,
+):
+    """Draw a left-to-right chain of operator boxes.
+
+    Each step needs a ``label`` (usually name and operator type) and may carry a
+    ``detail`` line such as the output dtype and shape. The layout is fixed:
+    every box has the same width and the same gap, so the figure is reproducible.
+    """
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+    plt = _pyplot()
+    count = max(1, len(steps))
+    spacing = 1.62
+    box_width = 1.46
+    fig, ax = plt.subplots(figsize=(max(6.0, spacing * count), 3.0))
+    ax.set_xlim(-0.15, spacing * count)
+    ax.set_ylim(0.0, 1.0)
+    ax.axis("off")
+
+    box_height = 0.46
+    bottom = 0.30
+    for index, step in enumerate(steps):
+        left = index * spacing
+        box = FancyBboxPatch(
+            (left, bottom),
+            box_width,
+            box_height,
+            boxstyle="round,pad=0.02,rounding_size=0.06",
+            linewidth=1.0,
+            edgecolor="#2f4f5f",
+            facecolor="#d8e6ee",
+        )
+        ax.add_patch(box)
+        longest_line = max(len(line) for line in step["label"].split("\n"))
+        label_size = 8.0 if longest_line <= 12 else 6.2
+        ax.text(
+            left + box_width / 2,
+            bottom + box_height * 0.68,
+            step["label"],
+            ha="center",
+            va="center",
+            fontsize=label_size,
+            fontweight="bold",
+            linespacing=1.15,
+        )
+        detail = step.get("detail")
+        if detail:
+            ax.text(
+                left + box_width / 2,
+                bottom + box_height * 0.24,
+                detail,
+                ha="center",
+                va="center",
+                fontsize=6.4,
+                color="#33434c",
+            )
+        if index < count - 1:
+            arrow = FancyArrowPatch(
+                (left + box_width + 0.015, bottom + box_height / 2),
+                ((index + 1) * spacing - 0.015, bottom + box_height / 2),
+                arrowstyle="-|>",
+                mutation_scale=9,
+                linewidth=1.0,
+                color="#2f4f5f",
+            )
+            ax.add_patch(arrow)
+
+    ax.set_title(title, fontsize=10)
+    if footnote:
+        ax.text(0.0, 0.06, footnote, fontsize=7.0, color="#4a5b64", ha="left")
+    return save_figure(fig, path)

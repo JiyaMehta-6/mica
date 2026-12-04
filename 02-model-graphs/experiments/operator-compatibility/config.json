@@ -1,0 +1,20 @@
+{
+  "seed": 2026,
+  "opset": 17,
+  "profiles": {
+    "tflm-ops": {
+      "Conv": {"mapped": "Conv2D", "status": "supported"},
+      "Relu": {"mapped": "Relu", "status": "supported"},
+      "GlobalAveragePool": {"mapped": "Mean + Reshape", "status": "lowering"},
+      "Flatten": {"mapped": "Reshape", "status": "supported"},
+      "Gemm": {"mapped": "FullyConnected", "status": "supported"}
+    },
+    "cmsis-nn-kernels": {
+      "Conv": {"mapped": "arm_convolve_s8", "status": "supported"},
+      "Relu": {"mapped": "fused in preceding kernel", "status": "lowering"},
+      "GlobalAveragePool": {"mapped": "arm_avgpool_s8 + reshape", "status": "lowering"},
+      "Flatten": {"mapped": "host-side view", "status": "lowering"},
+      "Gemm": {"mapped": "arm_fully_connected_s8", "status": "supported"}
+    }
+  }
+}

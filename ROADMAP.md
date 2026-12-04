@@ -49,7 +49,7 @@ Priority domains, implemented as measured desktop experiments with tests.
 
 | Domain | Status |
 |---|---|
-| 02 Model Graphs & Interoperability | Planned |
+| 02 Model Graphs & Interoperability | Implemented (desktop) |
 | 05 Operator & Kernel Optimization | Planned |
 | 07 Inference Runtime & Scheduling | Planned |
 | 08 Input Pipeline & Preprocessing | Planned |

@@ -1,0 +1,12 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261203T114103Z-5c72941b,2026-12-03T11:41:03+00:00,02-model-graphs,operator-compatibility,desktop,2026,nodes,7,nodes,neutral
+20261203T114103Z-5c72941b,2026-12-03T11:41:03+00:00,02-model-graphs,operator-compatibility,desktop,2026,unique_operators,5,operators,neutral
+20261203T114103Z-5c72941b,2026-12-03T11:41:03+00:00,02-model-graphs,operator-compatibility,desktop,2026,profiles,2,profiles,neutral
+20261203T114103Z-5c72941b,2026-12-03T11:41:03+00:00,02-model-graphs,operator-compatibility,desktop,2026,tflm_ops_supported_nodes,6,nodes,higher
+20261203T114103Z-5c72941b,2026-12-03T11:41:03+00:00,02-model-graphs,operator-compatibility,desktop,2026,tflm_ops_lowering_nodes,1,nodes,lower
+20261203T114103Z-5c72941b,2026-12-03T11:41:03+00:00,02-model-graphs,operator-compatibility,desktop,2026,tflm_ops_unsupported_nodes,0,nodes,lower
+20261203T114103Z-5c72941b,2026-12-03T11:41:03+00:00,02-model-graphs,operator-compatibility,desktop,2026,tflm_ops_direct_ratio,0.8571428571428571,ratio,higher
+20261203T114103Z-5c72941b,2026-12-03T11:41:03+00:00,02-model-graphs,operator-compatibility,desktop,2026,cmsis_nn_kernels_supported_nodes,3,nodes,higher
+20261203T114103Z-5c72941b,2026-12-03T11:41:03+00:00,02-model-graphs,operator-compatibility,desktop,2026,cmsis_nn_kernels_lowering_nodes,4,nodes,lower
+20261203T114103Z-5c72941b,2026-12-03T11:41:03+00:00,02-model-graphs,operator-compatibility,desktop,2026,cmsis_nn_kernels_unsupported_nodes,0,nodes,lower
+20261203T114103Z-5c72941b,2026-12-03T11:41:03+00:00,02-model-graphs,operator-compatibility,desktop,2026,cmsis_nn_kernels_direct_ratio,0.42857142857142855,ratio,higher

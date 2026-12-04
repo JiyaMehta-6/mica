@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261203T114103Z-5c72941b",
+  "timestamp_utc": "2026-12-03T11:41:03+00:00",
+  "experiment": {
+    "domain": "02-model-graphs",
+    "name": "operator-compatibility",
+    "title": "Operator compatibility against target profiles",
+    "description": "Map ONNX operators to TFLite Micro and CMSIS-NN profiles; count directly supported, lowering-required and unsupported nodes.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "opset": 17,
+    "profiles": {
+      "tflm-ops": {
+        "Conv": {
+          "mapped": "Conv2D",
+          "status": "supported"
+        },
+        "Relu": {
+          "mapped": "Relu",
+          "status": "supported"
+        },
+        "GlobalAveragePool": {
+          "mapped": "Mean + Reshape",
+          "status": "lowering"
+        },
+        "Flatten": {
+          "mapped": "Reshape",
+          "status": "supported"
+        },
+        "Gemm": {
+          "mapped": "FullyConnected",
+          "status": "supported"
+        }
+      },
+      "cmsis-nn-kernels": {
+        "Conv": {
+          "mapped": "arm_convolve_s8",
+          "status": "supported"
+        },
+        "Relu": {
+          "mapped": "fused in preceding kernel",
+          "status": "lowering"
+        },
+        "GlobalAveragePool": {
+          "mapped": "arm_avgpool_s8 + reshape",
+          "status": "lowering"
+        },
+        "Flatten": {
+          "mapped": "host-side view",
+          "status": "lowering"
+        },
+        "Gemm": {
+          "mapped": "arm_fully_connected_s8",
+          "status": "supported"
+        }
+      }
+    },
+    "operators": [
+      "Conv",
+      "Flatten",
+      "Gemm",
+      "GlobalAveragePool",
+      "Relu"
+    ],
+    "operator_counts": {
+      "Conv": 2,
+      "Relu": 2,
+      "GlobalAveragePool": 1,
+      "Flatten": 1,
+      "Gemm": 1
+    }
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-03T11:41:03+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "nodes": {
+      "value": 7,
+      "unit": "nodes",
+      "direction": "neutral"
+    },
+    "unique_operators": {
+      "value": 5,
+      "unit": "operators",
+      "direction": "neutral"
+    },
+    "profiles": {
+      "value": 2,
+      "unit": "profiles",
+      "direction": "neutral"
+    },
+    "tflm_ops_supported_nodes": {
+      "value": 6,
+      "unit": "nodes",
+      "direction": "higher"
+    },
+    "tflm_ops_lowering_nodes": {
+      "value": 1,
+      "unit": "nodes",
+      "direction": "lower"
+    },
+    "tflm_ops_unsupported_nodes": {
+      "value": 0,
+      "unit": "nodes",
+      "direction": "lower"
+    },
+    "tflm_ops_direct_ratio": {
+      "value": 0.8571428571428571,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "cmsis_nn_kernels_supported_nodes": {
+      "value": 3,
+      "unit": "nodes",
+      "direction": "higher"
+    },
+    "cmsis_nn_kernels_lowering_nodes": {
+      "value": 4,
+      "unit": "nodes",
+      "direction": "lower"
+    },
+    "cmsis_nn_kernels_unsupported_nodes": {
+      "value": 0,
+      "unit": "nodes",
+      "direction": "lower"
+    },
+    "cmsis_nn_kernels_direct_ratio": {
+      "value": 0.42857142857142855,
+      "unit": "ratio",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "profile": "tflm-ops",
+      "op_type": "Conv",
+      "nodes": 2,
+      "mapped": "Conv2D",
+      "status": "supported"
+    },
+    {
+      "profile": "tflm-ops",
+      "op_type": "Relu",
+      "nodes": 2,
+      "mapped": "Relu",
+      "status": "supported"
+    },
+    {
+      "profile": "tflm-ops",
+      "op_type": "GlobalAveragePool",
+      "nodes": 1,
+      "mapped": "Mean + Reshape",
+      "status": "lowering"
+    },
+    {
+      "profile": "tflm-ops",
+      "op_type": "Flatten",
+      "nodes": 1,
+      "mapped": "Reshape",
+      "status": "supported"
+    },
+    {
+      "profile": "tflm-ops",
+      "op_type": "Gemm",
+      "nodes": 1,
+      "mapped": "FullyConnected",
+      "status": "supported"
+    },
+    {
+      "profile": "cmsis-nn-kernels",
+      "op_type": "Conv",
+      "nodes": 2,
+      "mapped": "arm_convolve_s8",
+      "status": "supported"
+    },
+    {
+      "profile": "cmsis-nn-kernels",
+      "op_type": "Relu",
+      "nodes": 2,
+      "mapped": "fused in preceding kernel",
+      "status": "lowering"
+    },
+    {
+      "profile": "cmsis-nn-kernels",
+      "op_type": "GlobalAveragePool",
+      "nodes": 1,
+      "mapped": "arm_avgpool_s8 + reshape",
+      "status": "lowering"
+    },
+    {
+      "profile": "cmsis-nn-kernels",
+      "op_type": "Flatten",
+      "nodes": 1,
+      "mapped": "host-side view",
+      "status": "lowering"
+    },
+    {
+      "profile": "cmsis-nn-kernels",
+      "op_type": "Gemm",
+      "nodes": 1,
+      "mapped": "arm_fully_connected_s8",
+      "status": "supported"
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/02-model-graphs/experiments/operator-compatibility/results/figures/operator-coverage.png"
+  ],
+  "notes": [
+    "Support tables are pinned to the profiles in config.json; runtime support changes between releases and must be cited per version.",
+    "Direct support means the target has a named operator or kernel; lowering means a rewrite or host-side step is required.",
+    "A supported operator set does not prove numerical parity, memory fit or acceptable latency. Those are separate experiments.",
+    "The graph is static and small; dynamic shapes, quantization parameters and control flow are not represented.",
+    "No TensorFlow, TFLite converter or board toolchain was invoked. This is a mapping audit of the ONNX graph.",
+    "Reference model SHA-256: c8c0bfc2f6c48024..."
+  ]
+}

@@ -56,6 +56,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Model Graphs & Interoperability",
         "ONNX/TFLite inspection, graph visualisation, static shape inference, "
         "unsupported-operator detection and conversion checks.",
+        status="implemented",
     ),
     Domain(
         "03",
