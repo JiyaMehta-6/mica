@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T103745Z-0050c6fb",
+  "timestamp_utc": "2026-12-04T10:37:45+00:00",
+  "experiment": {
+    "domain": "05-kernel-optimization",
+    "name": "fixed-point-matmul",
+    "title": "Q1.15 and Q1.31 matmul error and overflow",
+    "description": "Compare fixed-point matrix multiplication with a float reference at normalised and full-scale inputs; count accumulator overflow and saturation.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "sizes": [
+      8,
+      32,
+      64
+    ],
+    "value_range": 1.0,
+    "scalings": [
+      "normalised",
+      "full_scale"
+    ],
+    "extreme_input": "four +1.0 values per side, Q1.15"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-04T10:37:45+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "sizes": {
+      "value": 3,
+      "unit": "sizes",
+      "direction": "neutral"
+    },
+    "normalised_q15_max_error": {
+      "value": 2.5443625448964748e-05,
+      "unit": "absolute",
+      "direction": "lower"
+    },
+    "normalised_q31_max_error": {
+      "value": 3.951813286329209e-10,
+      "unit": "absolute",
+      "direction": "lower"
+    },
+    "normalised_q15_saturated": {
+      "value": 0,
+      "unit": "elements",
+      "direction": "lower"
+    },
+    "full_scale_q15_int32_overflow": {
+      "value": 2090,
+      "unit": "elements",
+      "direction": "lower"
+    },
+    "full_scale_q31_int64_overflow": {
+      "value": 2090,
+      "unit": "elements",
+      "direction": "lower"
+    },
+    "extreme_q15_int32_overflow": {
+      "value": 1,
+      "unit": "elements",
+      "direction": "lower"
+    },
+    "extreme_q15_int32_value": {
+      "value": -8,
+      "unit": "Q1.15 code",
+      "direction": "neutral"
+    },
+    "extreme_q15_int64_value": {
+      "value": 32767,
+      "unit": "Q1.15 code",
+      "direction": "neutral"
+    },
+    "size_8_normalised_q15_max_error": {
+      "value": 2.0428336377331657e-05,
+      "unit": "absolute",
+      "direction": "lower"
+    },
+    "size_8_normalised_q31_max_error": {
+      "value": 2.7161643767481536e-10,
+      "unit": "absolute",
+      "direction": "lower"
+    },
+    "size_32_normalised_q15_max_error": {
+      "value": 2.5443625448964748e-05,
+      "unit": "absolute",
+      "direction": "lower"
+    },
+    "size_32_normalised_q31_max_error": {
+      "value": 3.951813286329209e-10,
+      "unit": "absolute",
+      "direction": "lower"
+    },
+    "size_64_normalised_q15_max_error": {
+      "value": 2.5147158860028967e-05,
+      "unit": "absolute",
+      "direction": "lower"
+    },
+    "size_64_normalised_q31_max_error": {
+      "value": 3.744139902631116e-10,
+      "unit": "absolute",
+      "direction": "lower"
+    },
+    "size_8_full_scale_q15_int32_overflow": {
+      "value": 2,
+      "unit": "elements",
+      "direction": "lower"
+    },
+    "size_8_full_scale_q31_int64_overflow": {
+      "value": 2,
+      "unit": "elements",
+      "direction": "lower"
+    },
+    "size_32_full_scale_q15_int32_overflow": {
+      "value": 269,
+      "unit": "elements",
+      "direction": "lower"
+    },
+    "size_32_full_scale_q31_int64_overflow": {
+      "value": 269,
+      "unit": "elements",
+      "direction": "lower"
+    },
+    "size_64_full_scale_q15_int32_overflow": {
+      "value": 1819,
+      "unit": "elements",
+      "direction": "lower"
+    },
+    "size_64_full_scale_q31_int64_overflow": {
+      "value": 1819,
+      "unit": "elements",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "size": 8,
+      "inner_dimension": 8,
+      "scaling": "normalised",
+      "input_scale": 0.17677669529663687,
+      "reference_max_abs": 0.07612092908549767,
+      "q15_int64_max_abs_error": 2.0428336377331657e-05,
+      "q15_int64_mean_abs_error": 8.07968687131132e-06,
+      "q15_int64_saturated": 0,
+      "q15_int32_max_abs_error": 2.0428336377331657e-05,
+      "q15_int32_overflowed_elements": 0,
+      "q15_int32_saturated": 0,
+      "q31_int64_max_abs_error": 2.7161643767481536e-10,
+      "q31_int64_mean_abs_error": 1.4308940851163762e-10,
+      "q31_int64_saturated": 0,
+      "q31_int64_overflowed_elements": 0
+    },
+    {
+      "size": 8,
+      "inner_dimension": 8,
+      "scaling": "full_scale",
+      "input_scale": 1.0,
+      "reference_max_abs": 2.6437523852616764,
+      "q15_int64_max_abs_error": 1.6437523852616764,
+      "q15_int64_mean_abs_error": 0.13747855284115154,
+      "q15_int64_saturated": 17,
+      "q15_int32_max_abs_error": 3.6437218676835514,
+      "q15_int32_overflowed_elements": 2,
+      "q15_int32_saturated": 17,
+      "q31_int64_max_abs_error": 3.643752384796015,
+      "q31_int64_mean_abs_error": 0.19996028670065155,
+      "q31_int64_saturated": 17,
+      "q31_int64_overflowed_elements": 2
+    },
+    {
+      "size": 32,
+      "inner_dimension": 32,
+      "scaling": "normalised",
+      "input_scale": 0.08838834764831843,
+      "reference_max_abs": 0.04870706849007597,
+      "q15_int64_max_abs_error": 2.5443625448964748e-05,
+      "q15_int64_mean_abs_error": 8.05717309848345e-06,
+      "q15_int64_saturated": 0,
+      "q15_int32_max_abs_error": 2.5443625448964748e-05,
+      "q15_int32_overflowed_elements": 0,
+      "q15_int32_saturated": 0,
+      "q31_int64_max_abs_error": 3.951813286329209e-10,
+      "q31_int64_mean_abs_error": 1.2190681607927758e-10,
+      "q31_int64_saturated": 0,
+      "q31_int64_overflowed_elements": 0
+    },
+    {
+      "size": 32,
+      "inner_dimension": 32,
+      "scaling": "full_scale",
+      "input_scale": 1.0,
+      "reference_max_abs": 6.242178858121069,
+      "q15_int64_max_abs_error": 5.242209375699194,
+      "q15_int64_mean_abs_error": 0.634636501156089,
+      "q15_int64_saturated": 587,
+      "q15_int32_max_abs_error": 7.242178858121069,
+      "q15_int32_overflowed_elements": 269,
+      "q15_int32_saturated": 497,
+      "q31_int64_max_abs_error": 7.242178858121069,
+      "q31_int64_mean_abs_error": 1.1056590151915882,
+      "q31_int64_saturated": 497,
+      "q31_int64_overflowed_elements": 269
+    },
+    {
+      "size": 64,
+      "inner_dimension": 64,
+      "scaling": "normalised",
+      "input_scale": 0.0625,
+      "reference_max_abs": 0.04154117444894789,
+      "q15_int64_max_abs_error": 2.5147158860028967e-05,
+      "q15_int64_mean_abs_error": 8.069074452916402e-06,
+      "q15_int64_saturated": 0,
+      "q15_int32_max_abs_error": 2.5147158860028967e-05,
+      "q15_int32_overflowed_elements": 0,
+      "q15_int32_saturated": 0,
+      "q31_int64_max_abs_error": 3.744139902631116e-10,
+      "q31_int64_mean_abs_error": 1.2345377095049969e-10,
+      "q31_int64_saturated": 0,
+      "q31_int64_overflowed_elements": 0
+    },
+    {
+      "size": 64,
+      "inner_dimension": 64,
+      "scaling": "full_scale",
+      "input_scale": 1.0,
+      "reference_max_abs": 10.252864937246748,
+      "q15_int64_max_abs_error": 9.252864937246748,
+      "q15_int64_mean_abs_error": 1.232209820628971,
+      "q15_int64_saturated": 2851,
+      "q15_int32_max_abs_error": 11.252834419668623,
+      "q15_int32_overflowed_elements": 1819,
+      "q15_int32_saturated": 2018,
+      "q31_int64_max_abs_error": 11.252864936781087,
+      "q31_int64_mean_abs_error": 1.8933779143758835,
+      "q31_int64_saturated": 2018,
+      "q31_int64_overflowed_elements": 1819
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/05-kernel-optimization/experiments/fixed-point-matmul/results/figures/normalised-error.png",
+    "D:/projects/2026/mica/05-kernel-optimization/experiments/fixed-point-matmul/results/figures/full-scale-overflow.png"
+  ],
+  "notes": [
+    "Q1.15 uses a 2^-15 scale, symmetric quantization and saturation to [-32768, 32767].",
+    "The int64 path is the numerical reference; the int32 path reproduces a 32-bit accumulator that wraps.",
+    "Overflow is counted by comparing each int32 dot product with the exact int64 sum, not inferred from the final error.",
+    "Normalised inputs are scaled by 1/(2*sqrt(size)) so dot products stay near unit magnitude; full-scale inputs are uniform in [-1, 1].",
+    "Full-scale error is dominated by output saturation, so it is not a measure of quantization precision.",
+    "Q1.31 products need int64. Even int64 can overflow when many near-full-scale int32 products are summed.",
+    "Rounding uses add-half-then-arithmetic-shift; another convention would change the last code, not the overflow behaviour.",
+    "This is a host NumPy implementation. It models the arithmetic rules; it does not measure a DSP instruction or CMSIS-NN kernel."
+  ]
+}

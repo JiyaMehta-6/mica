@@ -1,0 +1,36 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,shapes,3,shapes,neutral
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,max_abs_diff,0.0,activation units,lower
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,traffic_saved_bytes_32,65536,bytes,higher
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,peak_ratio_32,1.0,ratio,higher
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,speedup_32,0.9772975332896747,ratio,higher
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_8_activation_bytes,2048,bytes,neutral
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_8_fused_peak_bytes,18529,bytes (traced),lower
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_8_unfused_peak_bytes,18433,bytes (traced),lower
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_8_traffic_saved_bytes,4096,bytes,higher
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_16_activation_bytes,8192,bytes,neutral
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_16_fused_peak_bytes,57601,bytes (traced),lower
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_16_unfused_peak_bytes,57601,bytes (traced),lower
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_16_traffic_saved_bytes,16384,bytes,higher
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_32_activation_bytes,32768,bytes,neutral
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_32_fused_peak_bytes,214273,bytes (traced),lower
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_32_unfused_peak_bytes,214273,bytes (traced),lower
+20261204T103841Z-285f435d,2026-12-04T10:38:41+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_32_traffic_saved_bytes,65536,bytes,higher
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,shapes,3,shapes,neutral
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,max_abs_diff,0.0,activation units,lower
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,traffic_saved_bytes_32,65536,bytes,higher
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,retained_ratio_32,1.8936019794980559,ratio,higher
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,retained_saved_bytes_32,32864,bytes (traced),higher
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,speedup_32,0.9794085432639649,ratio,higher
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_8_activation_bytes,2048,bytes,neutral
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_8_fused_peak_bytes,18529,bytes (traced),lower
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_8_unfused_peak_bytes,18433,bytes (traced),lower
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_8_traffic_saved_bytes,4096,bytes,higher
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_16_activation_bytes,8192,bytes,neutral
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_16_fused_peak_bytes,57601,bytes (traced),lower
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_16_unfused_peak_bytes,57601,bytes (traced),lower
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_16_traffic_saved_bytes,16384,bytes,higher
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_32_activation_bytes,32768,bytes,neutral
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_32_fused_peak_bytes,214273,bytes (traced),lower
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_32_unfused_peak_bytes,214273,bytes (traced),lower
+20261204T103904Z-5adf0999,2026-12-04T10:39:04+00:00,05-kernel-optimization,operator-fusion,desktop,2026,size_32_traffic_saved_bytes,65536,bytes,higher

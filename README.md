@@ -31,7 +31,7 @@ an analysis of the trade-offs involved.
 | 02 | [Model Graphs](02-model-graphs/) | ONNX/TFLite inspection, graph visualisation, operator compatibility | Implemented (desktop) |
 | 03 | [Quantization](03-quantization/) | FP32/FP16/INT8/INT4, PTQ, QAT, calibration, error analysis | Implemented (desktop) |
 | 04 | [Model Compression](04-model-compression/) | Structured/unstructured pruning, distillation, weight sharing | Implemented (desktop) |
-| 05 | [Kernel Optimization](05-kernel-optimization/) | im2col convolution, fixed-point arithmetic, SIMD, operator fusion | Planned |
+| 05 | [Kernel Optimization](05-kernel-optimization/) | im2col convolution, fixed-point arithmetic, SIMD, operator fusion | Implemented (desktop) |
 | 06 | [Memory Management](06-memory-management/) | SRAM/flash budgets, tensor arenas, fragmentation, OOM handling | Implemented (desktop estimates/simulations) |
 | 07 | [Inference Runtime](07-inference-runtime/) | Interpreter lifecycle, operator registration, scheduling, RTOS | Planned |
 | 08 | [Input Preprocessing](08-input-preprocessing/) | Normalisation, image transforms, FFT/MFCC, parity | Planned |

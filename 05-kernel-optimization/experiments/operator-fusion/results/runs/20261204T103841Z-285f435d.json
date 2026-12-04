@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T103841Z-285f435d",
+  "timestamp_utc": "2026-12-04T10:38:41+00:00",
+  "experiment": {
+    "domain": "05-kernel-optimization",
+    "name": "operator-fusion",
+    "title": "Conv+ReLU fusion: traffic and allocation",
+    "description": "Compare an unfused convolution plus ReLU with an in-place fused variant; model memory traffic and measure peak allocations.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "batch": 1,
+    "in_channels": 3,
+    "out_channels": 8,
+    "kernel": 3,
+    "padding": 1,
+    "spatial_sizes": [
+      8,
+      16,
+      32
+    ],
+    "iterations": 30,
+    "warmup": 5
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-04T10:38:41+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "shapes": {
+      "value": 3,
+      "unit": "shapes",
+      "direction": "neutral"
+    },
+    "max_abs_diff": {
+      "value": 0.0,
+      "unit": "activation units",
+      "direction": "lower"
+    },
+    "traffic_saved_bytes_32": {
+      "value": 65536,
+      "unit": "bytes",
+      "direction": "higher"
+    },
+    "peak_ratio_32": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "speedup_32": {
+      "value": 0.9772975332896747,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "size_8_activation_bytes": {
+      "value": 2048,
+      "unit": "bytes",
+      "direction": "neutral"
+    },
+    "size_8_fused_peak_bytes": {
+      "value": 18529,
+      "unit": "bytes (traced)",
+      "direction": "lower"
+    },
+    "size_8_unfused_peak_bytes": {
+      "value": 18433,
+      "unit": "bytes (traced)",
+      "direction": "lower"
+    },
+    "size_8_traffic_saved_bytes": {
+      "value": 4096,
+      "unit": "bytes",
+      "direction": "higher"
+    },
+    "size_16_activation_bytes": {
+      "value": 8192,
+      "unit": "bytes",
+      "direction": "neutral"
+    },
+    "size_16_fused_peak_bytes": {
+      "value": 57601,
+      "unit": "bytes (traced)",
+      "direction": "lower"
+    },
+    "size_16_unfused_peak_bytes": {
+      "value": 57601,
+      "unit": "bytes (traced)",
+      "direction": "lower"
+    },
+    "size_16_traffic_saved_bytes": {
+      "value": 16384,
+      "unit": "bytes",
+      "direction": "higher"
+    },
+    "size_32_activation_bytes": {
+      "value": 32768,
+      "unit": "bytes",
+      "direction": "neutral"
+    },
+    "size_32_fused_peak_bytes": {
+      "value": 214273,
+      "unit": "bytes (traced)",
+      "direction": "lower"
+    },
+    "size_32_unfused_peak_bytes": {
+      "value": 214273,
+      "unit": "bytes (traced)",
+      "direction": "lower"
+    },
+    "size_32_traffic_saved_bytes": {
+      "value": 65536,
+      "unit": "bytes",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "spatial_size": 8,
+      "activation_shape": [
+        1,
+        8,
+        8,
+        8
+      ],
+      "activation_bytes": 2048,
+      "max_abs_diff": 0.0,
+      "fused_traffic_bytes": 2048,
+      "unfused_traffic_bytes": 6144,
+      "traffic_saved_bytes": 4096,
+      "fused_current_bytes": 6153,
+      "fused_peak_bytes": 18529,
+      "unfused_current_bytes": 8201,
+      "unfused_peak_bytes": 18433,
+      "peak_ratio": 0.9948189324842139,
+      "fused_p50_ms": 0.1369,
+      "unfused_p50_ms": 0.1222,
+      "speedup": 0.8926223520818116
+    },
+    {
+      "spatial_size": 16,
+      "activation_shape": [
+        1,
+        8,
+        16,
+        16
+      ],
+      "activation_bytes": 8192,
+      "max_abs_diff": 0.0,
+      "fused_traffic_bytes": 8192,
+      "unfused_traffic_bytes": 24576,
+      "traffic_saved_bytes": 16384,
+      "fused_current_bytes": 12201,
+      "fused_peak_bytes": 57601,
+      "unfused_current_bytes": 20489,
+      "unfused_peak_bytes": 57601,
+      "peak_ratio": 1.0,
+      "fused_p50_ms": 0.1518,
+      "unfused_p50_ms": 0.14875,
+      "speedup": 0.9799077733860343
+    },
+    {
+      "spatial_size": 32,
+      "activation_shape": [
+        1,
+        8,
+        32,
+        32
+      ],
+      "activation_bytes": 32768,
+      "max_abs_diff": 0.0,
+      "fused_traffic_bytes": 32768,
+      "unfused_traffic_bytes": 98304,
+      "traffic_saved_bytes": 65536,
+      "fused_current_bytes": 36777,
+      "fused_peak_bytes": 214273,
+      "unfused_current_bytes": 69641,
+      "unfused_peak_bytes": 214273,
+      "peak_ratio": 1.0,
+      "fused_p50_ms": 0.22905,
+      "unfused_p50_ms": 0.22385,
+      "speedup": 0.9772975332896747
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/05-kernel-optimization/experiments/operator-fusion/results/figures/peak-allocation.png"
+  ],
+  "notes": [
+    "Fused and unfused variants produce the same values; the maximum absolute difference is checked on the actual outputs.",
+    "The traffic model counts one output write for fused and write/read/write for unfused. It excludes input and weight reads, which are common to both.",
+    "The in-place NumPy variant still reads and writes the output buffer. Measured allocation shows the saved buffer; measured time does not show the full register-level fusion benefit.",
+    "tracemalloc reports Python-visible allocations. NumPy may use native allocators that are not fully represented, so the byte counts are directional.",
+    "Peak allocation includes the input, weights, bias, patch matrix and output buffer; it is not the activation tensor size alone.",
+    "Timing is a desktop host measurement and is not MCU latency or a worst-case bound."
+  ]
+}

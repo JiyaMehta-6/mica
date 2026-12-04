@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T103554Z-42d2302a",
+  "timestamp_utc": "2026-12-04T10:35:54+00:00",
+  "experiment": {
+    "domain": "05-kernel-optimization",
+    "name": "conv-im2col",
+    "title": "Direct convolution versus im2col",
+    "description": "Compute the same convolution with a direct loop nest and with im2col plus GEMM; verify equality, compare host time and workspace.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "batch": 1,
+    "in_channels": 3,
+    "out_channels": 8,
+    "kernel": 3,
+    "padding": 1,
+    "spatial_sizes": [
+      8,
+      16
+    ],
+    "iterations": 25,
+    "warmup": 5
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-04T10:35:54+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "sizes": {
+      "value": 2,
+      "unit": "shapes",
+      "direction": "neutral"
+    },
+    "max_abs_diff": {
+      "value": 3.5762786865234375e-07,
+      "unit": "activation units",
+      "direction": "lower"
+    },
+    "equivalence_pass": {
+      "value": 1,
+      "unit": "boolean",
+      "direction": "higher"
+    },
+    "size_8_macs": {
+      "value": 13824,
+      "unit": "MACs",
+      "direction": "neutral"
+    },
+    "size_8_direct_p50_ms": {
+      "value": 3.3041,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "size_8_im2col_p50_ms": {
+      "value": 0.1103,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "size_8_speedup": {
+      "value": 29.955575702629194,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "size_8_workspace_bytes": {
+      "value": 6912,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "size_8_workspace_ratio": {
+      "value": 3.375,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "size_16_macs": {
+      "value": 55296,
+      "unit": "MACs",
+      "direction": "neutral"
+    },
+    "size_16_direct_p50_ms": {
+      "value": 12.7318,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "size_16_im2col_p50_ms": {
+      "value": 0.113,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "size_16_speedup": {
+      "value": 112.67079646017699,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "size_16_workspace_bytes": {
+      "value": 27648,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "size_16_workspace_ratio": {
+      "value": 3.375,
+      "unit": "ratio",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "spatial_size": 8,
+      "input_shape": [
+        1,
+        3,
+        8,
+        8
+      ],
+      "output_shape": [
+        1,
+        8,
+        8,
+        8
+      ],
+      "macs": 13824,
+      "max_abs_diff": 2.384185791015625e-07,
+      "direct_p50_ms": 3.3041,
+      "direct_p99_ms": 4.858295999999999,
+      "im2col_p50_ms": 0.1103,
+      "im2col_p99_ms": 0.26509599999999994,
+      "speedup": 29.955575702629194,
+      "im2col_workspace_bytes": 6912,
+      "output_bytes": 2048,
+      "workspace_to_output_ratio": 3.375
+    },
+    {
+      "spatial_size": 16,
+      "input_shape": [
+        1,
+        3,
+        16,
+        16
+      ],
+      "output_shape": [
+        1,
+        8,
+        16,
+        16
+      ],
+      "macs": 55296,
+      "max_abs_diff": 3.5762786865234375e-07,
+      "direct_p50_ms": 12.7318,
+      "direct_p99_ms": 16.676775999999997,
+      "im2col_p50_ms": 0.113,
+      "im2col_p99_ms": 0.125388,
+      "speedup": 112.67079646017699,
+      "im2col_workspace_bytes": 27648,
+      "output_bytes": 8192,
+      "workspace_to_output_ratio": 3.375
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/05-kernel-optimization/experiments/conv-im2col/results/figures/conv-time-by-size.png"
+  ],
+  "notes": [
+    "Both kernels compute the same convolution; the maximum absolute difference is checked on the actual outputs.",
+    "The direct kernel is a Python loop nest with a NumPy reduction per output position. It is a reference, not an optimised C kernel.",
+    "The im2col kernel materialises a patch matrix and uses NumPy's BLAS-backed matrix multiply. The speedup is a host library effect.",
+    "im2col workspace is proportional to output positions times kernel elements; it can exceed the output tensor and must be budgeted.",
+    "Timing is desktop only. A microcontroller would use a fixed-point kernel with a much smaller workspace or a streaming convolution.",
+    "The two implementations are not compared at equal numerical precision beyond float32; no quantized kernel is involved here."
+  ]
+}

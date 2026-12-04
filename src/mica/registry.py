@@ -80,6 +80,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Operator & Kernel Optimization",
         "Reference versus im2col convolution, fixed-point arithmetic, SIMD "
         "concepts, operator fusion and CMSIS-NN/ESP-NN mappings.",
+        status="implemented",
     ),
     Domain(
         "06",

@@ -1,0 +1,52 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,sizes,2,shapes,neutral
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,max_abs_diff,2.5711987018585205,activation units,lower
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,equivalence_pass,0,boolean,higher
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_macs,13824,MACs,neutral
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_direct_p50_ms,3.4048,ms (desktop),lower
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_im2col_p50_ms,0.1366,ms (desktop),lower
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_speedup,24.92532942898975,ratio,higher
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_workspace_bytes,6912,bytes,lower
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_workspace_ratio,3.375,ratio,lower
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_macs,55296,MACs,neutral
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_direct_p50_ms,12.3384,ms (desktop),lower
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_im2col_p50_ms,0.1094,ms (desktop),lower
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_speedup,112.78244972577697,ratio,higher
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_workspace_bytes,27648,bytes,lower
+20261204T103523Z-b08ed6bd,2026-12-04T10:35:23+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_workspace_ratio,3.375,ratio,lower
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,sizes,2,shapes,neutral
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,max_abs_diff,3.5762786865234375e-07,activation units,lower
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,equivalence_pass,1,boolean,higher
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_macs,13824,MACs,neutral
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_direct_p50_ms,3.3041,ms (desktop),lower
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_im2col_p50_ms,0.1103,ms (desktop),lower
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_speedup,29.955575702629194,ratio,higher
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_workspace_bytes,6912,bytes,lower
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_workspace_ratio,3.375,ratio,lower
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_macs,55296,MACs,neutral
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_direct_p50_ms,12.7318,ms (desktop),lower
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_im2col_p50_ms,0.113,ms (desktop),lower
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_speedup,112.67079646017699,ratio,higher
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_workspace_bytes,27648,bytes,lower
+20261204T103554Z-42d2302a,2026-12-04T10:35:54+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_workspace_ratio,3.375,ratio,lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,sizes,3,shapes,neutral
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,max_abs_diff,3.5762786865234375e-07,activation units,lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,equivalence_pass,1,boolean,higher
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_macs,13824,MACs,neutral
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_direct_p50_ms,3.1587,ms (desktop),lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_im2col_p50_ms,0.1229,ms (desktop),lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_speedup,25.70138323840521,ratio,higher
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_workspace_bytes,6912,bytes,lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_8_workspace_ratio,3.375,ratio,lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_macs,55296,MACs,neutral
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_direct_p50_ms,13.9499,ms (desktop),lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_im2col_p50_ms,0.1184,ms (desktop),lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_speedup,117.82010135135134,ratio,higher
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_workspace_bytes,27648,bytes,lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_16_workspace_ratio,3.375,ratio,lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_32_macs,221184,MACs,neutral
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_32_direct_p50_ms,57.6874,ms (desktop),lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_32_im2col_p50_ms,0.1912,ms (desktop),lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_32_speedup,301.7123430962343,ratio,higher
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_32_workspace_bytes,110592,bytes,lower
+20261204T103613Z-d38c23b4,2026-12-04T10:36:13+00:00,05-kernel-optimization,conv-im2col,desktop,2026,size_32_workspace_ratio,3.375,ratio,lower

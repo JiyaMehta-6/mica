@@ -1,0 +1,39 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,sizes,3,sizes,neutral
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,q15_int64_max_error,9.652775341819229,absolute,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,q15_int32_total_overflow,2105,elements,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,q15_int32_overflow_free,0,boolean,higher
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,q31_int64_total_overflow,2105,elements,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,extreme_q15_int32_overflow,1,elements,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,extreme_q15_int32_value,-8,Q1.15 code,neutral
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,extreme_q15_int64_value,32767,Q1.15 code,neutral
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_8_q15_int64_max_error,1.4358697307359258,absolute,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_8_q15_int32_overflow,1,elements,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_8_q31_int64_overflow,1,elements,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_32_q15_int64_max_error,5.564928918310911,absolute,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_32_q15_int32_overflow,302,elements,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_32_q31_int64_overflow,302,elements,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_64_q15_int64_max_error,9.652775341819229,absolute,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_64_q15_int32_overflow,1802,elements,lower
+20261204T103658Z-330f83f3,2026-12-04T10:36:58+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_64_q31_int64_overflow,1802,elements,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,sizes,3,sizes,neutral
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,normalised_q15_max_error,2.5443625448964748e-05,absolute,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,normalised_q31_max_error,3.951813286329209e-10,absolute,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,normalised_q15_saturated,0,elements,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,full_scale_q15_int32_overflow,2090,elements,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,full_scale_q31_int64_overflow,2090,elements,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,extreme_q15_int32_overflow,1,elements,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,extreme_q15_int32_value,-8,Q1.15 code,neutral
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,extreme_q15_int64_value,32767,Q1.15 code,neutral
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_8_normalised_q15_max_error,2.0428336377331657e-05,absolute,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_8_normalised_q31_max_error,2.7161643767481536e-10,absolute,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_32_normalised_q15_max_error,2.5443625448964748e-05,absolute,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_32_normalised_q31_max_error,3.951813286329209e-10,absolute,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_64_normalised_q15_max_error,2.5147158860028967e-05,absolute,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_64_normalised_q31_max_error,3.744139902631116e-10,absolute,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_8_full_scale_q15_int32_overflow,2,elements,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_8_full_scale_q31_int64_overflow,2,elements,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_32_full_scale_q15_int32_overflow,269,elements,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_32_full_scale_q31_int64_overflow,269,elements,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_64_full_scale_q15_int32_overflow,1819,elements,lower
+20261204T103745Z-0050c6fb,2026-12-04T10:37:45+00:00,05-kernel-optimization,fixed-point-matmul,desktop,2026,size_64_full_scale_q31_int64_overflow,1819,elements,lower
