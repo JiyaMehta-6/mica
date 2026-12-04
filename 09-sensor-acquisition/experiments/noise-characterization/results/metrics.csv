@@ -1,0 +1,17 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,samples,2000,samples,neutral
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,true_noise_std,0.05,sensor units,neutral
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,true_drift_per_sample,0.002,sensor units / sample,neutral
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,injected_spikes,15,spikes,neutral
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,detected_spikes,15,spikes,neutral
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,spike_precision,1.0,fraction,higher
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,spike_recall,1.0,fraction,higher
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,naive_std_raw,1.1543023662330087,sensor units,neutral
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,naive_std_detrended,0.09887355051543482,sensor units,lower
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,robust_std_detrended,0.05202466297398751,sensor units,lower
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,robust_noise_relative_error,0.040493259479750104,fraction,lower
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,ols_drift_per_sample,0.0019919644505427274,sensor units / sample,neutral
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,theil_sen_drift_per_sample,0.001994695594712357,sensor units / sample,neutral
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,ols_drift_error,8.035549457272636e-06,sensor units / sample,lower
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,theil_sen_drift_error,5.304405287643102e-06,sensor units / sample,lower
+20261204T111049Z-06cd79e0,2026-12-04T11:10:49+00:00,09-sensor-acquisition,noise-characterization,simulated-hardware,2026,ols_residual_std,0.09886097617019941,sensor units,neutral

@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T111049Z-06cd79e0",
+  "timestamp_utc": "2026-12-04T11:10:49+00:00",
+  "experiment": {
+    "domain": "09-sensor-acquisition",
+    "name": "noise-characterization",
+    "title": "Noise floor and drift estimation with spikes",
+    "description": "Compare least-squares and Theil-Sen drift estimates and standard-deviation versus MAD noise estimates on a synthetic sensor signal.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "n_samples": 2000,
+    "sample_period_s": 0.01,
+    "baseline": 1.0,
+    "true_noise_std": 0.05,
+    "drift_per_sample": 0.002,
+    "spike_rate": 0.01,
+    "spike_amplitude": 1.0,
+    "spike_threshold_sigma": 5.0
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-04T11:10:49+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "samples": {
+      "value": 2000,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "true_noise_std": {
+      "value": 0.05,
+      "unit": "sensor units",
+      "direction": "neutral"
+    },
+    "true_drift_per_sample": {
+      "value": 0.002,
+      "unit": "sensor units / sample",
+      "direction": "neutral"
+    },
+    "injected_spikes": {
+      "value": 15,
+      "unit": "spikes",
+      "direction": "neutral"
+    },
+    "detected_spikes": {
+      "value": 15,
+      "unit": "spikes",
+      "direction": "neutral"
+    },
+    "spike_precision": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "spike_recall": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "naive_std_raw": {
+      "value": 1.1543023662330087,
+      "unit": "sensor units",
+      "direction": "neutral"
+    },
+    "naive_std_detrended": {
+      "value": 0.09887355051543482,
+      "unit": "sensor units",
+      "direction": "lower"
+    },
+    "robust_std_detrended": {
+      "value": 0.05202466297398751,
+      "unit": "sensor units",
+      "direction": "lower"
+    },
+    "robust_noise_relative_error": {
+      "value": 0.040493259479750104,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "ols_drift_per_sample": {
+      "value": 0.0019919644505427274,
+      "unit": "sensor units / sample",
+      "direction": "neutral"
+    },
+    "theil_sen_drift_per_sample": {
+      "value": 0.001994695594712357,
+      "unit": "sensor units / sample",
+      "direction": "neutral"
+    },
+    "ols_drift_error": {
+      "value": 8.035549457272636e-06,
+      "unit": "sensor units / sample",
+      "direction": "lower"
+    },
+    "theil_sen_drift_error": {
+      "value": 5.304405287643102e-06,
+      "unit": "sensor units / sample",
+      "direction": "lower"
+    },
+    "ols_residual_std": {
+      "value": 0.09886097617019941,
+      "unit": "sensor units",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "estimate",
+      "estimator": "naive_raw_std",
+      "noise_std": 1.1543023662330087
+    },
+    {
+      "kind": "estimate",
+      "estimator": "naive_detrended_std",
+      "noise_std": 0.09887355051543482
+    },
+    {
+      "kind": "estimate",
+      "estimator": "robust_mad",
+      "noise_std": 0.05202466297398751
+    },
+    {
+      "kind": "estimate",
+      "estimator": "ols_drift",
+      "drift_per_sample": 0.0019919644505427274
+    },
+    {
+      "kind": "estimate",
+      "estimator": "theil_sen_drift",
+      "drift_per_sample": 0.001994695594712357
+    },
+    {
+      "kind": "spikes",
+      "injected": 15,
+      "detected": 15,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/09-sensor-acquisition/experiments/noise-characterization/results/figures/raw-and-trends.png",
+    "D:/projects/2026/mica/09-sensor-acquisition/experiments/noise-characterization/results/figures/detrended-residuals.png"
+  ],
+  "notes": [
+    "The model is baseline + drift * index + Gaussian noise + occasional +/- spike; all coefficients are known by construction.",
+    "Ordinary least squares minimises squared error and is sensitive to the injected spikes.",
+    "Theil-Sen uses the median of all pairwise slopes; with 2,000 samples it is deliberately O(n^2) and is a reference estimator, not a streaming implementation.",
+    "The noise floor is estimated on the Theil-Sen detrended residual with 1.4826 * median absolute deviation.",
+    "The naive detrended standard deviation still includes spike energy; the robust estimate is expected to be close to the injected noise.",
+    "Spike detection uses a 5-sigma threshold against the robust sigma of the detrended residual.",
+    "The signal is synthetic and stationary apart from the linear drift. Real sensors add 1/f noise, temperature effects, hysteresis and non-Gaussian outliers.",
+    "No specific sensor or board was measured, and no real-time estimator is implemented."
+  ]
+}

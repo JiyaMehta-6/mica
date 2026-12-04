@@ -1,0 +1,16 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,train_points,64,samples,neutral
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,validation_points,64,samples,neutral
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,true_gain,0.8,sensor units / physical unit,neutral
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,true_offset,0.2,sensor units,neutral
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,noise_std,0.01,volts,neutral
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,uncalibrated_rmse,0.40231106498639124,physical units,lower
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,calibrated_rmse,0.012939245052193127,physical units,lower
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,q16_rmse,0.012940463362813008,physical units,lower
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,improvement_factor,31.092313605900976,ratio,higher
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,q16_penalty_ratio,1.000094156236702,ratio,lower
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,fitted_slope,1.2476147509633784,physical units / volt,neutral
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,fitted_intercept,-0.24321350776540765,physical units,neutral
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,slope_relative_error,0.0019081992292973027,fraction,lower
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,intercept_absolute_error,0.006786492234592351,physical units,lower
+20261204T110728Z-6f563222,2026-12-04T11:07:28+00:00,09-sensor-acquisition,calibration-offset,simulated-hardware,2026,adc_lsb,0.001221001221001221,volts,neutral

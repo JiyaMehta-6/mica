@@ -1,0 +1,11 @@
+{
+  "seed": 2026,
+  "n_samples": 2000,
+  "sample_period_s": 0.01,
+  "baseline": 1.0,
+  "true_noise_std": 0.05,
+  "drift_per_sample": 0.002,
+  "spike_rate": 0.01,
+  "spike_amplitude": 1.0,
+  "spike_threshold_sigma": 5.0
+}

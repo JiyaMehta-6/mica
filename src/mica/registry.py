@@ -112,6 +112,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Sensor Acquisition & Calibration",
         "ADC sampling, rates and jitter, calibration, offset correction, "
         "noise characterisation and bus-level considerations.",
+        status="implemented",
     ),
     Domain(
         "10",

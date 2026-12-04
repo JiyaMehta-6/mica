@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "vref": 3.3,
+  "bits": [6, 8, 10, 12, 14, 16],
+  "noise_lsb": [0.0, 0.5, 1.0, 2.0],
+  "frequency_hz": 300,
+  "sample_rate_hz": 4000,
+  "samples": 4000
+}

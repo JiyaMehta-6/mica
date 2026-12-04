@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T110605Z-8846df57",
+  "timestamp_utc": "2026-12-04T11:06:05+00:00",
+  "experiment": {
+    "domain": "09-sensor-acquisition",
+    "name": "adc-quantization",
+    "title": "ADC resolution, noise and effective bits",
+    "description": "Quantise a full-scale sine at 6-16 bits with 0-2 LSB of additive noise; measure SNR, ENOB and LSB size.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "vref": 3.3,
+    "bits": [
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+    ],
+    "noise_lsb": [
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "frequency_hz": 300,
+    "sample_rate_hz": 4000.0,
+    "samples": 4000,
+    "coherent_frequency_hz": 300.0
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-04T11:06:05+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "bit_depths": {
+      "value": 6,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "noise_levels": {
+      "value": 4,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "enob_12bit_clean": {
+      "value": 12.855638355751642,
+      "unit": "bits",
+      "direction": "higher"
+    },
+    "enob_12bit_0_5lsb": {
+      "value": 11.807190986795032,
+      "unit": "bits",
+      "direction": "higher"
+    },
+    "enob_12bit_1lsb": {
+      "value": 10.939337978974406,
+      "unit": "bits",
+      "direction": "higher"
+    },
+    "enob_12bit_2lsb": {
+      "value": 9.980290664270603,
+      "unit": "bits",
+      "direction": "higher"
+    },
+    "enob_16bit_clean": {
+      "value": 17.180503354771833,
+      "unit": "bits",
+      "direction": "higher"
+    },
+    "enob_8bit_clean": {
+      "value": 8.51499251278399,
+      "unit": "bits",
+      "direction": "higher"
+    },
+    "lsb_12bit_microvolts": {
+      "value": 805.8608058608058,
+      "unit": "\u00b5V",
+      "direction": "neutral"
+    },
+    "lsb_16bit_microvolts": {
+      "value": 50.35477225909819,
+      "unit": "\u00b5V",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "bits": 6,
+      "lsb_volts": 0.052380952380952375,
+      "lsb_microvolts": 52380.952380952374,
+      "noise_lsb": 0.0,
+      "noise_volts": 0.0,
+      "snr_db": 41.39297184467583,
+      "enob": 6.5835501403116,
+      "ideal_snr_db": 37.879999999999995,
+      "clipped_fraction": 0.0,
+      "codes_used": 20
+    },
+    {
+      "bits": 6,
+      "lsb_volts": 0.052380952380952375,
+      "lsb_microvolts": 52380.952380952374,
+      "noise_lsb": 0.5,
+      "noise_volts": 0.026190476190476188,
+      "snr_db": 36.61517758310868,
+      "enob": 5.789896608489815,
+      "ideal_snr_db": 37.879999999999995,
+      "clipped_fraction": 0.0405,
+      "codes_used": 58
+    },
+    {
+      "bits": 6,
+      "lsb_volts": 0.052380952380952375,
+      "lsb_microvolts": 52380.952380952374,
+      "noise_lsb": 1.0,
+      "noise_volts": 0.052380952380952375,
+      "snr_db": 31.78296897565329,
+      "enob": 4.987204148779616,
+      "ideal_snr_db": 37.879999999999995,
+      "clipped_fraction": 0.0595,
+      "codes_used": 64
+    },
+    {
+      "bits": 6,
+      "lsb_volts": 0.052380952380952375,
+      "lsb_microvolts": 52380.952380952374,
+      "noise_lsb": 2.0,
+      "noise_volts": 0.10476190476190475,
+      "snr_db": 26.12065890782261,
+      "enob": 4.046621081033656,
+      "ideal_snr_db": 37.879999999999995,
+      "clipped_fraction": 0.09725,
+      "codes_used": 64
+    },
+    {
+      "bits": 8,
+      "lsb_volts": 0.012941176470588235,
+      "lsb_microvolts": 12941.176470588236,
+      "noise_lsb": 0.0,
+      "noise_volts": 0.0,
+      "snr_db": 53.02025492695962,
+      "enob": 8.51499251278399,
+      "ideal_snr_db": 49.919999999999995,
+      "clipped_fraction": 0.0,
+      "codes_used": 22
+    },
+    {
+      "bits": 8,
+      "lsb_volts": 0.012941176470588235,
+      "lsb_microvolts": 12941.176470588236,
+      "noise_lsb": 0.5,
+      "noise_volts": 0.006470588235294118,
+      "snr_db": 48.788774786565526,
+      "enob": 7.812088834977663,
+      "ideal_snr_db": 49.919999999999995,
+      "clipped_fraction": 0.017,
+      "codes_used": 72
+    },
+    {
+      "bits": 8,
+      "lsb_volts": 0.012941176470588235,
+      "lsb_microvolts": 12941.176470588236,
+      "noise_lsb": 1.0,
+      "noise_volts": 0.012941176470588235,
+      "snr_db": 43.59227470035495,
+      "enob": 6.948882840590524,
+      "ideal_snr_db": 49.919999999999995,
+      "clipped_fraction": 0.0255,
+      "codes_used": 117
+    },
+    {
+      "bits": 8,
+      "lsb_volts": 0.012941176470588235,
+      "lsb_microvolts": 12941.176470588236,
+      "noise_lsb": 2.0,
+      "noise_volts": 0.02588235294117647,
+      "snr_db": 38.07658675162008,
+      "enob": 6.032655606581409,
+      "ideal_snr_db": 49.919999999999995,
+      "clipped_fraction": 0.037,
+      "codes_used": 187
+    },
+    {
+      "bits": 10,
+      "lsb_volts": 0.0032258064516129032,
+      "lsb_microvolts": 3225.8064516129034,
+      "noise_lsb": 0.0,
+      "noise_volts": 0.0,
+      "snr_db": 65.01508580529703,
+      "enob": 10.50748933642808,
+      "ideal_snr_db": 61.959999999999994,
+      "clipped_fraction": 0.0,
+      "codes_used": 22
+    },
+    {
+      "bits": 10,
+      "lsb_volts": 0.0032258064516129032,
+      "lsb_microvolts": 3225.8064516129034,
+      "noise_lsb": 0.5,
+      "noise_volts": 0.0016129032258064516,
+      "snr_db": 60.770783324171646,
+      "enob": 9.802455701689643,
+      "ideal_snr_db": 61.959999999999994,
+      "clipped_fraction": 0.0015,
+      "codes_used": 77
+    },
+    {
+      "bits": 10,
+      "lsb_volts": 0.0032258064516129032,
+      "lsb_microvolts": 3225.8064516129034,
+      "noise_lsb": 1.0,
+      "noise_volts": 0.0032258064516129032,
+      "snr_db": 55.814190985999936,
+      "enob": 8.97910149269102,
+      "ideal_snr_db": 61.959999999999994,
+      "clipped_fraction": 0.0075,
+      "codes_used": 128
+    },
+    {
+      "bits": 10,
+      "lsb_volts": 0.0032258064516129032,
+      "lsb_microvolts": 3225.8064516129034,
+      "noise_lsb": 2.0,
+      "noise_volts": 0.0064516129032258064,
+      "snr_db": 49.74629849444791,
+      "enob": 7.9711459293102855,
+      "ideal_snr_db": 61.959999999999994,
+      "clipped_fraction": 0.01475,
+      "codes_used": 224
+    },
+    {
+      "bits": 12,
+      "lsb_volts": 0.0008058608058608059,
+      "lsb_microvolts": 805.8608058608058,
+      "noise_lsb": 0.0,
+      "noise_volts": 0.0,
+      "snr_db": 79.15094290162489,
+      "enob": 12.855638355751642,
+      "ideal_snr_db": 74.0,
+      "clipped_fraction": 0.0,
+      "codes_used": 22
+    },
+    {
+      "bits": 12,
+      "lsb_volts": 0.0008058608058608059,
+      "lsb_microvolts": 805.8608058608058,
+      "noise_lsb": 0.5,
+      "noise_volts": 0.00040293040293040293,
+      "snr_db": 72.83928974050609,
+      "enob": 11.807190986795032,
+      "ideal_snr_db": 74.0,
+      "clipped_fraction": 0.0,
+      "codes_used": 79
+    },
+    {
+      "bits": 12,
+      "lsb_volts": 0.0008058608058608059,
+      "lsb_microvolts": 805.8608058608058,
+      "noise_lsb": 1.0,
+      "noise_volts": 0.0008058608058608059,
+      "snr_db": 67.61481463342592,
+      "enob": 10.939337978974406,
+      "ideal_snr_db": 74.0,
+      "clipped_fraction": 0.0,
+      "codes_used": 132
+    },
+    {
+      "bits": 12,
+      "lsb_volts": 0.0008058608058608059,
+      "lsb_microvolts": 805.8608058608058,
+      "noise_lsb": 2.0,
+      "noise_volts": 0.0016117216117216117,
+      "snr_db": 61.84134979890902,
+      "enob": 9.980290664270603,
+      "ideal_snr_db": 74.0,
+      "clipped_fraction": 0.00075,
+      "codes_used": 245
+    },
+    {
+      "bits": 14,
+      "lsb_volts": 0.00020142830983336385,
+      "lsb_microvolts": 201.42830983336384,
+      "noise_lsb": 0.0,
+      "noise_volts": 0.0,
+      "snr_db": 89.86465024936155,
+      "enob": 14.635323961687964,
+      "ideal_snr_db": 86.04,
+      "clipped_fraction": 0.0,
+      "codes_used": 22
+    },
+    {
+      "bits": 14,
+      "lsb_volts": 0.00020142830983336385,
+      "lsb_microvolts": 201.42830983336384,
+      "noise_lsb": 0.5,
+      "noise_volts": 0.00010071415491668192,
+      "snr_db": 84.65321960308265,
+      "enob": 13.769637807821038,
+      "ideal_snr_db": 86.04,
+      "clipped_fraction": 0.0,
+      "codes_used": 80
+    },
+    {
+      "bits": 14,
+      "lsb_volts": 0.00020142830983336385,
+      "lsb_microvolts": 201.42830983336384,
+      "noise_lsb": 1.0,
+      "noise_volts": 0.00020142830983336385,
+      "snr_db": 79.77143808588076,
+      "enob": 12.958710645495144,
+      "ideal_snr_db": 86.04,
+      "clipped_fraction": 0.0,
+      "codes_used": 132
+    },
+    {
+      "bits": 14,
+      "lsb_volts": 0.00020142830983336385,
+      "lsb_microvolts": 201.42830983336384,
+      "noise_lsb": 2.0,
+      "noise_volts": 0.0004028566196667277,
+      "snr_db": 73.74404368463944,
+      "enob": 11.957482339641102,
+      "ideal_snr_db": 86.04,
+      "clipped_fraction": 0.0,
+      "codes_used": 251
+    },
+    {
+      "bits": 16,
+      "lsb_volts": 5.035477225909819e-05,
+      "lsb_microvolts": 50.35477225909819,
+      "noise_lsb": 0.0,
+      "noise_volts": 0.0,
+      "snr_db": 105.18663019572642,
+      "enob": 17.180503354771833,
+      "ideal_snr_db": 98.08,
+      "clipped_fraction": 0.0,
+      "codes_used": 22
+    },
+    {
+      "bits": 16,
+      "lsb_volts": 5.035477225909819e-05,
+      "lsb_microvolts": 50.35477225909819,
+      "noise_lsb": 0.5,
+      "noise_volts": 2.5177386129549094e-05,
+      "snr_db": 97.14554778830276,
+      "enob": 15.844775380116738,
+      "ideal_snr_db": 98.08,
+      "clipped_fraction": 0.0,
+      "codes_used": 71
+    },
+    {
+      "bits": 16,
+      "lsb_volts": 5.035477225909819e-05,
+      "lsb_microvolts": 50.35477225909819,
+      "noise_lsb": 1.0,
+      "noise_volts": 5.035477225909819e-05,
+      "snr_db": 91.98679751236882,
+      "enob": 14.987840118333692,
+      "ideal_snr_db": 98.08,
+      "clipped_fraction": 0.0,
+      "codes_used": 128
+    },
+    {
+      "bits": 16,
+      "lsb_volts": 5.035477225909819e-05,
+      "lsb_microvolts": 50.35477225909819,
+      "noise_lsb": 2.0,
+      "noise_volts": 0.00010070954451819638,
+      "snr_db": 85.91106285071561,
+      "enob": 13.978581868889636,
+      "ideal_snr_db": 98.08,
+      "clipped_fraction": 0.0,
+      "codes_used": 243
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/09-sensor-acquisition/experiments/adc-quantization/results/figures/enob-vs-bits.png"
+  ],
+  "notes": [
+    "The ADC is an ideal unipolar transfer function over [0, vref] with rounding and clipping; INL, DNL and reference drift are not modelled.",
+    "The input is a full-scale sine at a coherent frequency (300 cycles in 4,000 samples) to avoid spectral leakage in any later FFT use.",
+    "Noise is additive Gaussian, injected before quantisation, and specified in LSB units of the converter under test.",
+    "SNR is computed in the time domain against the analytic sine, so it includes quantisation error and additive noise but not harmonic distortion from a non-ideal converter.",
+    "ENOB uses (SNR - 1.76) / 6.02, the usual full-scale-sine conversion. It is an error-based estimate, not a SINAD measurement.",
+    "This is a signal-chain simulation, not a measurement of a specific ADC or board."
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T110813Z-93861c04",
+  "timestamp_utc": "2026-12-04T11:08:13+00:00",
+  "experiment": {
+    "domain": "09-sensor-acquisition",
+    "name": "sampling-jitter",
+    "title": "Sampling jitter: SNR and MFCC degradation",
+    "description": "Sample a tone with Gaussian timing jitter from 0 to 0.5 sample periods; measure SNR, ENOB-equivalent and MFCC distance over seeded trials.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "frequency_hz": 300.0,
+    "sample_rate_hz": 4000.0,
+    "duration_s": 0.25,
+    "jitter_fractions": [
+      0.0,
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "trials": 20,
+    "samples": 1000,
+    "mfcc": {
+      "frame_length": 256,
+      "hop_length": 128,
+      "n_mels": 26,
+      "n_mfcc": 13
+    }
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-04T11:08:13+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "trials": {
+      "value": 20,
+      "unit": "trials",
+      "direction": "neutral"
+    },
+    "samples_per_signal": {
+      "value": 1000,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "jitter_settings": {
+      "value": 6,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "snr_0_01": {
+      "value": 46.462476431272385,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "snr_0_05": {
+      "value": 32.68695956640757,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "snr_0_10": {
+      "value": 26.53290170647103,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "snr_0_20": {
+      "value": 20.50408939245667,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "snr_0_50": {
+      "value": 12.732211784803486,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "mfcc_rmse_0_05": {
+      "value": 3.208464148598594,
+      "unit": "coefficient units",
+      "direction": "lower"
+    },
+    "mfcc_rmse_0_10": {
+      "value": 4.649691902011608,
+      "unit": "coefficient units",
+      "direction": "lower"
+    },
+    "mfcc_rmse_0_20": {
+      "value": 6.252301500862092,
+      "unit": "coefficient units",
+      "direction": "lower"
+    },
+    "mfcc_rmse_0_50": {
+      "value": 8.409727509834639,
+      "unit": "coefficient units",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "jitter_fraction": 0.0,
+      "jitter_std_seconds": 0.0,
+      "jitter_std_microseconds": 0.0,
+      "mean_snr_db": null,
+      "mean_enob": null,
+      "mfcc_rmse": 0.0,
+      "trials": 20
+    },
+    {
+      "jitter_fraction": 0.01,
+      "jitter_std_seconds": 2.5e-06,
+      "jitter_std_microseconds": 2.5,
+      "mean_snr_db": 46.462476431272385,
+      "mean_enob": 7.425660536756211,
+      "mfcc_rmse": 1.0929009586908458,
+      "trials": 20
+    },
+    {
+      "jitter_fraction": 0.05,
+      "jitter_std_seconds": 1.25e-05,
+      "jitter_std_microseconds": 12.5,
+      "mean_snr_db": 32.68695956640757,
+      "mean_enob": 5.1373686987388,
+      "mfcc_rmse": 3.208464148598594,
+      "trials": 20
+    },
+    {
+      "jitter_fraction": 0.1,
+      "jitter_std_seconds": 2.5e-05,
+      "jitter_std_microseconds": 25.0,
+      "mean_snr_db": 26.53290170647103,
+      "mean_enob": 4.115099951241035,
+      "mfcc_rmse": 4.649691902011608,
+      "trials": 20
+    },
+    {
+      "jitter_fraction": 0.2,
+      "jitter_std_seconds": 5e-05,
+      "jitter_std_microseconds": 50.0,
+      "mean_snr_db": 20.50408939245667,
+      "mean_enob": 3.113636111703766,
+      "mfcc_rmse": 6.252301500862092,
+      "trials": 20
+    },
+    {
+      "jitter_fraction": 0.5,
+      "jitter_std_seconds": 0.000125,
+      "jitter_std_microseconds": 125.0,
+      "mean_snr_db": 12.732211784803486,
+      "mean_enob": 1.8226265423261605,
+      "mfcc_rmse": 8.409727509834639,
+      "trials": 20
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/09-sensor-acquisition/experiments/sampling-jitter/results/figures/snr-vs-jitter.png",
+    "D:/projects/2026/mica/09-sensor-acquisition/experiments/sampling-jitter/results/figures/mfcc-error-vs-jitter.png"
+  ],
+  "notes": [
+    "Jitter is independent zero-mean Gaussian timing error on each sample; the sample values are the sine evaluated at the jittered instants.",
+    "The jitter fraction is sigma divided by the nominal sample period; 0.5 means 125 us at 4 kHz.",
+    "SNR is measured in the time domain against the ideal sine at nominal sample instants, then averaged over 20 seeded trials.",
+    "ENOB-equivalent applies (SNR - 1.76) / 6.02 to the jitter SNR; it is a converted SNR, not an ADC measurement.",
+    "MFCC RMSE compares the 7x13 feature matrix with the jitter-free features; the extractor treats jittered samples as uniformly spaced.",
+    "The zero-jitter row has infinite SNR and is reported as null; it is the reference, not a measurement point.",
+    "Correlated clock phase noise, aperture jitter and sample-and-hold effects are not modelled.",
+    "This is a signal-chain simulation, not a measurement of a specific clock, ADC or board."
+  ]
+}

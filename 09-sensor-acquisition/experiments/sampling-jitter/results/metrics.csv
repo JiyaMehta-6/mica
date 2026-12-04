@@ -1,0 +1,13 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,trials,20,trials,neutral
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,samples_per_signal,1000,samples,neutral
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,jitter_settings,6,settings,neutral
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,snr_0_01,46.462476431272385,dB,higher
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,snr_0_05,32.68695956640757,dB,higher
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,snr_0_10,26.53290170647103,dB,higher
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,snr_0_20,20.50408939245667,dB,higher
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,snr_0_50,12.732211784803486,dB,higher
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,mfcc_rmse_0_05,3.208464148598594,coefficient units,lower
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,mfcc_rmse_0_10,4.649691902011608,coefficient units,lower
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,mfcc_rmse_0_20,6.252301500862092,coefficient units,lower
+20261204T110813Z-93861c04,2026-12-04T11:08:13+00:00,09-sensor-acquisition,sampling-jitter,simulated-hardware,2026,mfcc_rmse_0_50,8.409727509834639,coefficient units,lower

@@ -1,0 +1,12 @@
+{
+  "seed": 2026,
+  "vref": 5.0,
+  "bits": 12,
+  "n_train": 64,
+  "n_validation": 64,
+  "true_gain": 0.8,
+  "true_offset_volts": 0.2,
+  "noise_volts": 0.01,
+  "physical_min": 0.2,
+  "physical_max": 4.8
+}

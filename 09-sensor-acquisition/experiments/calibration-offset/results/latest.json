@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T110728Z-6f563222",
+  "timestamp_utc": "2026-12-04T11:07:28+00:00",
+  "experiment": {
+    "domain": "09-sensor-acquisition",
+    "name": "calibration-offset",
+    "title": "Offset and gain calibration with held-out validation",
+    "description": "Fit a linear sensor correction on training data, evaluate it on held-out data, and compare float and Q16.16 coefficient storage.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "vref": 5.0,
+    "bits": 12,
+    "n_train": 64,
+    "n_validation": 64,
+    "true_gain": 0.8,
+    "true_offset_volts": 0.2,
+    "noise_volts": 0.01,
+    "physical_min": 0.2,
+    "physical_max": 4.8,
+    "physical_range": [
+      0.2,
+      4.8
+    ]
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-04T11:07:28+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "train_points": {
+      "value": 64,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "validation_points": {
+      "value": 64,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "true_gain": {
+      "value": 0.8,
+      "unit": "sensor units / physical unit",
+      "direction": "neutral"
+    },
+    "true_offset": {
+      "value": 0.2,
+      "unit": "sensor units",
+      "direction": "neutral"
+    },
+    "noise_std": {
+      "value": 0.01,
+      "unit": "volts",
+      "direction": "neutral"
+    },
+    "uncalibrated_rmse": {
+      "value": 0.40231106498639124,
+      "unit": "physical units",
+      "direction": "lower"
+    },
+    "calibrated_rmse": {
+      "value": 0.012939245052193127,
+      "unit": "physical units",
+      "direction": "lower"
+    },
+    "q16_rmse": {
+      "value": 0.012940463362813008,
+      "unit": "physical units",
+      "direction": "lower"
+    },
+    "improvement_factor": {
+      "value": 31.092313605900976,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "q16_penalty_ratio": {
+      "value": 1.000094156236702,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "fitted_slope": {
+      "value": 1.2476147509633784,
+      "unit": "physical units / volt",
+      "direction": "neutral"
+    },
+    "fitted_intercept": {
+      "value": -0.24321350776540765,
+      "unit": "physical units",
+      "direction": "neutral"
+    },
+    "slope_relative_error": {
+      "value": 0.0019081992292973027,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "intercept_absolute_error": {
+      "value": 0.006786492234592351,
+      "unit": "physical units",
+      "direction": "lower"
+    },
+    "adc_lsb": {
+      "value": 0.001221001221001221,
+      "unit": "volts",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "stage",
+      "stage": "uncalibrated",
+      "rmse": 0.40231106498639124,
+      "max_abs_error": 0.7334947340816202,
+      "mean_bias": -0.30270257009129553
+    },
+    {
+      "kind": "stage",
+      "stage": "float_calibration",
+      "rmse": 0.012939245052193127,
+      "max_abs_error": 0.04638621002354659,
+      "mean_bias": 0.0015942629152860483
+    },
+    {
+      "kind": "stage",
+      "stage": "q16_calibration",
+      "rmse": 0.012940463362813008,
+      "max_abs_error": 0.04636841951049275,
+      "mean_bias": 0.0016087176174759488
+    },
+    {
+      "kind": "coefficients",
+      "slope": 1.2476147509633784,
+      "intercept": -0.24321350776540765,
+      "slope_q16": 81764,
+      "intercept_q16": -15939,
+      "true_slope": 1.25,
+      "true_intercept": -0.25,
+      "slope_relative_error": 0.0019081992292973027,
+      "intercept_absolute_error": 0.006786492234592351
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/09-sensor-acquisition/experiments/calibration-offset/results/figures/calibration-error.png"
+  ],
+  "notes": [
+    "The sensor model is sensor_volts = gain * physical + offset + Gaussian noise, followed by an ideal 12-bit ADC.",
+    "Calibration fits physical = slope * adc_volts + intercept on 64 training points and evaluates on 64 disjoint points.",
+    "The known true correction is slope = 1/gain and intercept = -offset/gain; fitted coefficient errors are reported against it.",
+    "The Q16.16 path stores both coefficients as signed 16.16 integers and applies them to the ADC voltage reading.",
+    "The residual after calibration is dominated by the additive sensor noise, not by the fit; the calibration cannot remove random noise.",
+    "This is a simulation with a linear sensor. Real sensors have nonlinearity, hysteresis, temperature drift and unit-to-unit variation.",
+    "No specific sensor, ADC or board was measured."
+  ]
+}
