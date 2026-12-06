@@ -160,6 +160,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Numerical Correctness & Model Parity",
         "Desktop/embedded parity, integer versus float comparison, "
         "accumulation error, overflow, rounding and saturation.",
+        status="implemented",
     ),
     Domain(
         "16",

@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T142513Z-553ae002",
+  "timestamp_utc": "2026-12-06T14:25:13+00:00",
+  "experiment": {
+    "domain": "15-numerical-correctness",
+    "name": "float-int-parity",
+    "title": "Float versus int8 fake-quantised forward pass",
+    "description": "Calibrate the reference CNN on synthetic images, compare float and int8-dequantised outputs layer by layer, and measure a true integer dense layer separately.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "model": "image-tiny-cnn",
+    "bits": 8,
+    "per_channel_weights": false,
+    "calibration_per_class": 120,
+    "evaluation_per_class": 150,
+    "data_noise": 0.15,
+    "calibration_seed": 7,
+    "evaluation_seed": 99,
+    "calibration_samples": 360,
+    "evaluation_samples": 450
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-06T14:25:13+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "model": {
+      "value": "image-tiny-cnn",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "model_parameters": {
+      "value": null,
+      "unit": "parameters",
+      "direction": "neutral"
+    },
+    "bits": {
+      "value": 8,
+      "unit": "bits",
+      "direction": "neutral"
+    },
+    "calibration_samples": {
+      "value": 360,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "evaluation_samples": {
+      "value": 450,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "float_accuracy": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "quantized_accuracy": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "accuracy_drop": {
+      "value": 0.0,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "logit_agreement": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "final_logit_max_abs": {
+      "value": 0.36487627029418945,
+      "unit": "logits",
+      "direction": "lower"
+    },
+    "final_logit_relative_rmse": {
+      "value": 0.015201297102350575,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "final_logit_snr_db": {
+      "value": 36.36238705641973,
+      "unit": "dB",
+      "direction": "higher"
+    },
+    "worst_layer_relative_rmse": {
+      "value": 0.015201297102350575,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "worst_layer": {
+      "value": "classifier",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "integer_dense_max_abs": {
+      "value": 0.1876389953895785,
+      "unit": "logits",
+      "direction": "lower"
+    },
+    "integer_dense_relative_rmse": {
+      "value": 0.0075959085468298325,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "integer_dense_agreement": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "layers": {
+      "value": 6,
+      "unit": "layers",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "layer",
+      "layer_index": 0,
+      "layer": "conv1",
+      "output_shape": [
+        450,
+        8,
+        6,
+        6
+      ],
+      "mae": 0.00601865984362918,
+      "rmse": 0.0077448482736326915,
+      "max_abs": 0.03306770324707031,
+      "relative_rmse": 0.0063470587277899984,
+      "snr_db": 43.94854966492262,
+      "cosine_similarity": 0.999983083540528,
+      "input_min": 0.0,
+      "input_max": 1.0,
+      "activation_scale": 0.007874015748031496
+    },
+    {
+      "kind": "layer",
+      "layer_index": 1,
+      "layer": "relu",
+      "output_shape": [
+        450,
+        8,
+        6,
+        6
+      ],
+      "mae": 0.007043729963680775,
+      "rmse": 0.011440201075879232,
+      "max_abs": 0.0496678352355957,
+      "relative_rmse": 0.010177503074778356,
+      "snr_db": 39.847175154829486,
+      "cosine_similarity": 0.9999529802458568,
+      "input_min": -2.417057514190674,
+      "input_max": 5.7101545333862305,
+      "activation_scale": 0.04496184671957662
+    },
+    {
+      "kind": "layer",
+      "layer_index": 2,
+      "layer": "conv2",
+      "output_shape": [
+        450,
+        16,
+        4,
+        4
+      ],
+      "mae": 0.03866597042336555,
+      "rmse": 0.049616019190417956,
+      "max_abs": 0.3326425552368164,
+      "relative_rmse": 0.013155906260376757,
+      "snr_db": 37.61758459303334,
+      "cosine_similarity": 0.9999166628312453,
+      "input_min": -0.0,
+      "input_max": 5.7101545333862305,
+      "activation_scale": 0.04496184671957662
+    },
+    {
+      "kind": "layer",
+      "layer_index": 3,
+      "layer": "relu",
+      "output_shape": [
+        450,
+        16,
+        4,
+        4
+      ],
+      "mae": 0.02411405301006501,
+      "rmse": 0.04284551799966279,
+      "max_abs": 0.3362741470336914,
+      "relative_rmse": 0.013930651218644109,
+      "snr_db": 37.12057162119277,
+      "cosine_similarity": 0.9999079980765211,
+      "input_min": -8.280365943908691,
+      "input_max": 14.561799049377441,
+      "activation_scale": 0.11465983503446804
+    },
+    {
+      "kind": "layer",
+      "layer_index": 4,
+      "layer": "global_average_pool",
+      "output_shape": [
+        450,
+        16
+      ],
+      "mae": 0.015519725923780547,
+      "rmse": 0.027054595161040338,
+      "max_abs": 0.2210836410522461,
+      "relative_rmse": 0.009434395192806807,
+      "snr_db": 40.505718715161535,
+      "cosine_similarity": 0.9999606213740532,
+      "input_min": -0.0,
+      "input_max": 14.561799049377441,
+      "activation_scale": 0.11465983503446804
+    },
+    {
+      "kind": "layer",
+      "layer_index": 5,
+      "layer": "classifier",
+      "output_shape": [
+        450,
+        3
+      ],
+      "mae": 0.09028660506010056,
+      "rmse": 0.11141891719227096,
+      "max_abs": 0.36487627029418945,
+      "relative_rmse": 0.015201297102350575,
+      "snr_db": 36.36238705641973,
+      "cosine_similarity": 0.9998910586707771,
+      "input_min": 0.0,
+      "input_max": 10.936562538146973,
+      "activation_scale": 0.08611466565470058
+    },
+    {
+      "kind": "integer_dense",
+      "layer_index": 5,
+      "layer": "classifier (integer)",
+      "output_shape": [
+        450,
+        3
+      ],
+      "mae": 0.04496761079412964,
+      "rmse": 0.055674716419326385,
+      "max_abs": 0.1876389953895785,
+      "relative_rmse": 0.0075959085468298325,
+      "snr_db": 42.388405454384014,
+      "cosine_similarity": 0.9999715679974056,
+      "input_min": 0.0,
+      "input_max": 10.874565124511719,
+      "activation_scale": 0.08562649704339936
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/15-numerical-correctness/experiments/float-int-parity/results/figures/layer-max-abs-error.png",
+    "D:/projects/2026/mica/15-numerical-correctness/experiments/float-int-parity/results/figures/logit-error-histogram.png"
+  ],
+  "notes": [
+    "The reference CNN is the committed image-tiny-cnn model; calibration and evaluation images are freshly generated synthetic patterns, not the training split.",
+    "Calibration uses 360 images from seed 7 and evaluation 450 images from seed 99; both use the same generator and 0.15 pixel noise.",
+    "Fake quantisation quantises then dequantises weights and every layer input, but keeps float arithmetic. It is not an integer-kernel latency measurement.",
+    "Activation scales are per-tensor symmetric; weights use a single per-tensor scale unless per_channel_weights is enabled.",
+    "The integer dense row uses int32 accumulation and per-output-channel weight scales with one global activation scale; it is a separate arithmetic path, not the same fake-quantised graph.",
+    "Task accuracy on synthetic patterns is not evidence of deployment accuracy on real images.",
+    "The quantisation error is expected to grow layer by layer, but a trained model can tolerate substantial logit error without changing the argmax.",
+    "No overflow occurred in the integer dense path for this model; overflow detection is exercised in a dedicated unit test and the rounding-saturation experiment."
+  ]
+}

@@ -58,7 +58,7 @@ Priority domains, implemented as measured desktop experiments with tests.
 | 11 Sensor Fusion | Implemented (desktop / simulated hardware) |
 | 13 Power & Energy Profiling | Implemented (simulated hardware) |
 | 14 Thermal & Frequency Characterization | Implemented (simulated hardware) |
-| 15 Numerical Correctness & Model Parity | Planned |
+| 15 Numerical Correctness & Model Parity | Implemented (desktop) |
 | 17 Robustness & Distribution Shift | Planned |
 | 19 Fault Tolerance & Recovery | Planned |
 | 20 Deployment, Portability & Security | Planned |

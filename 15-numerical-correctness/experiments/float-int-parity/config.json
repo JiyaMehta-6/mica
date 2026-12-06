@@ -1,0 +1,11 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "bits": 8,
+  "per_channel_weights": false,
+  "calibration_per_class": 120,
+  "evaluation_per_class": 150,
+  "data_noise": 0.15,
+  "calibration_seed": 7,
+  "evaluation_seed": 99
+}

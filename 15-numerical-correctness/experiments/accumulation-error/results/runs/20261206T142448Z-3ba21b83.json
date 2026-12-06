@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T142448Z-3ba21b83",
+  "timestamp_utc": "2026-12-06T14:24:48+00:00",
+  "experiment": {
+    "domain": "15-numerical-correctness",
+    "name": "accumulation-error",
+    "title": "Accumulation error versus summation order",
+    "description": "Compare naive, pairwise and compensated float32 dot products with a float64 reference over lengths 16 to 65,536.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "lengths": [
+      16,
+      64,
+      256,
+      1024,
+      4096,
+      16384,
+      65536
+    ],
+    "trials": 5,
+    "distribution": "standard_normal"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-06T14:24:48+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "lengths": {
+      "value": 7,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "trials": {
+      "value": 5,
+      "unit": "trials",
+      "direction": "neutral"
+    },
+    "largest_length": {
+      "value": 65536,
+      "unit": "terms",
+      "direction": "neutral"
+    },
+    "naive_mean_relative_error": {
+      "value": 2.92532904044116e-08,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "pairwise_mean_relative_error": {
+      "value": 7.318010425294168e-10,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "kahan_mean_relative_error": {
+      "value": 2.8322205174702165e-10,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "pairwise_improvement": {
+      "value": 39.97437650990458,
+      "unit": "factor",
+      "direction": "higher"
+    },
+    "kahan_improvement": {
+      "value": 103.28747434730504,
+      "unit": "factor",
+      "direction": "higher"
+    },
+    "naive_log2_slope": {
+      "value": 0.09470510245890457,
+      "unit": "log2(error)/log2(length)",
+      "direction": "lower"
+    },
+    "pairwise_log2_slope": {
+      "value": -0.4064957931959484,
+      "unit": "log2(error)/log2(length)",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "length",
+      "length": 16,
+      "method": "naive",
+      "trials": 5,
+      "mean_relative_error": 1.2750251741354374e-08,
+      "max_relative_error": 3.26280474490315e-08,
+      "mean_absolute_error": 8.832211015885604e-08,
+      "max_absolute_error": 1.8328889339613852e-07
+    },
+    {
+      "kind": "length",
+      "length": 16,
+      "method": "pairwise",
+      "trials": 5,
+      "mean_relative_error": 2.0417189353657293e-08,
+      "max_relative_error": 4.273143969117729e-08,
+      "mean_absolute_error": 1.78274961726288e-07,
+      "max_absolute_error": 4.898873502412471e-07
+    },
+    {
+      "kind": "length",
+      "length": 16,
+      "method": "kahan",
+      "trials": 5,
+      "mean_relative_error": 7.535732622633898e-09,
+      "max_relative_error": 1.2718499128794639e-08,
+      "mean_absolute_error": 5.7275688547520075e-08,
+      "max_absolute_error": 1.0567283936779859e-07
+    },
+    {
+      "kind": "length",
+      "length": 64,
+      "method": "naive",
+      "trials": 5,
+      "mean_relative_error": 1.6897484166441026e-08,
+      "max_relative_error": 4.172043514487773e-08,
+      "mean_absolute_error": 6.219441784693913e-07,
+      "max_absolute_error": 1.5617849404847561e-06
+    },
+    {
+      "kind": "length",
+      "length": 64,
+      "method": "pairwise",
+      "trials": 5,
+      "mean_relative_error": 1.1374194649074287e-08,
+      "max_relative_error": 2.8982539409177715e-08,
+      "mean_absolute_error": 4.3120931518814133e-07,
+      "max_absolute_error": 1.0849477822816311e-06
+    },
+    {
+      "kind": "length",
+      "length": 64,
+      "method": "kahan",
+      "trials": 5,
+      "mean_relative_error": 5.904702835024417e-09,
+      "max_relative_error": 1.62446436734777e-08,
+      "mean_absolute_error": 2.404744519068913e-07,
+      "max_absolute_error": 6.081106240785061e-07
+    },
+    {
+      "kind": "length",
+      "length": 256,
+      "method": "naive",
+      "trials": 5,
+      "mean_relative_error": 2.5955063638893847e-08,
+      "max_relative_error": 5.055212483368974e-08,
+      "mean_absolute_error": 4.1361872643364e-06,
+      "max_absolute_error": 8.646497683173493e-06
+    },
+    {
+      "kind": "length",
+      "length": 256,
+      "method": "pairwise",
+      "trials": 5,
+      "mean_relative_error": 7.123485791535945e-09,
+      "max_relative_error": 1.1314013916646157e-08,
+      "mean_absolute_error": 1.1322354151133141e-06,
+      "max_absolute_error": 1.8480496066786145e-06
+    },
+    {
+      "kind": "length",
+      "length": 256,
+      "method": "kahan",
+      "trials": 5,
+      "mean_relative_error": 3.990165718529464e-09,
+      "max_relative_error": 6.675371894623679e-09,
+      "mean_absolute_error": 6.301531126240433e-07,
+      "max_absolute_error": 1.017103151923493e-06
+    },
+    {
+      "kind": "length",
+      "length": 1024,
+      "method": "naive",
+      "trials": 5,
+      "mean_relative_error": 1.4745648577592533e-08,
+      "max_relative_error": 2.5676923573735088e-08,
+      "mean_absolute_error": 9.344476215744634e-06,
+      "max_absolute_error": 1.638090673594661e-05
+    },
+    {
+      "kind": "length",
+      "length": 1024,
+      "method": "pairwise",
+      "trials": 5,
+      "mean_relative_error": 2.572105358238129e-09,
+      "max_relative_error": 6.257156288054085e-09,
+      "mean_absolute_error": 1.6649526344281185e-06,
+      "max_absolute_error": 4.173695668185928e-06
+    },
+    {
+      "kind": "length",
+      "length": 1024,
+      "method": "kahan",
+      "trials": 5,
+      "mean_relative_error": 3.1766704417622705e-09,
+      "max_relative_error": 7.210346007194491e-09,
+      "mean_absolute_error": 2.001325168521362e-06,
+      "max_absolute_error": 4.59992822499089e-06
+    },
+    {
+      "kind": "length",
+      "length": 4096,
+      "method": "naive",
+      "trials": 5,
+      "mean_relative_error": 1.6014295574710487e-08,
+      "max_relative_error": 3.413421853053846e-08,
+      "mean_absolute_error": 4.1301354821854376e-05,
+      "max_absolute_error": 8.883790775371381e-05
+    },
+    {
+      "kind": "length",
+      "length": 4096,
+      "method": "pairwise",
+      "trials": 5,
+      "mean_relative_error": 1.4977906454962374e-09,
+      "max_relative_error": 4.819770816691247e-09,
+      "mean_absolute_error": 3.876854960793707e-06,
+      "max_absolute_error": 1.2543962441213807e-05
+    },
+    {
+      "kind": "length",
+      "length": 4096,
+      "method": "kahan",
+      "trials": 5,
+      "mean_relative_error": 6.769213231377214e-10,
+      "max_relative_error": 1.2739895014645813e-09,
+      "mean_absolute_error": 1.7607595914626017e-06,
+      "max_absolute_error": 3.3155824041841697e-06
+    },
+    {
+      "kind": "length",
+      "length": 16384,
+      "method": "naive",
+      "trials": 5,
+      "mean_relative_error": 3.889997991534127e-08,
+      "max_relative_error": 1.0388078049151244e-07,
+      "mean_absolute_error": 0.0004087866048109845,
+      "max_absolute_error": 0.0010913161547421169
+    },
+    {
+      "kind": "length",
+      "length": 16384,
+      "method": "pairwise",
+      "trials": 5,
+      "mean_relative_error": 1.3698020988067608e-09,
+      "max_relative_error": 2.7570483362839674e-09,
+      "mean_absolute_error": 1.4423862893409023e-05,
+      "max_absolute_error": 2.9047550469840644e-05
+    },
+    {
+      "kind": "length",
+      "length": 16384,
+      "method": "kahan",
+      "trials": 5,
+      "mean_relative_error": 4.6488373439502517e-10,
+      "max_relative_error": 1.0139468026273748e-09,
+      "mean_absolute_error": 4.891611007451502e-06,
+      "max_absolute_error": 1.0685256711440161e-05
+    },
+    {
+      "kind": "length",
+      "length": 65536,
+      "method": "naive",
+      "trials": 5,
+      "mean_relative_error": 2.92532904044116e-08,
+      "max_relative_error": 8.076853789257033e-08,
+      "mean_absolute_error": 0.0012326022925833514,
+      "max_absolute_error": 0.0034184096147100718
+    },
+    {
+      "kind": "length",
+      "length": 65536,
+      "method": "pairwise",
+      "trials": 5,
+      "mean_relative_error": 7.318010425294168e-10,
+      "max_relative_error": 1.4316927705959648e-09,
+      "mean_absolute_error": 3.0760665077878e-05,
+      "max_absolute_error": 6.0594291539928236e-05
+    },
+    {
+      "kind": "length",
+      "length": 65536,
+      "method": "kahan",
+      "trials": 5,
+      "mean_relative_error": 2.8322205174702165e-10,
+      "max_relative_error": 4.4275329182581164e-10,
+      "mean_absolute_error": 1.186686906180512e-05,
+      "max_absolute_error": 1.8611597056406026e-05
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/15-numerical-correctness/experiments/accumulation-error/results/figures/error-vs-length.png"
+  ],
+  "notes": [
+    "Each method rounds to float32 at every addition; only the summation order and compensation differ.",
+    "The reference is a float64 dot product of the same float32 inputs, so data-generation error is excluded.",
+    "Relative error is |computed \u2212 reference| / sum(|a_i \u00b7 b_i|); a near-zero true sum therefore does not inflate the ratio.",
+    "Inputs are standard normal and independent, so products have mixed signs and the sum has partial cancellation.",
+    "Five trials per length are averaged; the seed is derived from the base seed, length and trial index.",
+    "Fitting a slope to log2(error) versus log2(length) is descriptive, not a proof of asymptotic behaviour.",
+    "A desktop CPU was used. The same summation orders are relevant to embedded kernels, but the absolute errors depend on the hardware and compiler.",
+    "Compensated summation costs an extra add and subtraction per term; the error reduction is reported without a timing claim."
+  ]
+}
