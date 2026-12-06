@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T142020Z-b68c8e32",
+  "timestamp_utc": "2026-12-06T14:20:20+00:00",
+  "experiment": {
+    "domain": "14-thermal-characterization",
+    "name": "thermal-model",
+    "title": "Lumped thermal model and time-to-throttle",
+    "description": "Sweep thermal resistance, heat capacity and power; report steady-state temperature, time constant and analytic time to a throttle threshold.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "ambient_c": 25.0,
+    "default_resistance_c_per_w": 25.0,
+    "default_capacitance_j_per_c": 8.0,
+    "resistance_sweep_c_per_w": [
+      15,
+      25,
+      40
+    ],
+    "capacitance_sweep_j_per_c": [
+      4,
+      8,
+      16
+    ],
+    "power_sweep_w": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "threshold_c": 85.0,
+    "duration_s": 1200.0,
+    "dt_s": 1.0
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-06T14:20:20+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "ambient_c": {
+      "value": 25.0,
+      "unit": "\u00b0C",
+      "direction": "neutral"
+    },
+    "default_resistance_c_per_w": {
+      "value": 25.0,
+      "unit": "\u00b0C/W",
+      "direction": "lower"
+    },
+    "default_capacitance_j_per_c": {
+      "value": 8.0,
+      "unit": "J/\u00b0C",
+      "direction": "higher"
+    },
+    "default_time_constant_s": {
+      "value": 200.0,
+      "unit": "s",
+      "direction": "neutral"
+    },
+    "threshold_c": {
+      "value": 85.0,
+      "unit": "\u00b0C",
+      "direction": "lower"
+    },
+    "threshold_power_w": {
+      "value": 2.4,
+      "unit": "W",
+      "direction": "higher"
+    },
+    "steady_state_3w_default_c": {
+      "value": 125.0,
+      "unit": "\u00b0C",
+      "direction": "lower"
+    },
+    "time_to_threshold_default_s": {
+      "value": 183.25814637483103,
+      "unit": "s",
+      "direction": "higher"
+    },
+    "time_to_threshold_r40_s": {
+      "value": 150.4011613586354,
+      "unit": "s",
+      "direction": "higher"
+    },
+    "time_to_threshold_r15_s": {
+      "value": -1.0,
+      "unit": "s",
+      "direction": "higher"
+    },
+    "reaches_threshold_r15": {
+      "value": 0,
+      "unit": "boolean",
+      "direction": "lower"
+    },
+    "time_to_threshold_c4_s": {
+      "value": 91.62907318741551,
+      "unit": "s",
+      "direction": "higher"
+    },
+    "time_to_threshold_c16_s": {
+      "value": 366.51629274966206,
+      "unit": "s",
+      "direction": "higher"
+    },
+    "resistance_settings": {
+      "value": 3,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "capacitance_settings": {
+      "value": 3,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "power_settings": {
+      "value": 4,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "steady_state_4w_default_c": {
+      "value": 125.0,
+      "unit": "\u00b0C",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "resistance_sweep",
+      "resistance_c_per_w": 15.0,
+      "capacitance_j_per_c": 8.0,
+      "power_w": 4.0,
+      "time_constant_s": 120.0,
+      "steady_state_c": 85.0,
+      "time_to_threshold_s": null,
+      "reaches_threshold": false,
+      "final_temperature_c": 84.9972760042142
+    },
+    {
+      "kind": "resistance_sweep",
+      "resistance_c_per_w": 25.0,
+      "capacitance_j_per_c": 8.0,
+      "power_w": 4.0,
+      "time_constant_s": 200.0,
+      "steady_state_c": 125.0,
+      "time_to_threshold_s": 183.25814637483103,
+      "reaches_threshold": true,
+      "final_temperature_c": 124.75212478233333
+    },
+    {
+      "kind": "resistance_sweep",
+      "resistance_c_per_w": 40.0,
+      "capacitance_j_per_c": 8.0,
+      "power_w": 4.0,
+      "time_constant_s": 320.0,
+      "steady_state_c": 185.0,
+      "time_to_threshold_s": 150.4011613586354,
+      "reaches_threshold": true,
+      "final_temperature_c": 181.23716066303857
+    },
+    {
+      "kind": "capacitance_sweep",
+      "resistance_c_per_w": 25.0,
+      "capacitance_j_per_c": 4.0,
+      "power_w": 4.0,
+      "time_constant_s": 100.0,
+      "steady_state_c": 125.0,
+      "time_to_threshold_s": 91.62907318741551,
+      "reaches_threshold": true
+    },
+    {
+      "kind": "capacitance_sweep",
+      "resistance_c_per_w": 25.0,
+      "capacitance_j_per_c": 8.0,
+      "power_w": 4.0,
+      "time_constant_s": 200.0,
+      "steady_state_c": 125.0,
+      "time_to_threshold_s": 183.25814637483103,
+      "reaches_threshold": true
+    },
+    {
+      "kind": "capacitance_sweep",
+      "resistance_c_per_w": 25.0,
+      "capacitance_j_per_c": 16.0,
+      "power_w": 4.0,
+      "time_constant_s": 400.0,
+      "steady_state_c": 125.0,
+      "time_to_threshold_s": 366.51629274966206,
+      "reaches_threshold": true
+    },
+    {
+      "kind": "power_sweep",
+      "resistance_c_per_w": 25.0,
+      "capacitance_j_per_c": 8.0,
+      "power_w": 1.0,
+      "time_constant_s": 200.0,
+      "steady_state_c": 50.0,
+      "time_to_threshold_s": null,
+      "reaches_threshold": false
+    },
+    {
+      "kind": "power_sweep",
+      "resistance_c_per_w": 25.0,
+      "capacitance_j_per_c": 8.0,
+      "power_w": 2.0,
+      "time_constant_s": 200.0,
+      "steady_state_c": 75.0,
+      "time_to_threshold_s": null,
+      "reaches_threshold": false
+    },
+    {
+      "kind": "power_sweep",
+      "resistance_c_per_w": 25.0,
+      "capacitance_j_per_c": 8.0,
+      "power_w": 3.0,
+      "time_constant_s": 200.0,
+      "steady_state_c": 100.0,
+      "time_to_threshold_s": 321.88758248682007,
+      "reaches_threshold": true
+    },
+    {
+      "kind": "power_sweep",
+      "resistance_c_per_w": 25.0,
+      "capacitance_j_per_c": 8.0,
+      "power_w": 4.0,
+      "time_constant_s": 200.0,
+      "steady_state_c": 125.0,
+      "time_to_threshold_s": 183.25814637483103,
+      "reaches_threshold": true
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/14-thermal-characterization/experiments/thermal-model/results/figures/temperature-vs-time.png",
+    "D:/projects/2026/mica/14-thermal-characterization/experiments/thermal-model/results/figures/temperature-vs-power.png"
+  ],
+  "notes": [
+    "The board is represented as one thermal node with resistance R and heat capacity C; no spatial gradient is modelled.",
+    "Ambient is 25 \u00b0C, the default R is 25 \u00b0C/W and the default C is 8 J/\u00b0C, giving a 200 s time constant.",
+    "The power is held constant from t=0; no warm-up, load profile or airflow change is modelled.",
+    "Time-to-threshold is computed analytically from the exact RC response and cross-checked by simulation for the resistance trace.",
+    "The default geometry reaches the 85 \u00b0C threshold only above 2.4 W of continuous load.",
+    "A lower thermal resistance lowers the steady state; a larger heat capacity delays the threshold without changing the steady state.",
+    "Sensible from the model: doubling C doubles time-to-threshold but not the final temperature; halving R moves the steady state toward ambient.",
+    "No heatsink, PCB copper area, airflow, orientation or enclosure is modelled; R and C would need measurement for a real board.",
+    "This is a simulated-hardware model, not a thermal measurement."
+  ]
+}

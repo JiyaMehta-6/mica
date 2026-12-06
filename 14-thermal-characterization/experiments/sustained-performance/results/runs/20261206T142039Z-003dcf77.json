@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T142039Z-003dcf77",
+  "timestamp_utc": "2026-12-06T14:20:39+00:00",
+  "experiment": {
+    "domain": "14-thermal-characterization",
+    "name": "sustained-performance",
+    "title": "Sustained inference under thermal throttling",
+    "description": "Simulate a 30-minute inference loop with 85/80 \u00b0C throttle hysteresis; compare reference and improved cooling.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "duration_s": 1800.0,
+    "dt_s": 1.0,
+    "ambient_c": 25.0,
+    "reference_frequency_hz": 100000000,
+    "base_latency_ms": 10.0,
+    "memory_fraction": 0.3,
+    "static_power_w": 0.1,
+    "dynamic_power_w": 2.9,
+    "throttle_temperature_c": 85.0,
+    "recover_temperature_c": 80.0,
+    "throttled_frequency_hz": 60000000,
+    "voltage_ratio": 0.9,
+    "capacitance_j_per_c": 8.0,
+    "scenarios": [
+      {
+        "name": "reference cooling",
+        "resistance_c_per_w": 25.0
+      },
+      {
+        "name": "improved cooling",
+        "resistance_c_per_w": 15.0
+      }
+    ]
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-06T14:20:39+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "duration_s": {
+      "value": 1800.0,
+      "unit": "s",
+      "direction": "neutral"
+    },
+    "reference_frequency_hz": {
+      "value": 100000000.0,
+      "unit": "Hz",
+      "direction": "higher"
+    },
+    "throttled_frequency_hz": {
+      "value": 60000000.0,
+      "unit": "Hz",
+      "direction": "higher"
+    },
+    "throttle_temperature_c": {
+      "value": 85.0,
+      "unit": "\u00b0C",
+      "direction": "lower"
+    },
+    "recover_temperature_c": {
+      "value": 80.0,
+      "unit": "\u00b0C",
+      "direction": "lower"
+    },
+    "reference_first_throttle_s": {
+      "value": 783.0,
+      "unit": "s",
+      "direction": "higher"
+    },
+    "reference_throttled_fraction": {
+      "value": 0.085,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "reference_max_temperature_c": {
+      "value": 85.00413990917006,
+      "unit": "\u00b0C",
+      "direction": "lower"
+    },
+    "reference_sustained_throughput": {
+      "value": 96.18467457518439,
+      "unit": "inference/s",
+      "direction": "higher"
+    },
+    "reference_throughput_ratio": {
+      "value": 0.9618467457518437,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "reference_latency_penalty": {
+      "value": 0.4666666666666668,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "improved_first_throttle_s": {
+      "value": -1.0,
+      "unit": "s",
+      "direction": "higher"
+    },
+    "improved_throttled_fraction": {
+      "value": 0.0,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "improved_max_temperature_c": {
+      "value": 61.734988762678285,
+      "unit": "\u00b0C",
+      "direction": "lower"
+    },
+    "improved_sustained_throughput": {
+      "value": 100.00000000000003,
+      "unit": "inference/s",
+      "direction": "higher"
+    },
+    "improved_throughput_ratio": {
+      "value": 1.0000000000000002,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "throughput_gain_improved_vs_reference": {
+      "value": 1.0396666666666667,
+      "unit": "factor",
+      "direction": "higher"
+    },
+    "scenarios": {
+      "value": 2,
+      "unit": "settings",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "scenario",
+      "scenario": "reference cooling",
+      "resistance_c_per_w": 25.0,
+      "time_constant_s": 200.0,
+      "first_throttle_s": 783.0,
+      "throttled_fraction": 0.085,
+      "max_temperature_c": 85.00413990917006,
+      "final_temperature_c": 84.06531446256294,
+      "mean_frequency_hz": 96600000.0,
+      "initial_throughput_per_s": 100.00000000000001,
+      "sustained_throughput_per_s": 96.18467457518439,
+      "throughput_ratio": 0.9618467457518437,
+      "latency_penalty": 0.4666666666666668,
+      "mean_latency_ms": 10.396666666666663
+    },
+    {
+      "kind": "scenario",
+      "scenario": "improved cooling",
+      "resistance_c_per_w": 15.0,
+      "time_constant_s": 120.0,
+      "first_throttle_s": null,
+      "throttled_fraction": 0.0,
+      "max_temperature_c": 61.734988762678285,
+      "final_temperature_c": 61.734988762678285,
+      "mean_frequency_hz": 100000000.0,
+      "initial_throughput_per_s": 100.00000000000001,
+      "sustained_throughput_per_s": 100.00000000000003,
+      "throughput_ratio": 1.0000000000000002,
+      "latency_penalty": 0.4666666666666668,
+      "mean_latency_ms": 9.999999999999996
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/14-thermal-characterization/experiments/sustained-performance/results/figures/temperature-sustained.png",
+    "D:/projects/2026/mica/14-thermal-characterization/experiments/sustained-performance/results/figures/latency-sustained.png",
+    "D:/projects/2026/mica/14-thermal-characterization/experiments/sustained-performance/results/figures/frequency-sustained.png"
+  ],
+  "notes": [
+    "The run is 1800 simulated seconds at 1 s resolution; no wall-clock or board time is involved.",
+    "At 100 MHz the loop draws 0.1 W static plus 2.9 W dynamic; throttling to 60 MHz with a 0.9 voltage ratio reduces dynamic power to about 1.41 W.",
+    "The controller throttles at 85 \u00b0C and recovers only below 80 \u00b0C, creating hysteresis rather than continuous modulation.",
+    "Latency uses a 30% non-scaling workload fraction; at 60 MHz the compute part costs 1.67x longer, so throttled latency is 1.47x the full-speed latency.",
+    "The reference board is 25 \u00b0C/W with 8 J/\u00b0C; the improved board is 15 \u00b0C/W with the same heat capacity.",
+    "The model has one thermal node, constant ambient and no airflow, heatsink or enclosure geometry.",
+    "The model does not include leakage-power growth with temperature, which would make throttling worse on real silicon.",
+    "This is a simulated-hardware study, not a measured sustained-performance run."
+  ]
+}

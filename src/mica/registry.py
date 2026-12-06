@@ -152,6 +152,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Thermal & Frequency Characterization",
         "Frequency scaling, thermal behaviour, throttling, clock "
         "configuration and sustained inference performance.",
+        status="implemented",
     ),
     Domain(
         "15",

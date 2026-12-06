@@ -1,0 +1,20 @@
+{
+  "seed": 2026,
+  "duration_s": 1800.0,
+  "dt_s": 1.0,
+  "ambient_c": 25.0,
+  "reference_frequency_hz": 100000000,
+  "base_latency_ms": 10.0,
+  "memory_fraction": 0.3,
+  "static_power_w": 0.1,
+  "dynamic_power_w": 2.9,
+  "throttle_temperature_c": 85.0,
+  "recover_temperature_c": 80.0,
+  "throttled_frequency_hz": 60000000,
+  "voltage_ratio": 0.9,
+  "capacitance_j_per_c": 8.0,
+  "scenarios": [
+    {"name": "reference cooling", "resistance_c_per_w": 25.0},
+    {"name": "improved cooling", "resistance_c_per_w": 15.0}
+  ]
+}

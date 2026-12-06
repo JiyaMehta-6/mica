@@ -1,0 +1,7 @@
+{
+  "seed": 2026,
+  "reference_frequency_hz": 64000000,
+  "frequency_ratios": [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0],
+  "memory_fractions": [0.0, 0.2, 0.4, 0.6, 0.8],
+  "base_latency_ms": 10.0
+}

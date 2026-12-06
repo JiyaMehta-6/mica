@@ -1,0 +1,11 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261206T142036Z-218f605b,2026-12-06T14:20:36+00:00,14-thermal-characterization,frequency-scaling,simulated-hardware,2026,reference_frequency_hz,64000000.0,Hz,neutral
+20261206T142036Z-218f605b,2026-12-06T14:20:36+00:00,14-thermal-characterization,frequency-scaling,simulated-hardware,2026,base_latency_ms,10.0,ms,neutral
+20261206T142036Z-218f605b,2026-12-06T14:20:36+00:00,14-thermal-characterization,frequency-scaling,simulated-hardware,2026,settings,35,settings,neutral
+20261206T142036Z-218f605b,2026-12-06T14:20:36+00:00,14-thermal-characterization,frequency-scaling,simulated-hardware,2026,speedup_2x_pure_compute,2.0,factor,higher
+20261206T142036Z-218f605b,2026-12-06T14:20:36+00:00,14-thermal-characterization,frequency-scaling,simulated-hardware,2026,speedup_2x_40pct_fixed,1.4285714285714286,factor,higher
+20261206T142036Z-218f605b,2026-12-06T14:20:36+00:00,14-thermal-characterization,frequency-scaling,simulated-hardware,2026,speedup_2x_80pct_fixed,1.1111111111111112,factor,higher
+20261206T142036Z-218f605b,2026-12-06T14:20:36+00:00,14-thermal-characterization,frequency-scaling,simulated-hardware,2026,latency_half_clock_pure_compute_ms,20.0,ms,lower
+20261206T142036Z-218f605b,2026-12-06T14:20:36+00:00,14-thermal-characterization,frequency-scaling,simulated-hardware,2026,latency_half_clock_80pct_fixed_ms,12.0,ms,lower
+20261206T142036Z-218f605b,2026-12-06T14:20:36+00:00,14-thermal-characterization,frequency-scaling,simulated-hardware,2026,max_speedup_80pct_fixed,1.25,factor,higher
+20261206T142036Z-218f605b,2026-12-06T14:20:36+00:00,14-thermal-characterization,frequency-scaling,simulated-hardware,2026,memory_fraction_settings,5,settings,neutral

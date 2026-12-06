@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T142036Z-218f605b",
+  "timestamp_utc": "2026-12-06T14:20:36+00:00",
+  "experiment": {
+    "domain": "14-thermal-characterization",
+    "name": "frequency-scaling",
+    "title": "Latency versus clock frequency with non-scaling work",
+    "description": "Sweep clock ratio and the non-scaling fraction of a workload; show the bounded speed-up from raising frequency.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "reference_frequency_hz": 64000000.0,
+    "frequency_ratios": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "memory_fractions": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "base_latency_ms": 10.0
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-06T14:20:36+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "reference_frequency_hz": {
+      "value": 64000000.0,
+      "unit": "Hz",
+      "direction": "neutral"
+    },
+    "base_latency_ms": {
+      "value": 10.0,
+      "unit": "ms",
+      "direction": "neutral"
+    },
+    "settings": {
+      "value": 35,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "speedup_2x_pure_compute": {
+      "value": 2.0,
+      "unit": "factor",
+      "direction": "higher"
+    },
+    "speedup_2x_40pct_fixed": {
+      "value": 1.4285714285714286,
+      "unit": "factor",
+      "direction": "higher"
+    },
+    "speedup_2x_80pct_fixed": {
+      "value": 1.1111111111111112,
+      "unit": "factor",
+      "direction": "higher"
+    },
+    "latency_half_clock_pure_compute_ms": {
+      "value": 20.0,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "latency_half_clock_80pct_fixed_ms": {
+      "value": 12.0,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "max_speedup_80pct_fixed": {
+      "value": 1.25,
+      "unit": "factor",
+      "direction": "higher"
+    },
+    "memory_fraction_settings": {
+      "value": 5,
+      "unit": "settings",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.0,
+      "frequency_ratio": 0.25,
+      "frequency_hz": 16000000.0,
+      "latency_ms": 40.0,
+      "throughput_per_s": 25.0,
+      "speedup": 0.25,
+      "asymptotic_speedup": null
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.0,
+      "frequency_ratio": 0.5,
+      "frequency_hz": 32000000.0,
+      "latency_ms": 20.0,
+      "throughput_per_s": 50.0,
+      "speedup": 0.5,
+      "asymptotic_speedup": null
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.0,
+      "frequency_ratio": 0.75,
+      "frequency_hz": 48000000.0,
+      "latency_ms": 13.333333333333334,
+      "throughput_per_s": 75.0,
+      "speedup": 0.75,
+      "asymptotic_speedup": null
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.0,
+      "frequency_ratio": 1.0,
+      "frequency_hz": 64000000.0,
+      "latency_ms": 10.0,
+      "throughput_per_s": 100.0,
+      "speedup": 1.0,
+      "asymptotic_speedup": null
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.0,
+      "frequency_ratio": 1.25,
+      "frequency_hz": 80000000.0,
+      "latency_ms": 8.0,
+      "throughput_per_s": 125.0,
+      "speedup": 1.25,
+      "asymptotic_speedup": null
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.0,
+      "frequency_ratio": 1.5,
+      "frequency_hz": 96000000.0,
+      "latency_ms": 6.666666666666667,
+      "throughput_per_s": 150.0,
+      "speedup": 1.5,
+      "asymptotic_speedup": null
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.0,
+      "frequency_ratio": 2.0,
+      "frequency_hz": 128000000.0,
+      "latency_ms": 5.0,
+      "throughput_per_s": 200.0,
+      "speedup": 2.0,
+      "asymptotic_speedup": null
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.2,
+      "frequency_ratio": 0.25,
+      "frequency_hz": 16000000.0,
+      "latency_ms": 34.0,
+      "throughput_per_s": 29.41176470588235,
+      "speedup": 0.2941176470588235,
+      "asymptotic_speedup": 5.0
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.2,
+      "frequency_ratio": 0.5,
+      "frequency_hz": 32000000.0,
+      "latency_ms": 18.000000000000004,
+      "throughput_per_s": 55.55555555555555,
+      "speedup": 0.5555555555555556,
+      "asymptotic_speedup": 5.0
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.2,
+      "frequency_ratio": 0.75,
+      "frequency_hz": 48000000.0,
+      "latency_ms": 12.666666666666666,
+      "throughput_per_s": 78.94736842105263,
+      "speedup": 0.7894736842105263,
+      "asymptotic_speedup": 5.0
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.2,
+      "frequency_ratio": 1.0,
+      "frequency_hz": 64000000.0,
+      "latency_ms": 10.0,
+      "throughput_per_s": 100.0,
+      "speedup": 1.0,
+      "asymptotic_speedup": 5.0
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.2,
+      "frequency_ratio": 1.25,
+      "frequency_hz": 80000000.0,
+      "latency_ms": 8.4,
+      "throughput_per_s": 119.04761904761904,
+      "speedup": 1.1904761904761905,
+      "asymptotic_speedup": 5.0
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.2,
+      "frequency_ratio": 1.5,
+      "frequency_hz": 96000000.0,
+      "latency_ms": 7.333333333333333,
+      "throughput_per_s": 136.36363636363637,
+      "speedup": 1.3636363636363635,
+      "asymptotic_speedup": 5.0
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.2,
+      "frequency_ratio": 2.0,
+      "frequency_hz": 128000000.0,
+      "latency_ms": 6.0,
+      "throughput_per_s": 166.66666666666666,
+      "speedup": 1.6666666666666665,
+      "asymptotic_speedup": 5.0
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.4,
+      "frequency_ratio": 0.25,
+      "frequency_hz": 16000000.0,
+      "latency_ms": 28.0,
+      "throughput_per_s": 35.714285714285715,
+      "speedup": 0.35714285714285715,
+      "asymptotic_speedup": 2.5
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.4,
+      "frequency_ratio": 0.5,
+      "frequency_hz": 32000000.0,
+      "latency_ms": 16.0,
+      "throughput_per_s": 62.5,
+      "speedup": 0.625,
+      "asymptotic_speedup": 2.5
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.4,
+      "frequency_ratio": 0.75,
+      "frequency_hz": 48000000.0,
+      "latency_ms": 12.0,
+      "throughput_per_s": 83.33333333333333,
+      "speedup": 0.8333333333333333,
+      "asymptotic_speedup": 2.5
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.4,
+      "frequency_ratio": 1.0,
+      "frequency_hz": 64000000.0,
+      "latency_ms": 10.0,
+      "throughput_per_s": 100.0,
+      "speedup": 1.0,
+      "asymptotic_speedup": 2.5
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.4,
+      "frequency_ratio": 1.25,
+      "frequency_hz": 80000000.0,
+      "latency_ms": 8.799999999999999,
+      "throughput_per_s": 113.63636363636365,
+      "speedup": 1.1363636363636365,
+      "asymptotic_speedup": 2.5
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.4,
+      "frequency_ratio": 1.5,
+      "frequency_hz": 96000000.0,
+      "latency_ms": 8.0,
+      "throughput_per_s": 125.0,
+      "speedup": 1.25,
+      "asymptotic_speedup": 2.5
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.4,
+      "frequency_ratio": 2.0,
+      "frequency_hz": 128000000.0,
+      "latency_ms": 7.0,
+      "throughput_per_s": 142.85714285714286,
+      "speedup": 1.4285714285714286,
+      "asymptotic_speedup": 2.5
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.6,
+      "frequency_ratio": 0.25,
+      "frequency_hz": 16000000.0,
+      "latency_ms": 22.0,
+      "throughput_per_s": 45.45454545454546,
+      "speedup": 0.45454545454545453,
+      "asymptotic_speedup": 1.6666666666666667
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.6,
+      "frequency_ratio": 0.5,
+      "frequency_hz": 32000000.0,
+      "latency_ms": 14.0,
+      "throughput_per_s": 71.42857142857143,
+      "speedup": 0.7142857142857143,
+      "asymptotic_speedup": 1.6666666666666667
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.6,
+      "frequency_ratio": 0.75,
+      "frequency_hz": 48000000.0,
+      "latency_ms": 11.333333333333334,
+      "throughput_per_s": 88.23529411764706,
+      "speedup": 0.8823529411764706,
+      "asymptotic_speedup": 1.6666666666666667
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.6,
+      "frequency_ratio": 1.0,
+      "frequency_hz": 64000000.0,
+      "latency_ms": 10.0,
+      "throughput_per_s": 100.0,
+      "speedup": 1.0,
+      "asymptotic_speedup": 1.6666666666666667
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.6,
+      "frequency_ratio": 1.25,
+      "frequency_hz": 80000000.0,
+      "latency_ms": 9.2,
+      "throughput_per_s": 108.69565217391305,
+      "speedup": 1.0869565217391306,
+      "asymptotic_speedup": 1.6666666666666667
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.6,
+      "frequency_ratio": 1.5,
+      "frequency_hz": 96000000.0,
+      "latency_ms": 8.666666666666666,
+      "throughput_per_s": 115.38461538461539,
+      "speedup": 1.1538461538461537,
+      "asymptotic_speedup": 1.6666666666666667
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.6,
+      "frequency_ratio": 2.0,
+      "frequency_hz": 128000000.0,
+      "latency_ms": 8.0,
+      "throughput_per_s": 125.0,
+      "speedup": 1.25,
+      "asymptotic_speedup": 1.6666666666666667
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.8,
+      "frequency_ratio": 0.25,
+      "frequency_hz": 16000000.0,
+      "latency_ms": 16.0,
+      "throughput_per_s": 62.5,
+      "speedup": 0.625,
+      "asymptotic_speedup": 1.25
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.8,
+      "frequency_ratio": 0.5,
+      "frequency_hz": 32000000.0,
+      "latency_ms": 12.0,
+      "throughput_per_s": 83.33333333333333,
+      "speedup": 0.8333333333333334,
+      "asymptotic_speedup": 1.25
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.8,
+      "frequency_ratio": 0.75,
+      "frequency_hz": 48000000.0,
+      "latency_ms": 10.666666666666666,
+      "throughput_per_s": 93.75,
+      "speedup": 0.9375,
+      "asymptotic_speedup": 1.25
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.8,
+      "frequency_ratio": 1.0,
+      "frequency_hz": 64000000.0,
+      "latency_ms": 10.0,
+      "throughput_per_s": 100.0,
+      "speedup": 1.0,
+      "asymptotic_speedup": 1.25
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.8,
+      "frequency_ratio": 1.25,
+      "frequency_hz": 80000000.0,
+      "latency_ms": 9.6,
+      "throughput_per_s": 104.16666666666667,
+      "speedup": 1.0416666666666667,
+      "asymptotic_speedup": 1.25
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.8,
+      "frequency_ratio": 1.5,
+      "frequency_hz": 96000000.0,
+      "latency_ms": 9.333333333333332,
+      "throughput_per_s": 107.14285714285715,
+      "speedup": 1.0714285714285714,
+      "asymptotic_speedup": 1.25
+    },
+    {
+      "kind": "frequency_scaling",
+      "memory_fraction": 0.8,
+      "frequency_ratio": 2.0,
+      "frequency_hz": 128000000.0,
+      "latency_ms": 9.0,
+      "throughput_per_s": 111.11111111111111,
+      "speedup": 1.1111111111111112,
+      "asymptotic_speedup": 1.25
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/14-thermal-characterization/experiments/frequency-scaling/results/figures/latency-vs-frequency.png",
+    "D:/projects/2026/mica/14-thermal-characterization/experiments/frequency-scaling/results/figures/speedup-vs-clock-ratio.png"
+  ],
+  "notes": [
+    "The workload is modelled as base_latency * (m + (1-m) * f_ref / f); no kernel was measured.",
+    "Base latency is 10 ms at the 64 MHz reference clock.",
+    "A non-scaling fraction of 0 is pure compute; 1 is pure memory and gains nothing from a faster clock.",
+    "The asymptotic speed-up at infinite frequency is 1/m; for 80% fixed work it is only 1.25x.",
+    "Real memory-bound kernels often get worse than this model when the clock rise outpaces memory latency.",
+    "No host or board clock was changed; this is a simulated-hardware exercise.",
+    "The model ignores voltage scaling, cache effects, pipelining and instruction-level parallelism."
+  ]
+}

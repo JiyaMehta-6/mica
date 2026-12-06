@@ -1,0 +1,12 @@
+{
+  "seed": 2026,
+  "ambient_c": 25.0,
+  "default_resistance_c_per_w": 25.0,
+  "default_capacitance_j_per_c": 8.0,
+  "resistance_sweep_c_per_w": [15, 25, 40],
+  "capacitance_sweep_j_per_c": [4, 8, 16],
+  "power_sweep_w": [1, 2, 3, 4],
+  "threshold_c": 85.0,
+  "duration_s": 1200.0,
+  "dt_s": 1.0
+}
