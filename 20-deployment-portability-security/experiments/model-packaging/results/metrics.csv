@@ -1,0 +1,16 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,package_version,3,version,neutral
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,parameters,1299,parameters,neutral
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,macs,21619,MACs,neutral
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,model_bytes,5355,bytes,lower
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,parameter_bytes,5196,bytes,lower
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,arena_bytes,2304,bytes,lower
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,manifest_bytes,376,bytes,lower
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,package_bytes,5732,bytes,lower
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,operators,4,operators,neutral
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,devices_checked,7,devices,neutral
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,devices_compatible,3,devices,higher
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,devices_rejected,4,devices,lower
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,tamper_trials,64,trials,neutral
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,tamper_detected_rate,1.0,fraction,higher
+20261206T144313Z-3c396aac,2026-12-06T14:43:13+00:00,20-deployment-portability-security,model-packaging,desktop,2026,roundtrip_ok,1,boolean,neutral

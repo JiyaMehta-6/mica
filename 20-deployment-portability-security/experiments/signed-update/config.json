@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "current_version": 3,
+  "new_version": 4,
+  "signing_key": "mica-demo-signing-key-not-secret",
+  "wrong_key": "mica-wrong-signing-key",
+  "timing_repeats": 500
+}

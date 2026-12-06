@@ -1,0 +1,34 @@
+{
+  "manifest": {
+    "arena_bytes": 2304,
+    "created_by": "mica",
+    "dtype": "float32",
+    "format": "mica-package/1",
+    "input_shape": [
+      1,
+      1,
+      8,
+      8
+    ],
+    "macs": 21619,
+    "model_bytes": 5355,
+    "model_sha256": "01002f47e8792da0cf7fc46e93dc634a126448ada3b2559a0744a38cf66c74b8",
+    "name": "image-tiny-cnn",
+    "operators": [
+      "CONV_2D",
+      "FULLY_CONNECTED",
+      "MEAN",
+      "RELU"
+    ],
+    "output_shape": [
+      1,
+      3
+    ],
+    "parameter_bytes": 5196,
+    "parameters": 1299,
+    "version": 4
+  },
+  "manifest_sha256": "7dfadd02d64bbb834c23116077b2a906c8a7bcedab399b752a14091fb4a260fd",
+  "package_sha256": "80f3020446cd71647eb335dc9f8b0d42fab8705922e90720f392c9d832b4429f",
+  "signature_hmac_sha256": "ced377ea77e2ce01b6f99c7f374fc41b762b36528d864354ec428734ba450092"
+}

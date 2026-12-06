@@ -1,0 +1,14 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,current_device_version,3,version,neutral
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,new_version,4,version,neutral
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,key_bits,256,bits,neutral
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,package_bytes,5732,bytes,lower
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,cases,11,cases,neutral
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,invalid_cases,10,cases,neutral
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,invalid_rejected,10,cases,higher
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,invalid_rejection_rate,1.0,fraction,higher
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,valid_accepted,1,cases,higher
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,sha256_us,11.8,us,lower
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,sha256_mbps,463.2594221729343,MiB/s,higher
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,verify_us,25.3326,us,lower
+20261206T144026Z-2dc63c2c,2026-12-06T14:40:26+00:00,20-deployment-portability-security,signed-update,desktop,2026,timing_repeats,500,repeats,neutral

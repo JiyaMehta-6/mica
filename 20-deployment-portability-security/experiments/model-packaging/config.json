@@ -1,0 +1,73 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "package_name": "image-tiny-cnn",
+  "package_version": 3,
+  "dtype": "float32",
+  "tamper_trials": 64,
+  "devices": [
+    {
+      "name": "nrf52840-nano33",
+      "flash_kb": 1024,
+      "ram_kb": 256,
+      "reserved_flash_kb": 640,
+      "reserved_ram_kb": 160,
+      "operators": ["CONV_2D", "FULLY_CONNECTED", "RELU", "MEAN"],
+      "dtypes": ["float32", "int8"]
+    },
+    {
+      "name": "esp32-s3-devkit",
+      "flash_kb": 8192,
+      "ram_kb": 512,
+      "reserved_flash_kb": 2048,
+      "reserved_ram_kb": 256,
+      "operators": ["CONV_2D", "FULLY_CONNECTED", "RELU", "MEAN"],
+      "dtypes": ["float32", "int8"]
+    },
+    {
+      "name": "rp2040-pico",
+      "flash_kb": 2048,
+      "ram_kb": 264,
+      "reserved_flash_kb": 1024,
+      "reserved_ram_kb": 180,
+      "operators": ["CONV_2D", "FULLY_CONNECTED", "RELU", "MEAN"],
+      "dtypes": ["float32", "int8"]
+    },
+    {
+      "name": "stm32f030f4",
+      "flash_kb": 16,
+      "ram_kb": 4,
+      "reserved_flash_kb": 12,
+      "reserved_ram_kb": 2,
+      "operators": ["CONV_2D", "FULLY_CONNECTED", "RELU", "MEAN"],
+      "dtypes": ["float32", "int8"]
+    },
+    {
+      "name": "cortexm0-no-mean",
+      "flash_kb": 512,
+      "ram_kb": 128,
+      "reserved_flash_kb": 256,
+      "reserved_ram_kb": 96,
+      "operators": ["CONV_2D", "FULLY_CONNECTED", "RELU"],
+      "dtypes": ["float32", "int8"]
+    },
+    {
+      "name": "int8-only-accelerator",
+      "flash_kb": 4096,
+      "ram_kb": 512,
+      "reserved_flash_kb": 1024,
+      "reserved_ram_kb": 128,
+      "operators": ["CONV_2D", "FULLY_CONNECTED", "RELU", "MEAN"],
+      "dtypes": ["int8"]
+    },
+    {
+      "name": "ram-starved-mcu",
+      "flash_kb": 256,
+      "ram_kb": 32,
+      "reserved_flash_kb": 128,
+      "reserved_ram_kb": 30,
+      "operators": ["CONV_2D", "FULLY_CONNECTED", "RELU", "MEAN"],
+      "dtypes": ["float32"]
+    }
+  ]
+}

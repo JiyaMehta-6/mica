@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "chunks": 8,
+  "max_trial_boots": 2,
+  "repeated_attempts": 5,
+  "golden_version": 1,
+  "update_version": 2,
+  "recovery_version": 3
+}

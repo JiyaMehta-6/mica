@@ -200,6 +200,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Deployment, Portability & Security",
         "TFLM/CMSIS-NN/ESP-NN deployment, portable builds, model versioning, "
         "OTA updates, integrity, signing, rollback and compatibility.",
+        status="implemented",
     ),
 )
 

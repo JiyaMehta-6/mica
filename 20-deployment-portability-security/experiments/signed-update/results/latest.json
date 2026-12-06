@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T144026Z-2dc63c2c",
+  "timestamp_utc": "2026-12-06T14:40:26+00:00",
+  "experiment": {
+    "domain": "20-deployment-portability-security",
+    "name": "signed-update",
+    "title": "Signed model update: digest, HMAC and anti-rollback",
+    "description": "Sign a package manifest with HMAC-SHA256 and test ten valid and tampered update cases through size, digest, signature and version checks.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "model": "image-tiny-cnn",
+    "current_version": 3,
+    "new_version": 4,
+    "signing_key": "mica-demo-signing-key-not-secret",
+    "wrong_key": "mica-wrong-signing-key",
+    "timing_repeats": 500,
+    "cases": 11
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-06T14:40:26+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "current_device_version": {
+      "value": 3,
+      "unit": "version",
+      "direction": "neutral"
+    },
+    "new_version": {
+      "value": 4,
+      "unit": "version",
+      "direction": "neutral"
+    },
+    "signature_algorithm": {
+      "value": "HMAC-SHA256",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "key_bits": {
+      "value": 256,
+      "unit": "bits",
+      "direction": "neutral"
+    },
+    "package_bytes": {
+      "value": 5732,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "cases": {
+      "value": 11,
+      "unit": "cases",
+      "direction": "neutral"
+    },
+    "invalid_cases": {
+      "value": 10,
+      "unit": "cases",
+      "direction": "neutral"
+    },
+    "invalid_rejected": {
+      "value": 10,
+      "unit": "cases",
+      "direction": "higher"
+    },
+    "invalid_rejection_rate": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "valid_accepted": {
+      "value": 1,
+      "unit": "cases",
+      "direction": "higher"
+    },
+    "sha256_us": {
+      "value": 11.8,
+      "unit": "us",
+      "direction": "lower"
+    },
+    "sha256_mbps": {
+      "value": 463.2594221729343,
+      "unit": "MiB/s",
+      "direction": "higher"
+    },
+    "verify_us": {
+      "value": 25.3326,
+      "unit": "us",
+      "direction": "lower"
+    },
+    "timing_repeats": {
+      "value": 500,
+      "unit": "repeats",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "update_case",
+      "case": "valid_update",
+      "expected_accepted": 1,
+      "accepted": 1,
+      "size_ok": 1,
+      "digest_ok": 1,
+      "signature_ok": 1,
+      "version_ok": 1,
+      "rejection_reason": "accepted"
+    },
+    {
+      "kind": "update_case",
+      "case": "payload_byte_flip",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "size_ok": 1,
+      "digest_ok": 0,
+      "signature_ok": 1,
+      "version_ok": 1,
+      "rejection_reason": "digest_ok"
+    },
+    {
+      "kind": "update_case",
+      "case": "payload_truncated",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "size_ok": 0,
+      "digest_ok": 0,
+      "signature_ok": 1,
+      "version_ok": 1,
+      "rejection_reason": "size_ok"
+    },
+    {
+      "kind": "update_case",
+      "case": "signature_flip",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "size_ok": 1,
+      "digest_ok": 1,
+      "signature_ok": 0,
+      "version_ok": 1,
+      "rejection_reason": "signature_ok"
+    },
+    {
+      "kind": "update_case",
+      "case": "wrong_key",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "size_ok": 1,
+      "digest_ok": 1,
+      "signature_ok": 0,
+      "version_ok": 1,
+      "rejection_reason": "signature_ok"
+    },
+    {
+      "kind": "update_case",
+      "case": "version_replay",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "size_ok": 1,
+      "digest_ok": 1,
+      "signature_ok": 1,
+      "version_ok": 0,
+      "rejection_reason": "version_ok"
+    },
+    {
+      "kind": "update_case",
+      "case": "version_downgrade",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "size_ok": 1,
+      "digest_ok": 1,
+      "signature_ok": 1,
+      "version_ok": 0,
+      "rejection_reason": "version_ok"
+    },
+    {
+      "kind": "update_case",
+      "case": "version_field_tamper",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "size_ok": 1,
+      "digest_ok": 1,
+      "signature_ok": 0,
+      "version_ok": 1,
+      "rejection_reason": "signature_ok"
+    },
+    {
+      "kind": "update_case",
+      "case": "shape_field_tamper",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "size_ok": 1,
+      "digest_ok": 1,
+      "signature_ok": 0,
+      "version_ok": 1,
+      "rejection_reason": "signature_ok"
+    },
+    {
+      "kind": "update_case",
+      "case": "extra_field_tamper",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "size_ok": 1,
+      "digest_ok": 1,
+      "signature_ok": 0,
+      "version_ok": 1,
+      "rejection_reason": "signature_ok"
+    },
+    {
+      "kind": "update_case",
+      "case": "digest_field_tamper",
+      "expected_accepted": 0,
+      "accepted": 0,
+      "size_ok": 1,
+      "digest_ok": 0,
+      "signature_ok": 0,
+      "version_ok": 1,
+      "rejection_reason": "digest_ok"
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/20-deployment-portability-security/experiments/signed-update/results/figures/update-check-outcomes.png",
+    "D:/projects/2026/mica/20-deployment-portability-security/experiments/signed-update/results/artifacts/signed-manifest.json"
+  ],
+  "notes": [
+    "The signed message is the canonical JSON manifest (sorted keys, compact separators); the payload digest is a field inside that manifest, so both metadata and payload are covered.",
+    "Verification order is size, digest, signature, version. The first failing check is reported as the rejection reason.",
+    "The signature is HMAC-SHA256 with a shared demo key from config.json. HMAC is symmetric and this key is not secret, so a production design must use a public-key signature instead.",
+    "version_replay and version_downgrade are correctly signed packages with stale versions; they fail only the anti-rollback check.",
+    "version_field_tamper, shape_field_tamper and extra_field_tamper leave the payload intact but change the canonical manifest, so the signature fails.",
+    "digest_field_tamper changes the manifest digest to all zeros; the digest check fails before the signature check is reached.",
+    "The timing loop hashes and verifies a package of a few kilobytes on a desktop CPU. It is not a microcontroller timing measurement and is dominated by Python call overhead at this size.",
+    "The anti-rollback counter assumes a trusted monotonic version store. Rollback of the counter itself (physical attack) is out of scope.",
+    "No key rotation, key revocation, secure element, boot ROM verification or public-key infrastructure is modelled.",
+    "This is a desktop experiment."
+  ]
+}

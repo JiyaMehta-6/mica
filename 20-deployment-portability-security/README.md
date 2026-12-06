@@ -2,35 +2,115 @@
 
 ## Scope
 
-Getting a tested model onto a device safely: TFLite Micro, CMSIS-NN and ESP-NN
-integration, cross-platform builds, model/firmware versioning, OTA updates,
-firmware integrity, secure boot concepts, signed updates and rollback.
+Getting a tested model onto a device safely. This domain covers the packaging
+and update mechanics that make a deployment reproducible and recoverable:
+
+- a versioned package with a manifest, digest, shapes, operators and size
+  budgets;
+- SHA-256 plus HMAC-SHA256 verification and an anti-rollback version gate;
+- an A/B slot state machine that survives power loss, failed trial boots and
+  repeated bad updates.
+
+All three are `desktop` experiments. They exercise software state machines and
+standard-library cryptography; they are not a secure-boot certification and do
+not run on a board. TFLM/CMSIS-NN ports and cross-builds remain hardware-phase
+work.
 
 ## Questions
 
 - What must a deployment package contain for a build to be reproducible?
-- How are model and firmware versions tied together and checked at boot?
-- Does an update verify integrity before activation?
-- What happens if an update is interrupted or incompatible?
-- How is rollback performed without bricking the device?
+- Does a package fit a target's flash, RAM, operator and dtype constraints, and
+  which constraint actually rejects it?
+- Does an update verify integrity and authenticity before activation, and which
+  stage catches which attack?
+- What happens if an update is interrupted, fails its self-test, or is replayed?
+- How is rollback performed without bricking the device, and can a later update
+  still succeed?
 
-## Planned experiments
+## Experiments
 
-| Experiment | Purpose | Kind |
-|---|---|---|
-| `model-packaging` | Versioned package with manifest, digests, shapes and compatibility metadata | Desktop |
-| `signed-update` | SHA-256 + HMAC update verification and tamper tests; educational, not a production PKI | Desktop |
-| `rollback` | A/B slot state machine with power-loss simulation and recovery | Desktop (simulation) |
-| `tflm-port` | Minimal TFLM inference firmware with arena sizing and version checks | Phase 3 hardware |
-| `portable-build` | CMake cross-build for Cortex-M and host tests of shared C code | Phase 3 |
+| Experiment | Purpose | Kind | Status |
+|---|---|---|---|
+| [`model-packaging`](experiments/model-packaging/) | Versioned manifest, deterministic payload, digest, device compatibility | Desktop | Implemented |
+| [`signed-update`](experiments/signed-update/) | Size/digest/HMAC/version gate across 11 valid and tampered cases | Desktop | Implemented |
+| [`rollback`](experiments/rollback/) | A/B slot rollback under power loss, failed self-tests and repeated bad updates | Desktop | Implemented |
 
-## Measurement notes
+Shared helpers live in
+[`src/mica/deployment.py`](../../src/mica/deployment.py): deterministic array
+encoding, canonical manifests, SHA-256, HMAC-SHA256 with constant-time
+comparison, device budget checks, an ordered update-verification gate and the
+`ABUpdater` state machine.
 
-Security experiments demonstrate mechanisms and failure modes; they are not a
-security certification. Cryptographic examples use standard primitives with
-documented parameters and clearly state key-management limitations. Hardware
-builds record the exact SDK, compiler and board.
+## Measured summary
+
+Run on 2026-12-06, Python 3.14.7, NumPy 2.5.5, all `desktop`.
+
+**Model packaging** (`20261206T144313Z-3c396aac`): the reference model becomes a
+**5,732-byte** package — 5,355 bytes of payload, 376 bytes of manifest — with a
+**2,304-byte** peak activation estimate and four operators. Three of seven
+device profiles are compatible. The 16 KB STM32 profile fails both flash
+(139.9% of available) and RAM (112.5%); a Cortex-M0 without `MEAN` fails only
+the operator check, an int8-only accelerator fails only the dtype check, and a
+2 KB-free board fails only RAM. All **64 / 64** random single-byte tamper trials
+changed the digest, and the encode/decode round trip reproduced every parameter.
+
+**Signed update** (`20261206T144026Z-2dc63c2c`): one valid package is accepted
+and **10 / 10** invalid variants are rejected. Truncation is caught by the size
+check, a payload flip and a zeroed digest field by the digest, a bad signature,
+wrong key and metadata tampering by HMAC, and replay/downgrade by the version
+gate. SHA-256 takes 11.8 µs and full verification 25.3 µs on the desktop for a
+5,732-byte package, or 463.3 MiB/s of hashing.
+
+**Rollback** (`20261206T144055Z-3ba12ac2`): across six scenarios and 22 trials,
+the **bootable fraction is 1.000** and **0 trials brick**. Power loss after any
+of 0–8 written chunks leaves a bootable device; a failed self-test rolls back to
+the golden slot; two interrupted confirmations retire the new image; five
+consecutive bad updates still end on the golden version 1; and a later good
+update confirms version 3.
+
+## What the experiments establish
+
+- A deployment package should be self-describing. Digest, shapes, dtype,
+  operator set and size budgets let a board reject an incompatible package
+  before flashing, independently of any one budget.
+- Flash/RAM capacity and runtime capability are separate gates. A board with
+  megabytes free can still be unable to execute the model.
+- Integrity, authenticity and freshness are three different checks. A digest
+  catches corruption, a keyed signature catches forgery, and a monotonic counter
+  catches replay. Each is necessary; none substitutes for the others.
+- A signature must cover metadata, not only the payload, or version, shape and
+  extra-field attacks pass.
+- An A/B bootloader that never overwrites the confirmed slot is bootable under
+  every interruption tested. A trial-attempt limit turns power-loss streaks into
+  a deterministic rollback.
+- Rollback can still make progress: after a failed update, a later valid update
+  confirms normally.
+- Bootability alone is not enough: the final slot and version distinguish a
+  device that recovered from one that is stuck on the old image.
+
+## Important limits
+
+- **No hardware.** No cross-compilation, TFLite conversion, linker map, flash
+  write, boot ROM or board was used. Budgets are metadata plus an activation
+  model; boot states are a state machine.
+- Activation RAM is a sequential-liveness estimate, excluding allocator
+  metadata and operator workspaces. Reserved firmware/RAM per profile are
+  declared assumptions.
+- The operator map covers four names; real runtimes have larger, versioned
+  registries.
+- HMAC uses a shared demo key and is not a production update scheme. A real
+  device needs public-key verification, key provisioning, rotation and
+  revocation.
+- No secure element, boot ROM verification, certificate chain or protection
+  against physical counter rollback, fault injection or side channels.
+- The rollback simulation ignores flash erase/program timing and wear, metadata
+  double-buffering and partial-sector corruption.
+- The tamper and update case sets are curated, not exhaustive fuzzing.
+- Desktop only.
 
 ## Status
 
-**Planned.** Scope documented; implementation follows the foundation release.
+**Implemented (desktop).** Three experiments with committed results, figures,
+artifacts and regression tests. The `tflm-port` and `portable-build`
+experiments remain planned for the hardware phase, where a real SDK, compiler
+and board can be recorded.

@@ -61,7 +61,7 @@ Priority domains, implemented as measured desktop experiments with tests.
 | 15 Numerical Correctness & Model Parity | Implemented (desktop) |
 | 17 Robustness & Distribution Shift | Implemented (desktop) |
 | 19 Fault Tolerance & Recovery | Implemented (simulated hardware + desktop) |
-| 20 Deployment, Portability & Security | Planned |
+| 20 Deployment, Portability & Security | Implemented (desktop) |
 
 ## Phase 5 — Shared tooling
 

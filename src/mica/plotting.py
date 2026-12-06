@@ -120,6 +120,7 @@ def plot_grouped_bars(
     *,
     title: str,
     ylabel: str,
+    horizontal_line: float | None = None,
 ):
     """Plot several bar series side by side for each label."""
     plt = _pyplot()
@@ -129,6 +130,14 @@ def plot_grouped_bars(
     for index, (name, values) in enumerate(series.items()):
         offset = (index - (len(series) - 1) / 2.0) * width
         ax.bar(positions + offset, values, width, label=name, alpha=0.9)
+    if horizontal_line is not None:
+        ax.axhline(
+            horizontal_line,
+            color="#b3402f",
+            linestyle="--",
+            linewidth=1.2,
+            label="fits exactly",
+        )
     ax.set_xticks(positions, labels, rotation=15, ha="right")
     ax.set_title(title)
     ax.set_ylabel(ylabel)

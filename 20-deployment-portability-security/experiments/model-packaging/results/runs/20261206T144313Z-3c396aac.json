@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T144313Z-3c396aac",
+  "timestamp_utc": "2026-12-06T14:43:13+00:00",
+  "experiment": {
+    "domain": "20-deployment-portability-security",
+    "name": "model-packaging",
+    "title": "Versioned model package and device compatibility",
+    "description": "Serialise the reference model deterministically, hash it, check it against device flash/RAM/operator/dtype profiles, and verify that single-byte tampering changes the digest.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "model": "image-tiny-cnn",
+    "package_name": "image-tiny-cnn",
+    "package_version": 3,
+    "dtype": "float32",
+    "tamper_trials": 64,
+    "devices": 7
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-06T14:43:13+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "model": {
+      "value": "image-tiny-cnn",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "package_version": {
+      "value": 3,
+      "unit": "version",
+      "direction": "neutral"
+    },
+    "dtype": {
+      "value": "float32",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "parameters": {
+      "value": 1299,
+      "unit": "parameters",
+      "direction": "neutral"
+    },
+    "macs": {
+      "value": 21619,
+      "unit": "MACs",
+      "direction": "neutral"
+    },
+    "model_bytes": {
+      "value": 5355,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "parameter_bytes": {
+      "value": 5196,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "arena_bytes": {
+      "value": 2304,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "manifest_bytes": {
+      "value": 376,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "package_bytes": {
+      "value": 5732,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "package_sha256": {
+      "value": "ce7d20ef11c27bb49dd3bf92a46d9af125cf941b9b84434056b4a31164883293",
+      "unit": "hex",
+      "direction": "neutral"
+    },
+    "operators": {
+      "value": 4,
+      "unit": "operators",
+      "direction": "neutral"
+    },
+    "devices_checked": {
+      "value": 7,
+      "unit": "devices",
+      "direction": "neutral"
+    },
+    "devices_compatible": {
+      "value": 3,
+      "unit": "devices",
+      "direction": "higher"
+    },
+    "devices_rejected": {
+      "value": 4,
+      "unit": "devices",
+      "direction": "lower"
+    },
+    "tamper_trials": {
+      "value": 64,
+      "unit": "trials",
+      "direction": "neutral"
+    },
+    "tamper_detected_rate": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "roundtrip_ok": {
+      "value": 1,
+      "unit": "boolean",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "device",
+      "device": "nrf52840-nano33",
+      "compatible": 1,
+      "failed_checks": "none",
+      "flash_required_bytes": 5731,
+      "flash_available_bytes": 393216,
+      "flash_fraction": 0.014574686686197916,
+      "ram_required_bytes": 2304,
+      "ram_available_bytes": 98304,
+      "ram_fraction": 0.0234375,
+      "operators_ok": 1,
+      "dtype_ok": 1
+    },
+    {
+      "kind": "device",
+      "device": "esp32-s3-devkit",
+      "compatible": 1,
+      "failed_checks": "none",
+      "flash_required_bytes": 5731,
+      "flash_available_bytes": 6291456,
+      "flash_fraction": 0.0009109179178873698,
+      "ram_required_bytes": 2304,
+      "ram_available_bytes": 262144,
+      "ram_fraction": 0.0087890625,
+      "operators_ok": 1,
+      "dtype_ok": 1
+    },
+    {
+      "kind": "device",
+      "device": "rp2040-pico",
+      "compatible": 1,
+      "failed_checks": "none",
+      "flash_required_bytes": 5731,
+      "flash_available_bytes": 1048576,
+      "flash_fraction": 0.005465507507324219,
+      "ram_required_bytes": 2304,
+      "ram_available_bytes": 86016,
+      "ram_fraction": 0.026785714285714284,
+      "operators_ok": 1,
+      "dtype_ok": 1
+    },
+    {
+      "kind": "device",
+      "device": "stm32f030f4",
+      "compatible": 0,
+      "failed_checks": "flash,ram",
+      "flash_required_bytes": 5731,
+      "flash_available_bytes": 4096,
+      "flash_fraction": 1.399169921875,
+      "ram_required_bytes": 2304,
+      "ram_available_bytes": 2048,
+      "ram_fraction": 1.125,
+      "operators_ok": 1,
+      "dtype_ok": 1
+    },
+    {
+      "kind": "device",
+      "device": "cortexm0-no-mean",
+      "compatible": 0,
+      "failed_checks": "operators",
+      "flash_required_bytes": 5731,
+      "flash_available_bytes": 262144,
+      "flash_fraction": 0.021862030029296875,
+      "ram_required_bytes": 2304,
+      "ram_available_bytes": 32768,
+      "ram_fraction": 0.0703125,
+      "operators_ok": 0,
+      "dtype_ok": 1
+    },
+    {
+      "kind": "device",
+      "device": "int8-only-accelerator",
+      "compatible": 0,
+      "failed_checks": "dtype",
+      "flash_required_bytes": 5731,
+      "flash_available_bytes": 3145728,
+      "flash_fraction": 0.0018218358357747395,
+      "ram_required_bytes": 2304,
+      "ram_available_bytes": 393216,
+      "ram_fraction": 0.005859375,
+      "operators_ok": 1,
+      "dtype_ok": 0
+    },
+    {
+      "kind": "device",
+      "device": "ram-starved-mcu",
+      "compatible": 0,
+      "failed_checks": "ram",
+      "flash_required_bytes": 5731,
+      "flash_available_bytes": 131072,
+      "flash_fraction": 0.04372406005859375,
+      "ram_required_bytes": 2304,
+      "ram_available_bytes": 2048,
+      "ram_fraction": 1.125,
+      "operators_ok": 1,
+      "dtype_ok": 1
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/20-deployment-portability-security/experiments/model-packaging/results/figures/device-budget-fractions.png",
+    "D:/projects/2026/mica/20-deployment-portability-security/experiments/model-packaging/results/artifacts/manifest.json",
+    "D:/projects/2026/mica/20-deployment-portability-security/experiments/model-packaging/results/artifacts/package.mpk"
+  ],
+  "notes": [
+    "Parameters are serialised as sorted little-endian float32 arrays with name, rank and shape headers; the same weights always produce the same bytes.",
+    "The manifest records format, version, dtype, shapes, parameter count, MACs, operator set, parameter and arena bytes, payload size and SHA-256 digest.",
+    "Activation RAM is the sequential-liveness estimate from mica.memory (max input+output per layer); it excludes allocator metadata and operator workspaces.",
+    "Reserved flash and RAM model firmware, bootloader, RTOS and buffers that the model cannot use; they are assumptions per device profile, not measurements.",
+    "The operator check uses a small name map (CONV_2D, FULLY_CONNECTED, RELU, MEAN); a real runtime operator registry would be larger.",
+    "The int8-only profile rejects a float32 package even though the model was not quantised; it demonstrates a dtype compatibility gate, not an actual int8 deployment.",
+    "Single-byte tampering is always detected by the SHA-256 digest because the digest covers the entire payload; a digest catches corruption, not a forged manifest.",
+    "The written package.mpk and manifest.json are the exact bytes the checks operate on and can be inspected or re-verified.",
+    "No cross-compilation, TFLM conversion, linker map or on-device load was performed.",
+    "This is a desktop experiment."
+  ]
+}

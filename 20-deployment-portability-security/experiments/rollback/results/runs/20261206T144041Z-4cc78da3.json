@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T144041Z-4cc78da3",
+  "timestamp_utc": "2026-12-06T14:40:41+00:00",
+  "experiment": {
+    "domain": "20-deployment-portability-security",
+    "name": "rollback",
+    "title": "A/B slot rollback under power loss and failed updates",
+    "description": "Simulate power loss during write and trial confirmation, failed self-tests and repeated bad updates; verify the device always falls back to a confirmed slot.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "chunks": 8,
+    "max_trial_boots": 2,
+    "repeated_attempts": 5,
+    "golden_version": 1,
+    "update_version": 2,
+    "recovery_version": 3
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-06T14:40:41+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "chunks": {
+      "value": 8,
+      "unit": "chunks",
+      "direction": "neutral"
+    },
+    "max_trial_boots": {
+      "value": 2,
+      "unit": "boots",
+      "direction": "neutral"
+    },
+    "power_loss_points": {
+      "value": 9,
+      "unit": "points",
+      "direction": "neutral"
+    },
+    "scenarios": {
+      "value": 6,
+      "unit": "scenarios",
+      "direction": "neutral"
+    },
+    "total_trials": {
+      "value": 22,
+      "unit": "trials",
+      "direction": "neutral"
+    },
+    "bootable_fraction": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "bricked_trials": {
+      "value": 0,
+      "unit": "trials",
+      "direction": "lower"
+    },
+    "rollback_events": {
+      "value": 9,
+      "unit": "events",
+      "direction": "neutral"
+    },
+    "scenarios_with_rollback": {
+      "value": 4,
+      "unit": "scenarios",
+      "direction": "neutral"
+    },
+    "failed_self_test_final_version": {
+      "value": 1,
+      "unit": "version",
+      "direction": "neutral"
+    },
+    "recovery_final_version": {
+      "value": 3,
+      "unit": "version",
+      "direction": "neutral"
+    },
+    "repeated_failed_final_version": {
+      "value": 1,
+      "unit": "version",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "rollback_scenario",
+      "scenario": "valid_update",
+      "trials": 1,
+      "bootable_trials": 1,
+      "bootable_rate": 1.0,
+      "bricked_trials": 0,
+      "rollbacks_total": 0,
+      "rollbacks_per_trial": 0.0,
+      "final_boot": "B",
+      "final_version": 2,
+      "last_event": "confirmed_trial"
+    },
+    {
+      "kind": "rollback_scenario",
+      "scenario": "power_loss_during_write",
+      "trials": 9,
+      "bootable_trials": 9,
+      "bootable_rate": 1.0,
+      "bricked_trials": 0,
+      "rollbacks_total": 0,
+      "rollbacks_per_trial": 0.0,
+      "final_boot": "B",
+      "final_version": 2,
+      "last_event": "confirmed_trial"
+    },
+    {
+      "kind": "rollback_scenario",
+      "scenario": "failed_self_test",
+      "trials": 2,
+      "bootable_trials": 2,
+      "bootable_rate": 1.0,
+      "bricked_trials": 0,
+      "rollbacks_total": 2,
+      "rollbacks_per_trial": 1.0,
+      "final_boot": "A",
+      "final_version": 1,
+      "last_event": "confirmed"
+    },
+    {
+      "kind": "rollback_scenario",
+      "scenario": "power_loss_during_confirm",
+      "trials": 3,
+      "bootable_trials": 3,
+      "bootable_rate": 1.0,
+      "bricked_trials": 0,
+      "rollbacks_total": 1,
+      "rollbacks_per_trial": 0.3333333333333333,
+      "final_boot": "A",
+      "final_version": 1,
+      "last_event": "confirmed"
+    },
+    {
+      "kind": "rollback_scenario",
+      "scenario": "repeated_failed_updates",
+      "trials": 5,
+      "bootable_trials": 5,
+      "bootable_rate": 1.0,
+      "bricked_trials": 0,
+      "rollbacks_total": 5,
+      "rollbacks_per_trial": 1.0,
+      "final_boot": "A",
+      "final_version": 1,
+      "last_event": "rolled_back"
+    },
+    {
+      "kind": "rollback_scenario",
+      "scenario": "failed_then_recovered",
+      "trials": 2,
+      "bootable_trials": 2,
+      "bootable_rate": 1.0,
+      "bricked_trials": 0,
+      "rollbacks_total": 1,
+      "rollbacks_per_trial": 0.5,
+      "final_boot": "B",
+      "final_version": 3,
+      "last_event": "confirmed_trial"
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/20-deployment-portability-security/experiments/rollback/results/figures/rollback-outcomes.png"
+  ],
+  "notes": [
+    "Slot A starts confirmed at the golden version; slot B starts empty and is the update target.",
+    "An update writes to the inactive slot in chunks; begin_update marks it incomplete and only the final chunk marks it pending.",
+    "A pending slot gets trial boots. A successful self-test confirms it; an explicit failure makes it invalid and rolls back to the newest confirmed slot.",
+    "Power loss during trial increments the pending slot's attempt counter. After max_trial_boots interrupted trials it is retired and the confirmed slot is used.",
+    "The bootloader never overwrites a confirmed slot, so at least one bootable confirmed image always remains.",
+    "power_loss_during_write includes the zero-chunk and full-chunk cases; a full write without a trial boot leaves the image pending and it is tried on the next boot.",
+    "repeated_failed_updates reuses slot B after every failure; the version increases but the device stays on slot A.",
+    "No flash erase/program timing, wear, journaling, metadata double-buffering or hardware power-fail detector is modelled.",
+    "An interrupted flash write is assumed to leave the target slot detectable as incomplete rather than silently corrupting the confirmed slot.",
+    "This is a desktop simulation."
+  ]
+}
