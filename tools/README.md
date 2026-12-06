@@ -1,35 +1,56 @@
 # Tools
 
 User-facing utilities built on top of the experiment results and the shared
-`src/mica` package.
+`src/mica` package. Each tool has a thin script here and a `mica` subcommand
+with the same behaviour.
 
-| Tool | Purpose | Status |
-|---|---|---|
-| `mica-cli` | `list`, `info`, `run`, `doctor`; later benchmark/report commands | Foundation implemented in `src/mica/cli.py` |
-| `model-inspector` | ONNX/TFLite format ID, tensors, operators, size | Planned (Domain 02) |
-| `memory-estimator` | Weight/activation/arena estimates with stated assumptions | Planned (Domain 06) |
-| `latency-analyzer` | Percentiles, distributions, CSV/plots | Planned (Domain 12) |
-| `power-analyzer` | Current integration, energy per inference, duty cycle | Planned (Domain 13) |
-| `serial-log-parser` | Board log ingestion into the result schema | Planned (Phase 3) |
-| `report-generator` | Markdown reports from result JSON | Planned (Phase 5) |
+| Tool | `mica` command | Purpose | Status |
+|---|---|---|---|
+| `model_inspector.py` | `mica inspect PATH` | MICA `.npz` and ONNX metadata, layers, operators, digest | Implemented |
+| `memory_estimator.py` | `mica estimate MODEL` | Parameter, activation and arena estimates at 4/8/16/32 bits | Implemented |
+| `latency_analyzer.py` | `mica analyze PATH` | Count, mean, CV, min, P50/P90/P95/P99, max from JSON/CSV | Implemented |
+| `power_analyzer.py` | `mica power ...` | Duty-cycle current, energy per cycle and battery life | Implemented |
+| `report_generator.py` | `mica report` | Regenerate the experiment index (Markdown/JSON/CSV) | Implemented |
+| `catalog` | `mica catalog` | Regenerate the shared model catalogue | Implemented |
+| `serial-log-parser` | — | Board log ingestion into the result schema | Planned (hardware phase) |
+
+The reusable logic lives in [`src/mica/toolkit.py`](../src/mica/toolkit.py);
+the scripts only forward arguments.
+
+## Examples
+
+```bash
+# Model metadata and layer breakdown
+python tools/model_inspector.py shared/reference-models/image-tiny-cnn.npz
+
+# INT8 parameter size and INT8 activation/arena estimate
+python tools/memory_estimator.py image-tiny-cnn --bits 8
+
+# Latency percentiles from an experiment result
+python tools/latency_analyzer.py 12-latency-profiling/experiments/steady-state/results/latest.json
+
+# 20 ms active every second, 200 mAh cell derated to 85%
+python tools/power_analyzer.py --active-current 25 --sleep-current 0.02 \
+  --active-ms 20 --period-ms 1000 --battery-mah 200 --derating 0.85
+
+# Rebuild benchmarks/reports/experiment-index.{md,json} and metrics-index.csv
+python tools/report_generator.py
+
+# Rebuild benchmarks/models/model-catalog.json
+python -m mica catalog
+```
+
+Every command also accepts `--json` where a machine-readable document is
+useful. When the `mica` console script is not on `PATH`, use
+`python -m mica <command>`.
 
 ## Design constraints
 
-- Tools read committed result files and never modify them.
-- Every numeric output identifies its source run and measurement kind.
+- Tools read committed result files and never modify an experiment result.
+- Estimates are labelled `estimate`; the method field states the assumptions.
+- Latency summaries report count and percentiles, not a single mean.
+- Power estimates require the voltage, currents, durations and capacity to be
+  supplied; nothing is hidden in a default.
 - No network access at runtime.
 - No dashboard or database; plain files, CSV and Markdown.
-- The CLI is optional: experiments remain runnable with the Python interpreter.
-
-## Entry point
-
-The `mica` console script is defined in `pyproject.toml` and implemented in
-`src/mica/cli.py`. When the script is not on `PATH`, use
-`python -m mica <command>`.
-
-```bash
-mica list
-mica info quantization
-mica run quantization --experiment int8-affine
-mica doctor
-```
+- The CLI is optional: each tool is runnable with the Python interpreter.

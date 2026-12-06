@@ -1,0 +1,1071 @@
+domain,experiment,kind,run_id,metric,value,unit,direction
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,mlp_test_accuracy,0.9833333333333333,ratio,higher
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,mlp_macro_f1,0.9839402427637722,ratio,higher
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,mlp_parameters,2179,count,lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,mlp_macs,2179,MACs/inference,lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,mlp_weight_bytes_fp32,8716,bytes,lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,mlp_estimated_activation_peak_bytes,512,bytes (estimate),lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,mlp_p50_latency_ms,0.0094,ms (desktop),lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,cnn_test_accuracy,1.0,ratio,higher
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,cnn_macro_f1,1.0,ratio,higher
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,cnn_parameters,1299,count,lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,cnn_macs,21619,MACs/inference,lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,cnn_weight_bytes_fp32,5196,bytes,lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,cnn_estimated_activation_peak_bytes,2304,bytes (estimate),lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,cnn_p50_latency_ms,0.18685000000000002,ms (desktop),lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,depthwise_cnn_test_accuracy,1.0,ratio,higher
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,depthwise_cnn_macro_f1,1.0,ratio,higher
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,depthwise_cnn_parameters,355,count,lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,depthwise_cnn_macs,10995,MACs/inference,lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,depthwise_cnn_weight_bytes_fp32,1420,bytes,lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,depthwise_cnn_estimated_activation_peak_bytes,4608,bytes (estimate),lower
+01-model-architecture,mlp-vs-depthwise-cnn,desktop,20261203T110251Z-2532d221,depthwise_cnn_p50_latency_ms,0.8054,ms (desktop),lower
+01-model-architecture,parameter-mac-accounting,desktop,20261203T110238Z-af170108,mlp_parameters,2179,count,lower
+01-model-architecture,parameter-mac-accounting,desktop,20261203T110238Z-af170108,mlp_macs,2179,MACs/inference,lower
+01-model-architecture,parameter-mac-accounting,desktop,20261203T110238Z-af170108,cnn_parameters,1299,count,lower
+01-model-architecture,parameter-mac-accounting,desktop,20261203T110238Z-af170108,cnn_macs,21619,MACs/inference,lower
+01-model-architecture,parameter-mac-accounting,desktop,20261203T110238Z-af170108,depthwise-cnn_parameters,355,count,lower
+01-model-architecture,parameter-mac-accounting,desktop,20261203T110238Z-af170108,depthwise-cnn_macs,10995,MACs/inference,lower
+01-model-architecture,parameter-mac-accounting,desktop,20261203T110238Z-af170108,mismatches,0,count,lower
+01-model-architecture,parameter-mac-accounting,desktop,20261203T110238Z-af170108,layers_checked,18,count,neutral
+02-model-graphs,graph-visualisation,desktop,20261203T114627Z-a0022c40,operators,7,nodes,neutral
+02-model-graphs,graph-visualisation,desktop,20261203T114627Z-a0022c40,tensor_values,14,tensors,neutral
+02-model-graphs,graph-visualisation,desktop,20261203T114627Z-a0022c40,activation_tensors,8,tensors,neutral
+02-model-graphs,graph-visualisation,desktop,20261203T114627Z-a0022c40,edges,7,edges,neutral
+02-model-graphs,graph-visualisation,desktop,20261203T114627Z-a0022c40,activation_bytes,4748,bytes,lower
+02-model-graphs,graph-visualisation,desktop,20261203T114627Z-a0022c40,initializer_bytes,5196,bytes,lower
+02-model-graphs,graph-visualisation,desktop,20261203T114627Z-a0022c40,longest_path_operators,7,operators,lower
+02-model-graphs,graph-visualisation,desktop,20261203T114627Z-a0022c40,dot_bytes,3006,bytes,neutral
+02-model-graphs,graph-visualisation,desktop,20261203T114627Z-a0022c40,mermaid_bytes,1411,bytes,neutral
+02-model-graphs,graph-visualisation,desktop,20261203T114627Z-a0022c40,deterministic_render,1,boolean,higher
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,nodes,7,nodes,lower
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,unique_operators,5,operators,lower
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,initializer_tensors,6,tensors,neutral
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,initializer_bytes,5196,bytes,lower
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,file_bytes,5884,bytes,lower
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,opset,17,version,neutral
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,ir_version,14,version,neutral
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,inferred_tensors,8,tensors,neutral
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,parity_max_abs_diff,2.384185791015625e-06,logit units,lower
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,parity_mean_abs_diff,3.470314879905345e-07,logit units,lower
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,prediction_agreement,1.0,ratio,higher
+02-model-graphs,onnx-graph-inspection,desktop,20261203T114041Z-e6d1723e,parity_pass,1,boolean,higher
+02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,nodes,7,nodes,neutral
+02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,unique_operators,5,operators,neutral
+02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,profiles,2,profiles,neutral
+02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,tflm_ops_supported_nodes,6,nodes,higher
+02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,tflm_ops_lowering_nodes,1,nodes,lower
+02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,tflm_ops_unsupported_nodes,0,nodes,lower
+02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,tflm_ops_direct_ratio,0.8571428571428571,ratio,higher
+02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,cmsis_nn_kernels_supported_nodes,3,nodes,higher
+02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,cmsis_nn_kernels_lowering_nodes,4,nodes,lower
+02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,cmsis_nn_kernels_unsupported_nodes,0,nodes,lower
+02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,cmsis_nn_kernels_direct_ratio,0.42857142857142855,ratio,higher
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int8_symmetric_per_tensor_mae,0.0013813328745487738,abs,lower
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int8_symmetric_per_tensor_snr_db,36.33130045925375,dB,higher
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int8_asymmetric_per_tensor_mae,0.001008944007596811,abs,lower
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int8_asymmetric_per_tensor_snr_db,39.13451916306497,dB,higher
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int8_symmetric_per_channel_mae,0.0002989826257968058,abs,lower
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int8_symmetric_per_channel_snr_db,46.67961123234523,dB,higher
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int4_symmetric_per_channel_mae,0.005776817253148315,abs,lower
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int4_symmetric_per_channel_snr_db,21.14160312417625,dB,higher
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int8_activation_asymmetric_mae,0.013330493064298465,abs,lower
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int8_activation_asymmetric_snr_db,42.476962120592944,dB,higher
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int4_activation_symmetric_mae,0.38021190773226893,abs,lower
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int4_activation_symmetric_snr_db,13.333383096831568,dB,higher
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,weight_per_channel_improvement,0.7835549770040249,ratio,higher
+03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,all_half_scale_bounds_satisfied,1,boolean,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,fp32_accuracy,1.0,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,fp32_logit_mae,0.0,abs (logit),lower
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,fp32_logit_cosine,1.0,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_weights_per_tensor_accuracy,1.0,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_weights_per_tensor_logit_mae,0.07212918798128763,abs (logit),lower
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_weights_per_tensor_logit_cosine,0.9999368226536083,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_weights_per_channel_accuracy,1.0,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_weights_per_channel_logit_mae,0.033804271618525186,abs (logit),lower
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_weights_per_channel_logit_cosine,0.9999837701446596,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_full_per_tensor_accuracy,1.0,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_full_per_tensor_logit_mae,0.09466766317685445,abs (logit),lower
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_full_per_tensor_logit_cosine,0.9998835378728206,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_full_per_channel_accuracy,1.0,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_full_per_channel_logit_mae,0.059224708212746516,abs (logit),lower
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_full_per_channel_logit_cosine,0.9999516425104569,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int4_full_per_channel_accuracy,1.0,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int4_full_per_channel_logit_mae,0.4372533600363466,abs (logit),lower
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int4_full_per_channel_logit_cosine,0.9972912305033075,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,fp32_reference_accuracy,1.0,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_per_channel_weight_improvement,0.44514348524160624,ratio,higher
+03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_full_accuracy_delta,0.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,baseline_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_max_surviving_sparsity,0.89937106918239,fraction,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_max_surviving_sparsity,0.6988993710691824,fraction,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_0pct_zero_shot_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_0pct_fine_tuned_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_25pct_zero_shot_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_25pct_fine_tuned_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_50pct_zero_shot_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_50pct_fine_tuned_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_70pct_zero_shot_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_70pct_fine_tuned_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_80pct_zero_shot_accuracy,0.95,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_80pct_fine_tuned_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_90pct_zero_shot_accuracy,0.7,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_90pct_fine_tuned_accuracy,0.9833333333333333,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_95pct_zero_shot_accuracy,0.3,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_95pct_fine_tuned_accuracy,0.8333333333333334,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_98pct_zero_shot_accuracy,0.3,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_98pct_fine_tuned_accuracy,0.3,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_0pct_zero_shot_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_0pct_fine_tuned_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_25pct_zero_shot_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_25pct_fine_tuned_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_50pct_zero_shot_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_50pct_fine_tuned_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_70pct_zero_shot_accuracy,0.55,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_70pct_fine_tuned_accuracy,1.0,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_80pct_zero_shot_accuracy,0.43333333333333335,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_80pct_fine_tuned_accuracy,0.8666666666666667,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_90pct_zero_shot_accuracy,0.3,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_90pct_fine_tuned_accuracy,0.7166666666666667,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_95pct_zero_shot_accuracy,0.3,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_95pct_fine_tuned_accuracy,0.3,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_98pct_zero_shot_accuracy,0.3,ratio,higher
+04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_98pct_fine_tuned_accuracy,0.3,ratio,higher
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,baseline_accuracy,0.9833333333333333,ratio,higher
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,baseline_parameters,4355,count,lower
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,baseline_macs,4355,MACs/inference,lower
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,largest_reduction_within_2pct,0.8743972445464983,ratio,higher
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_100pct_parameters,4355,count,lower
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_100pct_accuracy,0.9833333333333333,ratio,higher
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_75pct_parameters,3267,count,lower
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_75pct_accuracy,0.9833333333333333,ratio,higher
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_50pct_parameters,2179,count,lower
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_50pct_accuracy,0.9833333333333333,ratio,higher
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_38pct_parameters,1635,count,lower
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_38pct_accuracy,0.9833333333333333,ratio,higher
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_25pct_parameters,1091,count,lower
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_25pct_accuracy,0.9833333333333333,ratio,higher
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_12pct_parameters,547,count,lower
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_12pct_accuracy,0.9833333333333333,ratio,higher
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_6pct_parameters,275,count,lower
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_6pct_accuracy,0.7,ratio,higher
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_3pct_parameters,139,count,lower
+04-model-compression,structured-pruning,desktop,20261203T111125Z-00ede5e5,keep_3pct_accuracy,0.5333333333333333,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,baseline_accuracy,1.0,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_min_clusters_within_2pct,2,clusters,lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_min_clusters_within_2pct,2,clusters,lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,low_rank_max_break_even_rank,12,rank,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_2_clusters_accuracy,1.0,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_2_clusters_stored_bytes,183,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_4_clusters_accuracy,0.5333333333333333,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_4_clusters_stored_bytes,366,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_8_clusters_accuracy,0.95,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_8_clusters_stored_bytes,573,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_16_clusters_accuracy,1.0,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_16_clusters_stored_bytes,828,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_32_clusters_accuracy,1.0,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_32_clusters_stored_bytes,1179,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_64_clusters_accuracy,1.0,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,per_layer_64_clusters_stored_bytes,1658,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_2_clusters_accuracy,1.0,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_2_clusters_stored_bytes,167,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_4_clusters_accuracy,0.3,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_4_clusters_stored_bytes,334,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_8_clusters_accuracy,0.9833333333333333,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_8_clusters_stored_bytes,509,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_16_clusters_accuracy,1.0,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_16_clusters_stored_bytes,700,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_32_clusters_accuracy,1.0,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_32_clusters_stored_bytes,923,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_64_clusters_accuracy,1.0,ratio,higher
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,global_64_clusters_stored_bytes,1210,bytes (estimate),lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,low_rank_rank1_relative_rmse,0.807924606850304,ratio,lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,low_rank_rank2_relative_rmse,0.5913122770731759,ratio,lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,low_rank_rank4_relative_rmse,0.484276468890338,ratio,lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,low_rank_rank8_relative_rmse,0.331944260230999,ratio,lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,low_rank_rank12_relative_rmse,0.19585930687895112,ratio,lower
+04-model-compression,weight-sharing,desktop,20261203T111406Z-cd6601a6,low_rank_rank16_relative_rmse,3.4488691788450198e-15,ratio,lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,sizes,3,shapes,neutral
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,max_abs_diff,3.5762786865234375e-07,activation units,lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,equivalence_pass,1,boolean,higher
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_8_macs,13824,MACs,neutral
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_8_direct_p50_ms,3.1587,ms (desktop),lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_8_im2col_p50_ms,0.1229,ms (desktop),lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_8_speedup,25.70138323840521,ratio,higher
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_8_workspace_bytes,6912,bytes,lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_8_workspace_ratio,3.375,ratio,lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_16_macs,55296,MACs,neutral
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_16_direct_p50_ms,13.9499,ms (desktop),lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_16_im2col_p50_ms,0.1184,ms (desktop),lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_16_speedup,117.82010135135134,ratio,higher
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_16_workspace_bytes,27648,bytes,lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_16_workspace_ratio,3.375,ratio,lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_32_macs,221184,MACs,neutral
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_32_direct_p50_ms,57.6874,ms (desktop),lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_32_im2col_p50_ms,0.1912,ms (desktop),lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_32_speedup,301.7123430962343,ratio,higher
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_32_workspace_bytes,110592,bytes,lower
+05-kernel-optimization,conv-im2col,desktop,20261204T103613Z-d38c23b4,size_32_workspace_ratio,3.375,ratio,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,sizes,3,sizes,neutral
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,normalised_q15_max_error,2.5443625448964748e-05,absolute,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,normalised_q31_max_error,3.951813286329209e-10,absolute,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,normalised_q15_saturated,0,elements,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,full_scale_q15_int32_overflow,2090,elements,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,full_scale_q31_int64_overflow,2090,elements,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,extreme_q15_int32_overflow,1,elements,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,extreme_q15_int32_value,-8,Q1.15 code,neutral
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,extreme_q15_int64_value,32767,Q1.15 code,neutral
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_8_normalised_q15_max_error,2.0428336377331657e-05,absolute,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_8_normalised_q31_max_error,2.7161643767481536e-10,absolute,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_32_normalised_q15_max_error,2.5443625448964748e-05,absolute,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_32_normalised_q31_max_error,3.951813286329209e-10,absolute,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_64_normalised_q15_max_error,2.5147158860028967e-05,absolute,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_64_normalised_q31_max_error,3.744139902631116e-10,absolute,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_8_full_scale_q15_int32_overflow,2,elements,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_8_full_scale_q31_int64_overflow,2,elements,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_32_full_scale_q15_int32_overflow,269,elements,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_32_full_scale_q31_int64_overflow,269,elements,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_64_full_scale_q15_int32_overflow,1819,elements,lower
+05-kernel-optimization,fixed-point-matmul,desktop,20261204T103745Z-0050c6fb,size_64_full_scale_q31_int64_overflow,1819,elements,lower
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,shapes,3,shapes,neutral
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,max_abs_diff,0.0,activation units,lower
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,traffic_saved_bytes_32,65536,bytes,higher
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,retained_ratio_32,1.8936019794980559,ratio,higher
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,retained_saved_bytes_32,32864,bytes (traced),higher
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,speedup_32,0.9794085432639649,ratio,higher
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_8_activation_bytes,2048,bytes,neutral
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_8_fused_peak_bytes,18529,bytes (traced),lower
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_8_unfused_peak_bytes,18433,bytes (traced),lower
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_8_traffic_saved_bytes,4096,bytes,higher
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_16_activation_bytes,8192,bytes,neutral
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_16_fused_peak_bytes,57601,bytes (traced),lower
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_16_unfused_peak_bytes,57601,bytes (traced),lower
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_16_traffic_saved_bytes,16384,bytes,higher
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_32_activation_bytes,32768,bytes,neutral
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_32_fused_peak_bytes,214273,bytes (traced),lower
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_32_unfused_peak_bytes,214273,bytes (traced),lower
+05-kernel-optimization,operator-fusion,desktop,20261204T103904Z-5adf0999,size_32_traffic_saved_bytes,65536,bytes,higher
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,trace_peak_live_bytes,1816,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,first_fit_min_capacity_zero_failures,2304,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,best_fit_min_capacity_zero_failures,2304,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,adversarial_first_fit_failures,1,count,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,adversarial_best_fit_failures,0,count,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,fragmentation_at_125pct_first_fit,0.31999999999999995,ratio,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,fragmentation_at_125pct_best_fit,0.29333333333333333,ratio,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,first_fit_at_100pct_high_water_bytes,1848,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,best_fit_at_100pct_high_water_bytes,1832,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,first_fit_at_125pct_high_water_bytes,1896,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,best_fit_at_125pct_high_water_bytes,1880,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,first_fit_at_150pct_high_water_bytes,1896,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,best_fit_at_150pct_high_water_bytes,1880,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,first_fit_at_200pct_high_water_bytes,1896,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,best_fit_at_200pct_high_water_bytes,1880,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,first_fit_at_300pct_high_water_bytes,1896,bytes,lower
+06-memory-management,fragmentation,desktop,20261203T111652Z-f802e0df,best_fit_at_300pct_high_water_bytes,1880,bytes,lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_fp32_peak_activation_bytes,512,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_fp32_naive_activation_sum_bytes,528,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_fp32_reuse_saving,0.030303030303030276,ratio,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_int8_parameter_bytes,2179,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_int8_total_bytes,2307,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_int8_fits_combined_2048B,0,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_int8_fits_combined_8192B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_int8_fits_combined_32768B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_int8_fits_activation_2048B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_int8_fits_activation_8192B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_int8_fits_activation_32768B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_int8_fits_parameters_2048B,0,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_int8_fits_parameters_8192B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,mlp_int8_fits_parameters_32768B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_fp32_peak_activation_bytes,2304,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_fp32_naive_activation_sum_bytes,4432,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_fp32_reuse_saving,0.48014440433213,ratio,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_int8_parameter_bytes,1299,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_int8_total_bytes,1939,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_int8_fits_combined_2048B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_int8_fits_combined_8192B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_int8_fits_combined_32768B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_int8_fits_activation_2048B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_int8_fits_activation_8192B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_int8_fits_activation_32768B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_int8_fits_parameters_2048B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_int8_fits_parameters_8192B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,cnn_int8_fits_parameters_32768B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_fp32_peak_activation_bytes,4608,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_fp32_naive_activation_sum_bytes,9296,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_fp32_reuse_saving,0.504302925989673,ratio,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_int8_parameter_bytes,355,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_int8_total_bytes,1571,bytes (estimate),lower
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_int8_fits_combined_2048B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_int8_fits_combined_8192B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_int8_fits_combined_32768B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_int8_fits_activation_2048B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_int8_fits_activation_8192B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_int8_fits_activation_32768B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_int8_fits_parameters_2048B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_int8_fits_parameters_8192B,1,boolean,higher
+06-memory-management,peak-activation,desktop,20261203T111723Z-7d8d62a7,depthwise-cnn_int8_fits_parameters_32768B,1,boolean,higher
+07-inference-runtime,interpreter-lifecycle,desktop,20261204T104633Z-1b9e25cf,operator_types,5,operators,neutral
+07-inference-runtime,interpreter-lifecycle,desktop,20261204T104633Z-1b9e25cf,graph_operations,7,nodes,neutral
+07-inference-runtime,interpreter-lifecycle,desktop,20261204T104633Z-1b9e25cf,prepare_p50_ms,0.06684999999999999,ms (desktop),lower
+07-inference-runtime,interpreter-lifecycle,desktop,20261204T104633Z-1b9e25cf,direct_p50_ms,0.673,ms (desktop),lower
+07-inference-runtime,interpreter-lifecycle,desktop,20261204T104633Z-1b9e25cf,interpreted_p50_ms,0.6960999999999999,ms (desktop),lower
+07-inference-runtime,interpreter-lifecycle,desktop,20261204T104633Z-1b9e25cf,dispatch_overhead_ratio,1.0343239227340266,ratio,lower
+07-inference-runtime,interpreter-lifecycle,desktop,20261204T104633Z-1b9e25cf,output_max_abs_diff,0.0,logit units,lower
+07-inference-runtime,interpreter-lifecycle,desktop,20261204T104633Z-1b9e25cf,reset_max_abs_diff,0.0,logit units,lower
+07-inference-runtime,interpreter-lifecycle,desktop,20261204T104633Z-1b9e25cf,reset_invoke_count,1,invocations,neutral
+07-inference-runtime,interpreter-lifecycle,desktop,20261204T104633Z-1b9e25cf,traced_operator_total_ms,0.60455,ms (desktop),neutral
+07-inference-runtime,interpreter-lifecycle,desktop,20261204T104633Z-1b9e25cf,error_cases_detected,4,cases,higher
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,tasks,3,tasks,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scales,8,points,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,max_zero_miss_utilisation,0.87,ratio,higher
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,first_miss_utilisation,1.0150000000000001,ratio,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,total_deadline_misses,233,jobs,lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,total_unfinished,57,jobs,lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,max_response_ms,345.1624435670302,ms (simulated),lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,base_utilisation,0.58,ratio,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_0_50_utilisation,0.29,ratio,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_0_50_misses,0,jobs,lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_0_50_max_response_ms,6.261051669164999,ms (simulated),lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_0_75_utilisation,0.435,ratio,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_0_75_misses,0,jobs,lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_0_75_max_response_ms,9.492633799563919,ms (simulated),lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_00_utilisation,0.58,ratio,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_00_misses,0,jobs,lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_00_max_response_ms,12.666205420891288,ms (simulated),lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_25_utilisation,0.725,ratio,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_25_misses,0,jobs,lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_25_max_response_ms,18.315689013299902,ms (simulated),lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_50_utilisation,0.87,ratio,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_50_misses,0,jobs,lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_50_max_response_ms,22.0001715205442,ms (simulated),lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_75_utilisation,1.0150000000000001,ratio,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_75_misses,50,jobs,lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_1_75_max_response_ms,143.38612246237255,ms (simulated),lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_2_00_utilisation,1.16,ratio,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_2_00_misses,85,jobs,lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_2_00_max_response_ms,66.68638338684205,ms (simulated),lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_2_50_utilisation,1.45,ratio,neutral
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_2_50_misses,98,jobs,lower
+07-inference-runtime,scheduling-deadlines,simulated-hardware,20261204T104844Z-b6e5460d,scale_2_50_max_response_ms,345.1624435670302,ms (simulated),lower
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,images,120,images,neutral
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,capture_size,32,pixels,neutral
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,target_size,8,pixels,neutral
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,native_accuracy,1.0,fraction,higher
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,bilinear_accuracy,1.0,fraction,higher
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,bilinear_input_rmse,0.07569398095778707,pixel value,lower
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,bilinear_logit_drift,4.753573417663574,logit units,lower
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,nearest_accuracy,1.0,fraction,higher
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,nearest_input_rmse,0.08765616827978079,pixel value,lower
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,nearest_logit_drift,4.877839088439941,logit units,lower
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,crop_accuracy,0.425,fraction,higher
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,crop_input_rmse,0.5328403830013682,pixel value,lower
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,crop_logit_drift,23.295509338378906,logit units,lower
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,int8_accuracy,1.0,fraction,higher
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,int8_input_rmse,0.07573044147998213,pixel value,lower
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,int8_logit_drift,4.762787818908691,logit units,lower
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,int8_agreement,1.0,fraction,higher
+08-input-preprocessing,image-preprocessing,desktop,20261204T105941Z-dc0a7d2d,pipelines,5,pipelines,neutral
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,clips,24,clips,neutral
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,frames_per_clip,7,frames,neutral
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,feature_elements,91,coefficients,neutral
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,spectrum_max_abs_diff,1.3642420526593924e-12,power units,lower
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,dct_max_abs_diff,0.0,coefficient units,lower
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,filter_max_abs_diff,0.0,gain,lower
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,mfcc_max_abs_diff,3.588240815588506e-13,coefficient units,lower
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,validation_pass,1,boolean,higher
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,nearest_centroid_accuracy,1.0,fraction,higher
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,within_class_mean_distance,0.6884933282240251,coefficient distance,lower
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,between_class_min_distance,15.586625086776355,coefficient distance,higher
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,separation_ratio,22.638745283098384,ratio,higher
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,class_0_count,8,clips,neutral
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,class_1_count,8,clips,neutral
+08-input-preprocessing,mfcc-from-scratch,desktop,20261204T105636Z-397ced9e,class_2_count,8,clips,neutral
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,calibration_images,240,images,neutral
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,eval_images,120,images,neutral
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,calibration_mean,0.38819968700408936,pixel value,neutral
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,calibration_std,0.43400055170059204,pixel value,neutral
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,raw_accuracy,1.0,fraction,higher
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,float_zscore_accuracy,0.8166666666666667,fraction,higher
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,float_zscore_logit_drift,0.0,logit units,lower
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,q15_saturating_accuracy,0.6666666666666666,fraction,higher
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,q15_saturating_logit_drift,7.446502685546875,logit units,lower
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,q15_saturating_input_error,0.4097068661417991,normalised units,lower
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,q15_saturating_clipped_fraction,0.32864583333333336,fraction,lower
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,q15_scaled_accuracy,0.8166666666666667,fraction,higher
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,q15_scaled_logit_drift,0.009674072265625,logit units,lower
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,q15_scaled_input_error,0.00035396325314596133,normalised units,lower
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,q15_scaled_clipped_fraction,0.0,fraction,lower
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,int8_accuracy,0.8166666666666667,fraction,higher
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,int8_logit_drift,0.053070068359375,logit units,lower
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,int8_input_error,0.004515996963931568,normalised units,lower
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,int8_agreement,1.0,fraction,higher
+08-input-preprocessing,normalization-parity,desktop,20261204T105856Z-bc410c91,pipeline_count,5,pipelines,neutral
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,clips,24,clips,neutral
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_sizes,6,chunk sizes,neutral
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,batch_frames_per_clip,7,frames,neutral
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,batch_total_frames,168,frames,neutral
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,parity_pass,1,boolean,higher
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,max_abs_diff,4.440892098500626e-15,coefficient units,lower
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,naive_retention_100,0.0,fraction,higher
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,naive_retention_500,0.5714285714285714,fraction,higher
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,batch_p50_ms,0.9377,ms (desktop),lower
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,streaming_p50_ms_100,3.66635,ms (desktop),lower
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,streaming_overhead_ratio_100,3.9099392129679003,ratio,lower
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_64_frames,168,frames,neutral
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_64_p50_ms,3.7598000000000003,ms (desktop),lower
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_100_frames,168,frames,neutral
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_100_p50_ms,3.66635,ms (desktop),lower
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_137_frames,168,frames,neutral
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_137_p50_ms,1.9148,ms (desktop),lower
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_250_frames,168,frames,neutral
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_250_p50_ms,1.4555500000000001,ms (desktop),lower
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_500_frames,168,frames,neutral
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_500_p50_ms,1.27125,ms (desktop),lower
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_1000_frames,168,frames,neutral
+08-input-preprocessing,streaming-features,desktop,20261204T110034Z-0abbb077,chunk_1000_p50_ms,1.061,ms (desktop),lower
+09-sensor-acquisition,adc-quantization,simulated-hardware,20261204T110635Z-12d17d1c,bit_depths,6,settings,neutral
+09-sensor-acquisition,adc-quantization,simulated-hardware,20261204T110635Z-12d17d1c,noise_levels,4,settings,neutral
+09-sensor-acquisition,adc-quantization,simulated-hardware,20261204T110635Z-12d17d1c,enob_12bit_clean,12.061151136009618,bits,higher
+09-sensor-acquisition,adc-quantization,simulated-hardware,20261204T110635Z-12d17d1c,enob_12bit_0_5lsb,11.012703767052988,bits,higher
+09-sensor-acquisition,adc-quantization,simulated-hardware,20261204T110635Z-12d17d1c,enob_12bit_1lsb,10.144850759232355,bits,higher
+09-sensor-acquisition,adc-quantization,simulated-hardware,20261204T110635Z-12d17d1c,enob_12bit_2lsb,9.185803444528545,bits,higher
+09-sensor-acquisition,adc-quantization,simulated-hardware,20261204T110635Z-12d17d1c,enob_16bit_clean,16.386016135031294,bits,higher
+09-sensor-acquisition,adc-quantization,simulated-hardware,20261204T110635Z-12d17d1c,enob_8bit_clean,7.720505293041937,bits,higher
+09-sensor-acquisition,adc-quantization,simulated-hardware,20261204T110635Z-12d17d1c,lsb_12bit_microvolts,805.8608058608058,µV,neutral
+09-sensor-acquisition,adc-quantization,simulated-hardware,20261204T110635Z-12d17d1c,lsb_16bit_microvolts,50.35477225909819,µV,neutral
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,train_points,64,samples,neutral
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,validation_points,64,samples,neutral
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,true_gain,0.8,sensor units / physical unit,neutral
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,true_offset,0.2,sensor units,neutral
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,noise_std,0.01,volts,neutral
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,uncalibrated_rmse,0.40231106498639124,physical units,lower
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,calibrated_rmse,0.012939245052193127,physical units,lower
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,q16_rmse,0.012940463362813008,physical units,lower
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,improvement_factor,31.092313605900976,ratio,higher
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,q16_penalty_ratio,1.000094156236702,ratio,lower
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,fitted_slope,1.2476147509633784,physical units / volt,neutral
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,fitted_intercept,-0.24321350776540765,physical units,neutral
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,slope_relative_error,0.0019081992292973027,fraction,lower
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,intercept_absolute_error,0.006786492234592351,physical units,lower
+09-sensor-acquisition,calibration-offset,simulated-hardware,20261204T110728Z-6f563222,adc_lsb,0.001221001221001221,volts,neutral
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,samples,2000,samples,neutral
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,true_noise_std,0.05,sensor units,neutral
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,true_drift_per_sample,0.002,sensor units / sample,neutral
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,injected_spikes,15,spikes,neutral
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,detected_spikes,15,spikes,neutral
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,spike_precision,1.0,fraction,higher
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,spike_recall,1.0,fraction,higher
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,naive_std_raw,1.1543023662330087,sensor units,neutral
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,naive_std_detrended,0.09887355051543482,sensor units,lower
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,robust_std_detrended,0.05202466297398751,sensor units,lower
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,robust_noise_relative_error,0.040493259479750104,fraction,lower
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,ols_drift_per_sample,0.0019919644505427274,sensor units / sample,neutral
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,theil_sen_drift_per_sample,0.001994695594712357,sensor units / sample,neutral
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,ols_drift_error,8.035549457272636e-06,sensor units / sample,lower
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,theil_sen_drift_error,5.304405287643102e-06,sensor units / sample,lower
+09-sensor-acquisition,noise-characterization,simulated-hardware,20261204T111049Z-06cd79e0,ols_residual_std,0.09886097617019941,sensor units,neutral
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,trials,20,trials,neutral
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,samples_per_signal,1000,samples,neutral
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,jitter_settings,6,settings,neutral
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,snr_0_01,46.462476431272385,dB,higher
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,snr_0_05,32.68695956640757,dB,higher
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,snr_0_10,26.53290170647103,dB,higher
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,snr_0_20,20.50408939245667,dB,higher
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,snr_0_50,12.732211784803486,dB,higher
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,mfcc_rmse_0_05,3.208464148598594,coefficient units,lower
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,mfcc_rmse_0_10,4.649691902011608,coefficient units,lower
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,mfcc_rmse_0_20,6.252301500862092,coefficient units,lower
+09-sensor-acquisition,sampling-jitter,simulated-hardware,20261204T110813Z-93861c04,mfcc_rmse_0_50,8.409727509834639,coefficient units,lower
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,capacity,256,samples,neutral
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,pushes_per_sequence,10000,pushes,neutral
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,sequences,5,sequences,neutral
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,total_mismatches,0,samples,lower
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,expected_overwrites,48720,pushes,neutral
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,buffer_bytes,1024,bytes,lower
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,p50_push_ns,826.1,ns (desktop),lower
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,p99_push_ns,2571.058,ns (desktop),lower
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,pushes_per_second,1210507.202517855,pushes/s (desktop),higher
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,underrun_returns_available,5,samples,neutral
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,overwrite_head_value,3.0,sample value,neutral
+10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,overwrite_tail_value,10.0,sample value,neutral
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,events,5,events,neutral
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,clean_detected,5,events,higher
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,clean_latency_samples,76.0,samples,lower
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,drop_10_hold_detected,5,events,higher
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,drop_10_hold_latency_samples,76.0,samples,lower
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,drop_10_hold_rmse,0.013929398942686319,sensor units,lower
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,drop_10_zero_detected,1,events,higher
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,drop_20_hold_detected,4,events,higher
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,drop_20_zero_detected,0,events,higher
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,duplicate_10_detected,4,events,higher
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,duplicate_10_false_positives,0,windows,lower
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,delay_50_detected,5,events,higher
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,delay_50_false_positives,0,windows,lower
+10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,delay_100_detected,5,events,higher
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,window_lengths,5,settings,neutral
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,events,5,events,neutral
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,event_length,80,samples,neutral
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,best_detected,5,events,higher
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,window_32_detected,5,events,higher
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,window_64_detected,5,events,higher
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,window_128_detected,5,events,higher
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,window_512_detected,0,events,higher
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,window_32_latency_samples,40.0,samples,lower
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,window_128_latency_samples,76.0,samples,lower
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,window_512_latency_samples,,samples,lower
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,window_32_evaluations_per_s,124.85,evaluations/s,neutral
+10-streaming-inference,window-size-tradeoff,desktop,20261204T111633Z-ffce7d8e,window_512_evaluations_per_s,7.65,evaluations/s,neutral
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,events,5,events,neutral
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,stream_duration_s,20.0,s,neutral
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,window_length,128,samples,neutral
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,hop_16_detected,5,events,higher
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,hop_16_latency_samples,64.0,samples,lower
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,hop_16_evaluations_per_s,62.15,evaluations/s,neutral
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,hop_64_detected,5,events,higher
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,hop_64_latency_samples,96.0,samples,lower
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,hop_64_evaluations_per_s,15.55,evaluations/s,neutral
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,tumbling_detected,3,events,higher
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,tumbling_latency_samples,120.0,samples,lower
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,tumbling_evaluations_per_s,7.8,evaluations/s,neutral
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,evaluation_reduction_16_to_64,3.9967845659163985,ratio,neutral
+10-streaming-inference,window-strategies,desktop,20261204T111559Z-968aa813,false_positives_total,0,windows,lower
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,samples,3000,samples,neutral
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,duration_s,30.0,s,neutral
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,alphas,9,settings,neutral
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,gyro_bias,0.5,deg/s,neutral
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,gyro_noise,0.5,deg/s,neutral
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,accel_noise,2.0,deg,neutral
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,gyro_only_rmse,7.746923048386023,degrees,lower
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,accel_only_rmse,2.0015948733930866,degrees,lower
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,best_alpha,0.95,coefficient,neutral
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,best_rmse,0.34275561526336595,degrees,lower
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,alpha_0_98_rmse,0.34933562843075433,degrees,lower
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,alpha_1_rmse,7.587117087224058,degrees,lower
+11-sensor-fusion,complementary-filter,simulated-hardware,20261204T112134Z-08f4623e,gyro_final_drift,13.837494926297078,degrees,lower
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,train_samples,2400,samples,neutral
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,test_samples,1000,samples,neutral
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,early_params,136,parameters,neutral
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,late_params,136,parameters,neutral
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,early_accuracy,0.997,fraction,higher
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,late_accuracy,1.0,fraction,higher
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,sensor_a_accuracy,0.999,fraction,higher
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,sensor_b_accuracy,0.847,fraction,higher
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,fusion_gain_over_best_sensor,0.0010000000000000009,fraction,higher
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,early_corrupted_accuracy,0.925,fraction,higher
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,late_corrupted_accuracy,0.992,fraction,higher
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,late_retained_fraction_under_corruption,0.992,fraction,higher
+11-sensor-fusion,early-vs-late-fusion,desktop,20261206T141144Z-d68375e1,early_retained_fraction_under_corruption,0.9277833500501504,fraction,higher
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,tuning_cases,15,settings,neutral
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,tuning_seed,2026,seed,neutral
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,evaluation_seed,777,seed,neutral
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,best_q_angle,0.01,variance,neutral
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,best_r_measure,4.0,variance,neutral
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,best_tuning_rmse,0.1585525178576988,degrees,lower
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,kalman_eval_rmse,0.14893141179266864,degrees,lower
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,complementary_eval_rmse,0.34927813671074165,degrees,lower
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,accel_eval_rmse,2.0136135815647624,degrees,lower
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,gyro_eval_rmse,8.756315884172167,degrees,lower
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,kalman_step_p50_ns,11856.550000000001,ns (desktop),lower
+11-sensor-fusion,kalman-filter,simulated-hardware,20261204T112233Z-086a2a5a,kalman_step_p99_ns,15129.879000000015,ns (desktop),lower
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,rate_a_hz,100.0,Hz,neutral
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,rate_b_hz,50.0,Hz,neutral
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,duration_s,4.0,s,neutral
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,settings,18,settings,neutral
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,max_lag_samples,20,samples,neutral
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,estimate_50ms_error_samples,0.0,samples,lower
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,estimate_20ms_error_samples,0.0,samples,lower
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,unaligned_rmse_20ms,0.29464168972037236,signal units,lower
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,aligned_rmse_20ms,0.03916887594954563,signal units,lower
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,aligned_rmse_50ms,0.03972291986648047,signal units,lower
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,zero_delay_rmse,0.03866987106686938,signal units,lower
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,max_abs_lag_error_samples,0.5000000000000004,samples,lower
+11-sensor-fusion,synchronization,simulated-hardware,20261206T141228Z-4aae3a6e,all_lags_exact,0,boolean,higher
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trials,20,count,neutral
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,cold_start_median_ms,0.25525,ms (desktop),lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,cold_start_max_ms,0.5336,ms (desktop),lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,warm_p50_median_ms,0.191825,ms (desktop),lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,cold_over_warm_median,1.3262182136013165,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,cold_over_warm_max,2.77627471383975,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,warm_p50_trial_spread,0.00605,ms,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial0_cold_over_warm,2.77627471383975,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial1_cold_over_warm,1.481462541549476,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial2_cold_over_warm,1.2992512264394527,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial3_cold_over_warm,2.5363729508196724,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial4_cold_over_warm,1.291893291893292,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial5_cold_over_warm,1.2855280312907431,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial6_cold_over_warm,1.5706778770362586,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial7_cold_over_warm,1.2947586922677736,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial8_cold_over_warm,1.2943327239488116,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial9_cold_over_warm,1.3102902374670184,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial10_cold_over_warm,1.4992183428869204,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial11_cold_over_warm,1.5028750653423941,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial12_cold_over_warm,1.286419111918982,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial13_cold_over_warm,1.295590920949648,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial14_cold_over_warm,1.6032367528060558,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial15_cold_over_warm,1.3421461897356144,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial16_cold_over_warm,1.3607114831284333,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial17_cold_over_warm,1.2952879581151833,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial18_cold_over_warm,1.5564724084579682,ratio,lower
+12-latency-profiling,cold-vs-warm,desktop,20261203T112047Z-7d1f9e9c,trial19_cold_over_warm,1.3089960886571055,ratio,lower
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,total_p50_ms,0.19284,ms (desktop),lower
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,sum_layer_p50_ms,0.16519999999999999,ms (desktop),lower
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,sum_over_total_ratio,0.8566687409251191,ratio,lower
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,conv1_p50_ms,0.0715,ms (desktop),lower
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,conv2_p50_ms,0.0773,ms (desktop),lower
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,conv_latency_share,0.900726392251816,ratio,lower
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,conv_mac_share,0.997640963966881,ratio,lower
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,classifier_p50_ms,0.0028,ms (desktop),lower
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,conv1_mac_share,0.1332161524584856,ratio,neutral
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,relu_p50_ms,0.0036,ms (desktop),lower
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,relu_mac_share,0.0,ratio,neutral
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,conv2_mac_share,0.8644248115083953,ratio,neutral
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,global_average_pool_p50_ms,0.0064,ms (desktop),lower
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,global_average_pool_mac_share,0.0,ratio,neutral
+12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,classifier_mac_share,0.002359036033119016,ratio,neutral
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_cold_start_ms,0.058,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_mean_ms,0.010296449999999999,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_p50_ms,0.00964,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_p90_ms,0.010402,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_p99_ms,0.02284199999999998,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_std_ms,0.0024895032564066165,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_cv,0.24178267814699406,ratio,lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_p99_over_p50,2.369502074688795,ratio,lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_throughput,97120.85233260009,inferences/s (desktop),higher
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,cnn_cold_start_ms,0.4529,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,cnn_mean_ms,0.2124915,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,cnn_p50_ms,0.19188,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,cnn_p90_ms,0.273984,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,cnn_p99_ms,0.39539899999999994,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,cnn_std_ms,0.04615050290132398,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,cnn_cv,0.2171875246836884,ratio,lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,cnn_p99_over_p50,2.060657702730873,ratio,lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,cnn_throughput,4706.070595765007,inferences/s (desktop),higher
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,depthwise-cnn_cold_start_ms,1.9176,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,depthwise-cnn_mean_ms,0.8740063,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,depthwise-cnn_p50_ms,0.8674200000000001,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,depthwise-cnn_p90_ms,0.98029,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,depthwise-cnn_p99_ms,1.0431987999999999,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,depthwise-cnn_std_ms,0.07747859640288667,ms (desktop),lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,depthwise-cnn_cv,0.08864764064387941,ratio,lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,depthwise-cnn_p99_over_p50,1.2026455465633716,ratio,lower
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,depthwise-cnn_throughput,1144.1565123729656,inferences/s (desktop),higher
+12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,timer_overhead_p50,0.0002,ms,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,battery_capacity_mah,200.0,mAh,neutral
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,active_ms_per_inference,18.2,ms,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,energy_per_inference_mj,761.31,mJ,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,periods,9,settings,neutral
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,battery_life_1s_hours,721.5344065803938,h,higher
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,battery_life_60s_hours,19223.194480304704,h,higher
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,average_current_1s_ma,0.23560899999999999,mA,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,average_current_60s_ma,0.008843483333333334,mA,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,duty_fraction_1s,0.0182,fraction,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,life_gain_1s_to_60s,26.64210369594183,factor,higher
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,always_on_idle_life_hours,17.52577319587629,h,higher
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,latency_1s_ms,1000.0,ms,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,latency_60s_ms,60000.0,ms,lower
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,cycle_ms,1000.0,ms,neutral
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,voltage_v,3.3,V,neutral
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,energy_per_inference_mj,777.5097,mJ,lower
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,average_current_ma,0.23560899999999999,mA,lower
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,compute_share,0.04329206439482362,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,sensor_share,0.019099440174186893,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,radio_share,0.9167731283609709,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,sleep_share,0.02083536707001855,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,battery_capacity_mah,200.0,mAh,neutral
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,battery_life_hours,721.5344065803938,h,higher
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,battery_life_without_radio_hours,8643.042350907519,h,higher
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,compute_current_plus_50pct_delta,0.021646032197411902,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,compute_duration_plus_50pct_delta,0.021646032197411902,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,settings,10,settings,neutral
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,true_current_ma,10.0,mA,neutral
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,resistance_ohm,0.1,ohm,neutral
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,gain,100.0,V/V,neutral
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,adc_settings,20,settings,neutral
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,resistance_settings,3,settings,neutral
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,quantization_12bit_a,2.3257518168039127e-05,A,lower
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,relative_uncertainty_12bit_1sample,0.0071467326926388805,fraction,lower
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,relative_uncertainty_12bit_64samples,0.006865732894602977,fraction,lower
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,averaging_gain_1_to_64,1.04092786631079,factor,higher
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,best_relative_uncertainty,0.0064578185982248106,fraction,lower
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,best_adc_bits,16,bits,higher
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,best_samples,256,samples,higher
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,burden_1ohm_mv,10.0,mV,lower
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,burden_0p01ohm_mv,0.1,mV,lower
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,gain_error_contribution_a,5.7735026918962585e-05,A,lower
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,offset_contribution_a,2.886751345948129e-05,A,lower
+13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,noise_contribution_a,1.9999999999999998e-05,A,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,period_ms,1000.0,ms,neutral
+13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,compute_settings,8,settings,neutral
+13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,wake_settings,4,settings,neutral
+13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,break_even_compute_ms,1.7647058823529411,ms,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,wake_share_at_1ms,0.5357142857142857,fraction,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,wake_share_at_20ms,0.07915567282321899,fraction,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,wake_overhead_at_1ms,0.833333333333333,fraction,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,wake_overhead_at_20ms,0.08348432055749133,fraction,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,deep_vs_always_at_1ms,-0.9726778901973794,fraction,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,deep_vs_always_at_20ms,-0.8554481219784307,fraction,lower
+14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,reference_frequency_hz,64000000.0,Hz,neutral
+14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,base_latency_ms,10.0,ms,neutral
+14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,settings,35,settings,neutral
+14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,speedup_2x_pure_compute,2.0,factor,higher
+14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,speedup_2x_40pct_fixed,1.4285714285714286,factor,higher
+14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,speedup_2x_80pct_fixed,1.1111111111111112,factor,higher
+14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,latency_half_clock_pure_compute_ms,20.0,ms,lower
+14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,latency_half_clock_80pct_fixed_ms,12.0,ms,lower
+14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,max_speedup_80pct_fixed,1.25,factor,higher
+14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,memory_fraction_settings,5,settings,neutral
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,duration_s,1800.0,s,neutral
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,reference_frequency_hz,100000000.0,Hz,higher
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,throttled_frequency_hz,60000000.0,Hz,higher
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,throttle_temperature_c,85.0,°C,lower
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,recover_temperature_c,80.0,°C,lower
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,reference_first_throttle_s,322.0,s,higher
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,reference_throttled_fraction,0.3988888888888889,fraction,lower
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,reference_max_temperature_c,85.06806991526989,°C,lower
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,reference_sustained_throughput,84.30650096796357,inference/s,higher
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,reference_throughput_ratio,0.8430650096796356,fraction,higher
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,reference_latency_penalty,0.4666666666666668,fraction,lower
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,improved_first_throttle_s,-1.0,s,higher
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,improved_throttled_fraction,0.0,fraction,lower
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,improved_max_temperature_c,69.99998623439556,°C,lower
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,improved_sustained_throughput,100.00000000000003,inference/s,higher
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,improved_throughput_ratio,1.0000000000000002,fraction,higher
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,throughput_gain_improved_vs_reference,1.186148148148148,factor,higher
+14-thermal-characterization,sustained-performance,simulated-hardware,20261206T142059Z-69d30cee,scenarios,2,settings,neutral
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,ambient_c,25.0,°C,neutral
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,default_resistance_c_per_w,25.0,°C/W,lower
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,default_capacitance_j_per_c,8.0,J/°C,higher
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,default_time_constant_s,200.0,s,neutral
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,threshold_c,85.0,°C,lower
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,threshold_power_w,2.4,W,higher
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,steady_state_3w_default_c,100.0,°C,lower
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,steady_state_4w_default_c,125.0,°C,lower
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,time_to_threshold_3w_s,321.88758248682007,s,higher
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,time_to_threshold_4w_s,183.25814637483103,s,higher
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,time_to_threshold_r40_s,150.4011613586354,s,higher
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,time_to_threshold_r15_s,-1.0,s,higher
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,reaches_threshold_r15,0,boolean,lower
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,time_to_threshold_c4_s,91.62907318741551,s,higher
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,time_to_threshold_c16_s,366.51629274966206,s,higher
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,resistance_settings,3,settings,neutral
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,capacitance_settings,3,settings,neutral
+14-thermal-characterization,thermal-model,simulated-hardware,20261206T142116Z-b4f60cc6,power_settings,4,settings,neutral
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,lengths,7,settings,neutral
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,trials,5,trials,neutral
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,largest_length,65536,terms,neutral
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,mixed_naive_error,2.92532904044116e-08,fraction,lower
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,mixed_pairwise_error,7.318010425294168e-10,fraction,lower
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,mixed_kahan_error,2.8322205174702165e-10,fraction,lower
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,mixed_pairwise_improvement,39.97437650990458,factor,higher
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,mixed_kahan_improvement,103.28747434730504,factor,higher
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,mixed_naive_log2_slope,0.09470510245890457,log2(error)/log2(length),lower
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,positive_naive_error,4.153500402031234e-06,fraction,lower
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,positive_pairwise_error,3.460830919465461e-08,fraction,lower
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,positive_kahan_error,3.013600474753143e-08,fraction,lower
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,positive_pairwise_improvement,120.0145427119785,factor,higher
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,positive_kahan_improvement,137.82518408885852,factor,higher
+15-numerical-correctness,accumulation-error,desktop,20261206T142518Z-c9df1396,positive_naive_log2_slope,0.4675855358523883,log2(error)/log2(length),lower
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,model,image-tiny-cnn,,neutral
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,model_parameters,1299,parameters,neutral
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,bits,8,bits,neutral
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,calibration_samples,360,samples,neutral
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,evaluation_samples,450,samples,neutral
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,float_accuracy,1.0,fraction,higher
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,quantized_accuracy,1.0,fraction,higher
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,accuracy_drop,0.0,fraction,lower
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,logit_agreement,1.0,fraction,higher
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,final_logit_max_abs,0.36487627029418945,logits,lower
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,final_logit_relative_rmse,0.015201297102350575,fraction,lower
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,final_logit_snr_db,36.36238705641973,dB,higher
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,worst_layer_relative_rmse,0.015201297102350575,fraction,lower
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,worst_layer,classifier,,neutral
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,integer_dense_max_abs,0.1876389953895785,logits,lower
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,integer_dense_relative_rmse,0.0075959085468298325,fraction,lower
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,integer_dense_agreement,1.0,fraction,higher
+15-numerical-correctness,float-int-parity,desktop,20261206T142537Z-d3e314b9,layers,6,layers,neutral
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,tie_values,12,values,neutral
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,away_vs_even_disagreements,6,values,lower
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,away_vs_even_fraction,0.5,fraction,lower
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,trunc_vs_floor_disagreements,6,values,lower
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,trunc_vs_floor_fraction,0.5,fraction,lower
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,max_rounding_difference,1.0,integer,lower
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,saturation_values,14,values,neutral
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,clamp_vs_wrap_disagreements,8,values,lower
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,clamp_max_error,173,integer,lower
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,wrap_max_error,256,integer,lower
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,overflow_settings,5,settings,neutral
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,int32_overflow_threshold_terms,133145,terms,neutral
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,overflow_below_threshold,0,boolean,lower
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,overflow_at_threshold,1,boolean,lower
+15-numerical-correctness,rounding-saturation,desktop,20261206T142520Z-61bc3017,overflow_at_200k,1,boolean,lower
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,total_cases,34,cases,neutral
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,passed_cases,34,cases,higher
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,failed_cases,0,cases,lower
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,pass_rate,1.0,ratio,higher
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,categories,4,categories,neutral
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,arena_passed,11,cases,higher
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,arena_failed,0,cases,lower
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,datasets_passed,6,cases,higher
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,datasets_failed,0,cases,lower
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,model-golden_passed,6,cases,higher
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,model-golden_failed,0,cases,lower
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,quantization_passed,11,cases,higher
+16-functional-testing,boundary-tests,desktop,20261203T112547Z-e9ba8dd7,quantization_failed,0,cases,lower
+16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,golden_samples,24,samples,neutral
+16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,classes,3,classes,neutral
+16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,exact_logit_matches,1,boolean,higher
+16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,max_recompute_abs_diff,0.0,logit units,lower
+16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,prediction_agreement,1.0,ratio,higher
+16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,digest_match,1,boolean,higher
+16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,tolerance_pass,1,boolean,higher
+16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,tamper_detected,1,boolean,higher
+16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,smallest_detected_weight_delta,1e-06,weight units,lower
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,baseline_accuracy,0.9583333333333334,ratio,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,candidates_evaluated,7,count,neutral
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,candidates_passed,1,count,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,candidates_failed,6,count,lower
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,max_accuracy_drop_allowed,0.01,ratio,neutral
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,max_logit_diff_allowed,0.05,logit units,neutral
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,min_prediction_agreement_allowed,0.98,ratio,neutral
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,baseline_max_abs_logit_diff,0.0,logit units,lower
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,baseline_passed,1,boolean,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,weights_round_3dp_accuracy,0.9583333333333334,ratio,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,weights_round_3dp_max_abs_logit_diff,0.012644767761230469,logit units,lower
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,weights_round_3dp_passed,0,boolean,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,weights_round_1dp_accuracy,0.95,ratio,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,weights_round_1dp_max_abs_logit_diff,1.1347675323486328,logit units,lower
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,weights_round_1dp_passed,0,boolean,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,weights_int8_accuracy,0.9583333333333334,ratio,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,weights_int8_max_abs_logit_diff,0.22056710720062256,logit units,lower
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,weights_int8_passed,0,boolean,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,input_4bit_accuracy,0.9583333333333334,ratio,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,input_4bit_max_abs_logit_diff,0.33040547370910645,logit units,lower
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,input_4bit_passed,0,boolean,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,one_weight_1e_3_accuracy,0.9583333333333334,ratio,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,one_weight_1e_3_max_abs_logit_diff,0.0017619132995605469,logit units,lower
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,one_weight_1e_3_passed,0,boolean,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,zero_conv2_accuracy,0.3333333333333333,ratio,higher
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,zero_conv2_max_abs_logit_diff,9.235456466674805,logit units,lower
+16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,zero_conv2_passed,0,boolean,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,model,image-tiny-cnn,,neutral
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,evaluation_samples,450,samples,neutral
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,configurations,60,settings,neutral
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,clean_accuracy,1.0,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,pixels_zero_10,0.9533333333333334,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,pixels_mean_10,0.9977777777777778,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,pixels_zero_50,0.38,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,pixels_mean_50,0.7711111111111111,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,rows_zero_50,0.5244444444444445,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,rows_mean_50,0.8244444444444444,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,block_zero_10,0.8311111111111111,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,block_mean_10,0.9888888888888889,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,mean_fill_gain_pixels_50,0.3911111111111111,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,mean_fill_gain_rows_50,0.29999999999999993,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,mean_fill_gain_block_10,0.1577777777777778,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,pixels_mean_max_fraction_above_90,0.4,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,rows_mean_max_fraction_above_90,0.4,fraction,higher
+17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,block_mean_max_fraction_above_90,0.1,fraction,higher
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,model,image-tiny-cnn,,neutral
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,evaluation_samples,450,samples,neutral
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,noise_levels,13,settings,neutral
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,trials,3,trials,neutral
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,clean_accuracy,1.0,fraction,higher
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,sigma_for_90pct_accuracy,0.75,noise std,higher
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,sigma_for_50pct_accuracy,1.25,noise std,higher
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,accuracy_at_0.5,0.9014814814814814,fraction,higher
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,accuracy_at_1.0,0.5592592592592592,fraction,higher
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,accuracy_at_2.0,0.41185185185185186,fraction,higher
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,confidence_at_1.0,0.8685376801752506,probability,higher
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,confidence_at_2.0,0.8763768478243525,probability,higher
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,true_probability_at_1.0,0.5539157373952812,probability,higher
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,agreement_at_1.0,0.5592592592592592,fraction,higher
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,accuracy_drop_at_1.0,0.44074074074074077,fraction,lower
+17-robustness-testing,noise-sweep,desktop,20261206T142946Z-5d87c13e,confidence_drop_at_2.0,0.12360387542890561,probability,lower
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,model,image-tiny-cnn,,neutral
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,id_samples,450,samples,neutral
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,ood_types,4,settings,neutral
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,ood_samples_per_type,450,samples,neutral
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,pooled_energy_auroc,0.7781555555555556,AUROC,higher
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,pooled_max_softmax_auroc,0.6922172839506173,AUROC,higher
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,pooled_max_logit_auroc,0.7781530864197531,AUROC,higher
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,uniform_energy_auroc,0.9678962962962963,AUROC,higher
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,inverted_energy_auroc,0.6000790123456791,AUROC,higher
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,checker_energy_auroc,0.5511111111111111,AUROC,higher
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,noise_1p5_energy_auroc,0.9935358024691358,AUROC,higher
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,uniform_confidence_auroc,0.9427061728395062,AUROC,higher
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,checker_confidence_auroc,0.3422222222222222,AUROC,higher
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,pooled_energy_tpr_at_5pct_fpr,0.48777777777777775,fraction,higher
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,pooled_confidence_tpr_at_5pct_fpr,0.4677777777777778,fraction,higher
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,id_mean_confidence,0.9999807232532582,probability,neutral
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,ood_mean_confidence,0.9581366686472794,probability,neutral
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,id_mean_energy,-8.291800695573617,energy,neutral
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,ood_mean_energy,-5.187690521173904,energy,neutral
+17-robustness-testing,ood-detection,desktop,20261206T143155Z-bc505fff,temperature,1.0,scalar,neutral
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,total_cases,4000,cases,neutral
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,total_failures,250,cases,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,failure_rate,0.0625,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,failure_rate_ci_lower,0.05541019082436136,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,failure_rate_ci_upper,0.07042932205412743,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,finite_cases,3000,cases,neutral
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,finite_failures,250,cases,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,nonfinite_cases,500,cases,neutral
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,nonfinite_exceptions,0,cases,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,malformed_cases,500,cases,neutral
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,malformed_silently_accepted,0,cases,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,uniform_unit_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,normal_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,large_magnitude_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,extreme_magnitude_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,zeros_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,ones_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,denormal_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,near_float32_max_failure_rate,1.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,float16_dtype_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,bool_dtype_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,empty_batch_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,int_dtype_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,nan_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,positive_inf_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,wrong_rank_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,input-fuzzing,desktop,20261203T113123Z-530a251d,wrong_channels_failure_rate,0.0,ratio,lower
+18-stress-fuzz-endurance,reinitialization,desktop,20261203T113302Z-0166f1ba,cycles,200,cycles,neutral
+18-stress-fuzz-endurance,reinitialization,desktop,20261203T113302Z-0166f1ba,max_abs_output_diff,0.0,logit units,lower
+18-stress-fuzz-endurance,reinitialization,desktop,20261203T113302Z-0166f1ba,reset_max_abs_diff,0.0,logit units,lower
+18-stress-fuzz-endurance,reinitialization,desktop,20261203T113302Z-0166f1ba,mutation_effect,0.6729698181152344,logit units,neutral
+18-stress-fuzz-endurance,reinitialization,desktop,20261203T113302Z-0166f1ba,heap_growth_bytes,27645,bytes (Python heap),lower
+18-stress-fuzz-endurance,reinitialization,desktop,20261203T113302Z-0166f1ba,heap_growth_per_cycle_bytes,145,bytes/cycle (Python heap),lower
+18-stress-fuzz-endurance,reinitialization,desktop,20261203T113302Z-0166f1ba,heap_peak_bytes,384433,bytes (Python heap),lower
+18-stress-fuzz-endurance,reinitialization,desktop,20261203T113302Z-0166f1ba,median_load_ms,5.0803497433662415,ms (desktop),lower
+18-stress-fuzz-endurance,reinitialization,desktop,20261203T113302Z-0166f1ba,max_load_ms,8.899900130927563,ms (desktop),lower
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_scenarios,10,scenarios,neutral
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_memory_errors,10,count,lower
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_recovered_after_free,10,scenarios,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_policies,3,policies,neutral
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_64B_first_fit_allocations,4,count,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_64B_best_fit_allocations,4,count,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_128B_first_fit_allocations,8,count,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_128B_best_fit_allocations,8,count,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_256B_first_fit_allocations,16,count,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_256B_best_fit_allocations,16,count,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_512B_first_fit_allocations,32,count,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_512B_best_fit_allocations,32,count,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_1024B_first_fit_allocations,64,count,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,arena_1024B_best_fit_allocations,64,count,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_drop_oldest_delivered,600,items,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_drop_oldest_dropped,195,items,lower
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_drop_oldest_blocked,0,items,lower
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_drop_oldest_max_depth,8,items,lower
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_drop_newest_delivered,600,items,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_drop_newest_dropped,195,items,lower
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_drop_newest_blocked,0,items,lower
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_drop_newest_max_depth,8,items,lower
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_block_delivered,600,items,higher
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_block_dropped,0,items,lower
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_block_blocked,195,items,lower
+18-stress-fuzz-endurance,resource-exhaustion,desktop,20261203T113201Z-6303d144,queue_block_max_depth,8,items,lower
+18-stress-fuzz-endurance,soak-test,desktop,20261203T113556Z-fbadd571,iterations_per_mode,800,iterations,neutral
+18-stress-fuzz-endurance,soak-test,desktop,20261203T113556Z-fbadd571,clean_heap_growth_bytes,65552,bytes (Python heap),lower
+18-stress-fuzz-endurance,soak-test,desktop,20261203T113556Z-fbadd571,controlled_leak_growth_bytes,3427563,bytes (Python heap),lower
+18-stress-fuzz-endurance,soak-test,desktop,20261203T113556Z-fbadd571,controlled_leak_expected_bytes,3276800,bytes,neutral
+18-stress-fuzz-endurance,soak-test,desktop,20261203T113556Z-fbadd571,leak_recovery_ratio,1.0460092163085937,ratio,higher
+18-stress-fuzz-endurance,soak-test,desktop,20261203T113556Z-fbadd571,detector_ratio,52.287695264827924,ratio,higher
+18-stress-fuzz-endurance,soak-test,desktop,20261203T113556Z-fbadd571,clean_digest_mismatches,0,count,lower
+18-stress-fuzz-endurance,soak-test,desktop,20261203T113556Z-fbadd571,clean_max_output_drift,0.0,logit units,lower
+18-stress-fuzz-endurance,soak-test,desktop,20261203T113556Z-fbadd571,clean_iteration_p50_ms,0.697349663823843,ms (desktop),lower
+18-stress-fuzz-endurance,soak-test,desktop,20261203T113556Z-fbadd571,clean_iteration_p99_ms,1.508519416674971,ms (desktop),lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,model,image-tiny-cnn,,neutral
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,samples,180,samples,neutral
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,trials,80,trials,neutral
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,fault_types,6,settings,neutral
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,clean_accuracy,1.0,fraction,higher
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,input_nan_prediction_changed_rate,0.6666666666666667,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,input_nan_detected_rate,1.0,fraction,higher
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,input_nan_silent_rate,0.0,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,input_stuck_prediction_changed_rate,6.944444444444444e-05,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,input_stuck_detected_rate,0.0,fraction,higher
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,input_stuck_silent_rate,6.944444444444444e-05,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,input_bit_flip_prediction_changed_rate,0.014027777777777778,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,input_bit_flip_detected_rate,0.9,fraction,higher
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,input_bit_flip_silent_rate,0.00041666666666666664,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,activation_bit_flip_prediction_changed_rate,0.019652777777777776,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,activation_bit_flip_detected_rate,0.4625,fraction,higher
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,activation_bit_flip_silent_rate,0.009652777777777777,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,parameter_bit_flip_unchecked_prediction_changed_rate,0.020555555555555556,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,parameter_bit_flip_unchecked_detected_rate,0.0125,fraction,higher
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,parameter_bit_flip_unchecked_silent_rate,0.012222222222222221,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,parameter_bit_flip_checked_prediction_changed_rate,0.020555555555555556,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,parameter_bit_flip_checked_detected_rate,1.0,fraction,higher
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,parameter_bit_flip_checked_silent_rate,0.0,fraction,lower
+19-fault-tolerance,fault-injection,desktop,20261206T143510Z-8c130328,checksum_silent_reduction,0.012222222222222221,fraction,higher
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,trials,400,trials,neutral
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,jitter_sigma,0.12,lognormal sigma,neutral
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,inference_period_ms,20.0,ms,neutral
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,model_sizes,4,settings,neutral
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,strategies,4,settings,neutral
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,cold_0p1mb_p50_ms,52.264955236191895,ms,lower
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,cold_16mb_p50_ms,1036.790252769456,ms,lower
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,cold_16mb_p99_ms,1311.7785780495049,ms,lower
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,cached_p50_ms,12.069022208761757,ms,lower
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,standby_p50_ms,8.575096303326198,ms,lower
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,cold_speedup_over_cached_16mb,85.90507456492843,factor,higher
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,cold_verify_overhead_16mb_ms,192.62127804682666,ms,lower
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,lost_slots_cold_16mb_mean,51.8925,inferences,lower
+19-fault-tolerance,recovery-time,simulated-hardware,20261206T143511Z-8ec52a8a,lost_slots_cached_mean,0.0,inferences,lower
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,gaps,50000,gaps,neutral
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,kick_median_ms,10.0,ms,neutral
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,jitter_sigma,0.35,lognormal sigma,neutral
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,timeout_settings,11,settings,neutral
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,mean_gap_ms,10.627145337532852,ms,lower
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,p99_gap_ms,22.612249689387415,ms,lower
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,longest_gap_ms,40.743197175411886,ms,lower
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,timeout_for_1_per_1000,30.0,ms,lower
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,timeout_for_1_per_10000,40.0,ms,lower
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,detection_latency_at_1_per_1000_ms,14.757825389245603,ms,lower
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,false_resets_at_10ms,500.1,per 1000,lower
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,false_resets_at_20ms,23.5,per 1000,lower
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,detection_latency_at_10ms_ms,4.985420663112679,ms,lower
+19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,detection_latency_at_20ms_ms,10.025223614420467,ms,lower
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,model,image-tiny-cnn,,neutral
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,package_version,3,version,neutral
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,dtype,float32,,neutral
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,parameters,1299,parameters,neutral
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,macs,21619,MACs,neutral
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,model_bytes,5355,bytes,lower
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,parameter_bytes,5196,bytes,lower
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,arena_bytes,2304,bytes,lower
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,manifest_bytes,376,bytes,lower
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,package_bytes,5732,bytes,lower
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,package_sha256,ce7d20ef11c27bb49dd3bf92a46d9af125cf941b9b84434056b4a31164883293,hex,neutral
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,operators,4,operators,neutral
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,devices_checked,7,devices,neutral
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,devices_compatible,3,devices,higher
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,devices_rejected,4,devices,lower
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,tamper_trials,64,trials,neutral
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,tamper_detected_rate,1.0,fraction,higher
+20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,roundtrip_ok,1,boolean,neutral
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,chunks,8,chunks,neutral
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,max_trial_boots,2,boots,neutral
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,power_loss_points,9,points,neutral
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,scenarios,6,scenarios,neutral
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,total_trials,22,trials,neutral
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,bootable_fraction,1.0,fraction,higher
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,bricked_trials,0,trials,lower
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,rollback_events,8,events,neutral
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,scenarios_with_rollback,4,scenarios,neutral
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,failed_self_test_final_version,1,version,neutral
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,recovery_final_version,3,version,neutral
+20-deployment-portability-security,rollback,desktop,20261206T144055Z-3ba12ac2,repeated_failed_final_version,1,version,neutral
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,current_device_version,3,version,neutral
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,new_version,4,version,neutral
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,signature_algorithm,HMAC-SHA256,,neutral
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,key_bits,256,bits,neutral
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,package_bytes,5732,bytes,lower
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,cases,11,cases,neutral
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,invalid_cases,10,cases,neutral
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,invalid_rejected,10,cases,higher
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,invalid_rejection_rate,1.0,fraction,higher
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,valid_accepted,1,cases,higher
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,sha256_us,11.8,us,lower
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,sha256_mbps,463.2594221729343,MiB/s,higher
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,verify_us,25.3326,us,lower
+20-deployment-portability-security,signed-update,desktop,20261206T144026Z-2dc63c2c,timing_repeats,500,repeats,neutral

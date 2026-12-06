@@ -11,8 +11,14 @@ Commands implemented in the foundation release::
     mica run DOMAIN --experiment SLUG [--seed N] [--config PATH]
     mica doctor
 
-``mica benchmark`` and ``mica report`` are added once benchmark aggregation
-and report templates are implemented.
+Shared tools added in Phase 5::
+
+    mica inspect PATH [--json]
+    mica estimate MODEL [--bits N] [--alignment N] [--json]
+    mica analyze PATH [--unit ms|us|ns] [--json]
+    mica power ... [--json]
+    mica report [--output DIR]
+    mica catalog [--output PATH]
 """
 
 from __future__ import annotations
@@ -27,6 +33,15 @@ from . import __version__
 from .paths import REPO_ROOT, relative_to_root
 from .registry import DOMAINS, VALID_STATUSES, find_domain
 from .results import TRACKED_PACKAGES, package_versions, scalar_metrics
+from .toolkit import (
+    inspect_model,
+    latency_statistics,
+    load_latency_file,
+    memory_estimate,
+    power_report,
+    write_model_catalog,
+    write_report,
+)
 
 
 def _domain_dir(directory: str) -> Path:
@@ -215,6 +230,141 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     return 0
 
 
+def _print_json(document: dict) -> None:
+    print(json.dumps(document, indent=2, sort_keys=False))
+
+
+def cmd_inspect(args: argparse.Namespace) -> int:
+    try:
+        document = inspect_model(args.path)
+    except (FileNotFoundError, ValueError, RuntimeError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    if args.json:
+        _print_json(document)
+        return 0
+    print(f"{document['name']} ({document['format']})")
+    print(f"  file:       {document['file_bytes']} bytes")
+    print(f"  sha256:     {document['sha256']}")
+    print(f"  parameters: {document['parameters']}")
+    if "macs" in document:
+        print(f"  MACs:       {document['macs']}")
+    if "input_shape" in document:
+        print(f"  input:      {document['input_shape']}")
+        print(f"  output:     {document['output_shape']}")
+    if "layers" in document:
+        print("  layers:")
+        for layer in document["layers"]:
+            print(
+                f"    [{layer['index']}] {layer['name']:<20} "
+                f"{layer['type']:<18} params={layer['parameters']}"
+            )
+    if "operators" in document:
+        print(f"  operators:  {', '.join(document['operators'])}")
+    return 0
+
+
+def cmd_estimate(args: argparse.Namespace) -> int:
+    try:
+        document = memory_estimate(
+            args.model, bits=args.bits, alignment=args.alignment
+        )
+    except (FileNotFoundError, KeyError, ValueError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    if args.json:
+        _print_json(document)
+        return 0
+    print(f"Memory estimate for {document['source']}")
+    print(f"  precision:          {document['precision_bits']} bits")
+    print(f"  alignment:          {document['alignment_bytes']} bytes")
+    print(f"  parameters:         {document['parameters']}")
+    print(f"  MACs:               {document['macs']}")
+    print(f"  parameter bytes:    {document['parameter_bytes']}")
+    print(f"  activation peak:    {document['activation_peak_bytes']} bytes")
+    print(f"  arena high water:   {document['arena_high_water_bytes']} bytes")
+    print(f"  peak live:          {document['arena_peak_live_bytes']} bytes")
+    print(f"  note: {document['method']}")
+    return 0
+
+
+def cmd_analyze(args: argparse.Namespace) -> int:
+    try:
+        samples, unit = load_latency_file(args.path)
+        summary = latency_statistics(samples, unit=args.unit or unit)
+    except (FileNotFoundError, ValueError, KeyError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    if args.json:
+        _print_json(summary)
+        return 0
+    print(f"Latency summary ({summary['count']} samples, input in {summary['source_unit']})")
+    for key in (
+        "mean_ms",
+        "std_ms",
+        "cv",
+        "min_ms",
+        "p50_ms",
+        "p90_ms",
+        "p95_ms",
+        "p99_ms",
+        "max_ms",
+        "throughput_per_s",
+    ):
+        print(f"  {key:<18} {summary[key]:.6g}")
+    return 0
+
+
+def cmd_power(args: argparse.Namespace) -> int:
+    try:
+        document = power_report(
+            voltage_v=args.voltage,
+            active_current_ma=args.active_current,
+            sleep_current_ma=args.sleep_current,
+            active_ms=args.active_ms,
+            period_ms=args.period_ms,
+            battery_capacity_mah=args.battery_mah,
+            derating=args.derating,
+            cutoff_fraction=args.cutoff_fraction,
+        )
+    except ValueError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    if args.json:
+        _print_json(document)
+        return 0
+    print("Power and battery estimate")
+    for key in (
+        "active_power_mw",
+        "average_current_ma",
+        "active_fraction",
+        "active_energy_mj",
+        "sleep_energy_mj",
+        "cycle_energy_mj",
+        "battery_life_h",
+        "battery_life_days",
+        "inferences_per_day",
+    ):
+        print(f"  {key:<20} {document[key]:.6g}")
+    print(f"  note: {document['method']}")
+    return 0
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    summary = write_report(args.output)
+    print(f"Wrote {summary['experiments']} experiment rows")
+    print(f"  markdown: {summary['markdown']}")
+    print(f"  json:     {summary['json']}")
+    print(f"  csv:      {summary['csv']}")
+    return 0
+
+
+def cmd_catalog(args: argparse.Namespace) -> int:
+    summary = write_model_catalog(args.output)
+    print(f"Wrote {summary['models']} model entries to {summary['path']}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mica",
@@ -246,6 +396,58 @@ def build_parser() -> argparse.ArgumentParser:
 
     doctor_parser = subparsers.add_parser("doctor", help="check the local environment")
     doctor_parser.set_defaults(func=cmd_doctor)
+
+    inspect_parser = subparsers.add_parser(
+        "inspect", help="inspect a MICA .npz or ONNX model"
+    )
+    inspect_parser.add_argument("path", help="path to a model file")
+    inspect_parser.add_argument("--json", action="store_true")
+    inspect_parser.set_defaults(func=cmd_inspect)
+
+    estimate_parser = subparsers.add_parser(
+        "estimate", help="estimate parameter, activation and arena memory"
+    )
+    estimate_parser.add_argument(
+        "model", help="reference model name or path to a MICA .npz"
+    )
+    estimate_parser.add_argument("--bits", type=int, default=32, choices=[4, 8, 16, 32])
+    estimate_parser.add_argument("--alignment", type=int, default=4)
+    estimate_parser.add_argument("--json", action="store_true")
+    estimate_parser.set_defaults(func=cmd_estimate)
+
+    analyze_parser = subparsers.add_parser(
+        "analyze", help="summarise latency samples from JSON or CSV"
+    )
+    analyze_parser.add_argument("path", help="JSON or CSV with latency samples")
+    analyze_parser.add_argument("--unit", choices=["ms", "us", "ns"], default=None)
+    analyze_parser.add_argument("--json", action="store_true")
+    analyze_parser.set_defaults(func=cmd_analyze)
+
+    power_parser = subparsers.add_parser(
+        "power", help="estimate duty-cycle current and battery life"
+    )
+    power_parser.add_argument("--voltage", type=float, default=3.3)
+    power_parser.add_argument("--active-current", type=float, required=True)
+    power_parser.add_argument("--sleep-current", type=float, default=0.0)
+    power_parser.add_argument("--active-ms", type=float, required=True)
+    power_parser.add_argument("--period-ms", type=float, required=True)
+    power_parser.add_argument("--battery-mah", type=float, required=True)
+    power_parser.add_argument("--derating", type=float, default=1.0)
+    power_parser.add_argument("--cutoff-fraction", type=float, default=0.0)
+    power_parser.add_argument("--json", action="store_true")
+    power_parser.set_defaults(func=cmd_power)
+
+    report_parser = subparsers.add_parser(
+        "report", help="regenerate the experiment index and metrics CSV"
+    )
+    report_parser.add_argument("--output", type=Path, default=None)
+    report_parser.set_defaults(func=cmd_report)
+
+    catalog_parser = subparsers.add_parser(
+        "catalog", help="regenerate the shared model catalogue"
+    )
+    catalog_parser.add_argument("--output", type=Path, default=None)
+    catalog_parser.set_defaults(func=cmd_catalog)
     return parser
 
 

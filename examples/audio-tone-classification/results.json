@@ -1,0 +1,36 @@
+{
+  "example": "audio-tone-classification",
+  "generated_at_utc": "2026-12-06T14:47:22+00:00",
+  "measurement_kind": "desktop",
+  "data": "synthetic tone clips, 0.25 s at 4 kHz",
+  "classes": [
+    "low",
+    "mid",
+    "high"
+  ],
+  "clip_samples": 1000,
+  "feature_dim": 32,
+  "train_samples": 135,
+  "test_samples": 45,
+  "classifier": "nearest class centroid on standardised log band energies",
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "confusion_matrix": [
+    [
+      14,
+      0,
+      0
+    ],
+    [
+      0,
+      15,
+      0
+    ],
+    [
+      0,
+      0,
+      16
+    ]
+  ],
+  "note": "Synthetic tone bursts, not speech. The pipeline demonstrates windowing, FFT features and evaluation; it is not an audio benchmark."
+}

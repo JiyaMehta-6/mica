@@ -188,14 +188,43 @@ safety notes: [`docs/hardware-setup.md`](docs/hardware-setup.md).
 | [Glossary](docs/glossary.md) | Embedded ML terminology |
 | [References](docs/references.md) | Papers, specifications and tool documentation |
 
+## Shared tools
+
+The `mica` CLI also exposes the tools used across domains. They read committed
+artefacts and compute from explicit inputs; none of them measures a target.
+
+```bash
+# Model metadata, layers, operators and digest (.npz or ONNX)
+python -m mica inspect shared/reference-models/image-tiny-cnn.npz
+
+# Parameter, activation and arena estimates at 4/8/16/32 bits
+python -m mica estimate image-tiny-cnn --bits 8
+
+# Latency percentiles from a committed result, JSON or CSV
+python -m mica analyze 12-latency-profiling/experiments/steady-state/results/latest.json
+
+# Duty-cycle current, energy per cycle and battery life
+python -m mica power --active-current 25 --sleep-current 0.02 \
+  --active-ms 20 --period-ms 1000 --battery-mah 200 --derating 0.85
+
+# Regenerate benchmarks/reports/ and benchmarks/models/model-catalog.json
+python -m mica report
+python -m mica catalog
+```
+
+Thin scripts with the same behaviour live in [`tools/`](tools/). Runnable
+end-to-end examples live in [`examples/`](examples/): image classification with
+the reference CNN, tone classification from FFT features, and vibration anomaly
+detection. Cross-experiment indexes, the model catalogue and hardware profiles
+are in [`benchmarks/`](benchmarks/).
+
 ## Implementation status
 
-The foundation is implemented: experiment lifecycle, result schema, environment
-capture, deterministic data generators, CLI discovery, documentation standards
-and tests. Domain experiments are being added incrementally, starting with the
-seven Phase 2 domains in [`ROADMAP.md`](ROADMAP.md). The status table above is
-the source of truth; a directory with only a scope document is explicitly
-marked **Planned**.
+All twenty domains are implemented as desktop or simulated-hardware experiments
+with committed results, figures where applicable, and regression tests. The
+shared tooling, model catalogue, experiment index and three end-to-end examples
+are also in place. No domain is marked hardware validated: that requires a
+physical board and recorded provenance. See [`ROADMAP.md`](ROADMAP.md).
 
 ## Contributing
 

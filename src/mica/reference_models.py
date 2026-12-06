@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
+
 from .nn import Sequential, TinyCNN, TinyDepthwiseCNN, TinyMLP
 from .paths import SHARED_DIR
 
@@ -37,13 +39,21 @@ def load_reference_model(name: str = "image-tiny-cnn") -> tuple[Sequential, dict
     if not path.exists():
         raise FileNotFoundError(f"model file missing: {path}")
 
-    with __import__("numpy").load(path, allow_pickle=False) as data:
+    model, _, metadata = load_model_file(path)
+    return model, {**entry, **metadata}
+
+
+def load_model_file(path: str | Path) -> tuple[Sequential, dict, dict]:
+    """Load any MICA ``.npz`` model using the builder named in its header."""
+    path = Path(path)
+    with np.load(path, allow_pickle=False) as data:
+        if "__architecture__" not in data:
+            raise ValueError(f"not a MICA model file: {path}")
         architecture = json.loads(str(data["__architecture__"].item()))
     builder = architecture.get("builder")
     if builder not in _BUILDERS:
-        raise ValueError(f"unknown model builder {builder!r}")
-    model, _, metadata = Sequential.load(path, _BUILDERS[builder](seed=0).layers)
-    return model, {**entry, **metadata}
+        raise ValueError(f"unknown model builder {builder!r} in {path}")
+    return Sequential.load(path, _BUILDERS[builder](seed=0).layers)
 
 
 def model_metadata(name: str = "image-tiny-cnn") -> dict:

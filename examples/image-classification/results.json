@@ -1,0 +1,40 @@
+{
+  "example": "image-classification",
+  "generated_at_utc": "2026-12-06T14:47:11+00:00",
+  "measurement_kind": "desktop",
+  "model": "image-tiny-cnn",
+  "model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
+  "samples": 450,
+  "classes": [
+    "horizontal",
+    "vertical",
+    "diagonal"
+  ],
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "mean_confidence": 0.9999807476997375,
+  "min_confidence": 0.9991726279258728,
+  "per_class_accuracy": {
+    "horizontal": 1.0,
+    "vertical": 1.0,
+    "diagonal": 1.0
+  },
+  "confusion_matrix": [
+    [
+      150,
+      0,
+      0
+    ],
+    [
+      0,
+      150,
+      0
+    ],
+    [
+      0,
+      0,
+      150
+    ]
+  ],
+  "note": "Synthetic 8x8 patterns and a 1,299-parameter model on a desktop CPU. Not a vision benchmark or an MCU measurement."
+}

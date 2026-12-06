@@ -67,13 +67,14 @@ Priority domains, implemented as measured desktop experiments with tests.
 
 | Tool | Status |
 |---|---|
-| MICA CLI (`list`, `info`, `run`, `doctor`) | Implemented (foundation subset) |
-| Model inspector (ONNX/TFLite) | Planned |
-| Memory estimator | Planned |
-| Latency analyzer | Planned |
-| Power analyzer | Planned |
+| MICA CLI (`list`, `info`, `run`, `doctor`, `inspect`, `estimate`, `analyze`, `power`, `report`, `catalog`) | Implemented |
+| Model inspector (MICA `.npz` and ONNX) | Implemented |
+| Memory estimator | Implemented |
+| Latency analyzer | Implemented |
+| Power analyzer | Implemented |
+| Report generator and model catalogue | Implemented |
+| End-to-end examples (image, audio, sensor) | Implemented |
 | Serial log parser | Planned |
-| Report generator | Planned |
 | Benchmark aggregation and `mica benchmark` | Planned |
 
 ## Phase 6 — Validation
