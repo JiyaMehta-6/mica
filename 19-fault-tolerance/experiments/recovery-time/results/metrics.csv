@@ -1,0 +1,15 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,trials,400,trials,neutral
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,jitter_sigma,0.12,lognormal sigma,neutral
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,inference_period_ms,20.0,ms,neutral
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,model_sizes,4,settings,neutral
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,strategies,4,settings,neutral
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,cold_0p1mb_p50_ms,52.264955236191895,ms,lower
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,cold_16mb_p50_ms,1036.790252769456,ms,lower
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,cold_16mb_p99_ms,1311.7785780495049,ms,lower
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,cached_p50_ms,12.069022208761757,ms,lower
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,standby_p50_ms,8.575096303326198,ms,lower
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,cold_speedup_over_cached_16mb,85.90507456492843,factor,higher
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,cold_verify_overhead_16mb_ms,192.62127804682666,ms,lower
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,lost_slots_cold_16mb_mean,51.8925,inferences,lower
+20261206T143511Z-8ec52a8a,2026-12-06T14:35:11+00:00,19-fault-tolerance,recovery-time,simulated-hardware,2026,lost_slots_cached_mean,0.0,inferences,lower

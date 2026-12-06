@@ -1,0 +1,20 @@
+{
+  "seed": 2026,
+  "trials": 400,
+  "jitter_sigma": 0.12,
+  "inference_period_ms": 20.0,
+  "model_sizes_mb": [0.1, 1.0, 4.0, 16.0],
+  "strategies": ["cold", "cold_no_verify", "cached", "standby"],
+  "stages_ms": {
+    "boot_rom_ms": 4.0,
+    "bootloader_ms": 12.0,
+    "firmware_init_ms": 22.0,
+    "flash_read_mbps": 20.0,
+    "checksum_mbps": 80.0,
+    "warmup_ms": 8.0,
+    "task_restart_ms": 2.0,
+    "buffer_init_ms": 3.0,
+    "cached_warmup_ms": 7.0,
+    "standby_switch_ms": 1.5
+  }
+}

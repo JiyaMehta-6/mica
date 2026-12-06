@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T143508Z-358ddb04",
+  "timestamp_utc": "2026-12-06T14:35:08+00:00",
+  "experiment": {
+    "domain": "19-fault-tolerance",
+    "name": "watchdog-model",
+    "title": "Watchdog timeout versus false resets and detection latency",
+    "description": "Sweep watchdog timeouts against healthy lognormal heartbeat gaps and a simulated stopped heartbeat; show the false-reset/detection trade-off.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "gaps": 50000,
+    "kick_median_ms": 10.0,
+    "jitter_sigma": 0.35,
+    "timeouts_ms": [
+      6.0,
+      8.0,
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      20.0,
+      25.0,
+      30.0,
+      40.0,
+      50.0
+    ],
+    "detection_trials": 2000
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-06T14:35:08+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "gaps": {
+      "value": 50000,
+      "unit": "gaps",
+      "direction": "neutral"
+    },
+    "kick_median_ms": {
+      "value": 10.0,
+      "unit": "ms",
+      "direction": "neutral"
+    },
+    "jitter_sigma": {
+      "value": 0.35,
+      "unit": "lognormal sigma",
+      "direction": "neutral"
+    },
+    "timeout_settings": {
+      "value": 11,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "mean_gap_ms": {
+      "value": 10.627145337532852,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "p99_gap_ms": {
+      "value": 22.612249689387415,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "longest_gap_ms": {
+      "value": 40.743197175411886,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "timeout_for_1_per_1000": {
+      "value": 30.0,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "timeout_for_1_per_10000": {
+      "value": 40.0,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "detection_latency_at_1_per_1000_ms": {
+      "value": 14.757825389245603,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "false_resets_at_10ms": {
+      "value": 500.1,
+      "unit": "per 1000",
+      "direction": "lower"
+    },
+    "false_resets_at_20ms": {
+      "value": 23.5,
+      "unit": "per 1000",
+      "direction": "lower"
+    },
+    "detection_latency_at_10ms_ms": {
+      "value": 4.985420663112679,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "detection_latency_at_20ms_ms": {
+      "value": 10.025223614420467,
+      "unit": "ms",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "watchdog",
+      "timeout_ms": 6.0,
+      "gaps": 50000,
+      "misses": 46413,
+      "false_reset_rate": 0.92826,
+      "false_resets_per_1000": 928.26,
+      "mean_gap_ms": 10.627145337532852,
+      "p99_gap_ms": 22.612249689387415,
+      "longest_gap_ms": 40.743197175411886,
+      "detection_latency_mean_ms": 2.9661214551104025,
+      "detection_latency_p95_ms": 5.672854450521978,
+      "detection_latency_max_ms": 5.999768205250825
+    },
+    {
+      "kind": "watchdog",
+      "timeout_ms": 8.0,
+      "gaps": 50000,
+      "misses": 36886,
+      "false_reset_rate": 0.73772,
+      "false_resets_per_1000": 737.72,
+      "mean_gap_ms": 10.627145337532852,
+      "p99_gap_ms": 22.612249689387415,
+      "longest_gap_ms": 40.743197175411886,
+      "detection_latency_mean_ms": 4.029249293947966,
+      "detection_latency_p95_ms": 7.613651317651987,
+      "detection_latency_max_ms": 7.982838238093551
+    },
+    {
+      "kind": "watchdog",
+      "timeout_ms": 10.0,
+      "gaps": 50000,
+      "misses": 25005,
+      "false_reset_rate": 0.5001,
+      "false_resets_per_1000": 500.1,
+      "mean_gap_ms": 10.627145337532852,
+      "p99_gap_ms": 22.612249689387415,
+      "longest_gap_ms": 40.743197175411886,
+      "detection_latency_mean_ms": 4.985420663112679,
+      "detection_latency_p95_ms": 9.397751042398184,
+      "detection_latency_max_ms": 9.998916564234785
+    },
+    {
+      "kind": "watchdog",
+      "timeout_ms": 12.0,
+      "gaps": 50000,
+      "misses": 15100,
+      "false_reset_rate": 0.302,
+      "false_resets_per_1000": 302.0,
+      "mean_gap_ms": 10.627145337532852,
+      "p99_gap_ms": 22.612249689387415,
+      "longest_gap_ms": 40.743197175411886,
+      "detection_latency_mean_ms": 5.971026620755128,
+      "detection_latency_p95_ms": 11.403741255308478,
+      "detection_latency_max_ms": 11.998352815343699
+    },
+    {
+      "kind": "watchdog",
+      "timeout_ms": 14.0,
+      "gaps": 50000,
+      "misses": 8376,
+      "false_reset_rate": 0.16752,
+      "false_resets_per_1000": 167.52,
+      "mean_gap_ms": 10.627145337532852,
+      "p99_gap_ms": 22.612249689387415,
+      "longest_gap_ms": 40.743197175411886,
+      "detection_latency_mean_ms": 6.968123744896529,
+      "detection_latency_p95_ms": 13.246234265926722,
+      "detection_latency_max_ms": 13.992702275122898
+    },
+    {
+      "kind": "watchdog",
+      "timeout_ms": 16.0,
+      "gaps": 50000,
+      "misses": 4441,
+      "false_reset_rate": 0.08882,
+      "false_resets_per_1000": 88.82,
+      "mean_gap_ms": 10.627145337532852,
+      "p99_gap_ms": 22.612249689387415,
+      "longest_gap_ms": 40.743197175411886,
+      "detection_latency_mean_ms": 8.1352768326595,
+      "detection_latency_p95_ms": 15.050056135687516,
+      "detection_latency_max_ms": 15.995613390061534
+    },
+    {
+      "kind": "watchdog",
+      "timeout_ms": 20.0,
+      "gaps": 50000,
+      "misses": 1175,
+      "false_reset_rate": 0.0235,
+      "false_resets_per_1000": 23.5,
+      "mean_gap_ms": 10.627145337532852,
+      "p99_gap_ms": 22.612249689387415,
+      "longest_gap_ms": 40.743197175411886,
+      "detection_latency_mean_ms": 10.025223614420467,
+      "detection_latency_p95_ms": 19.067870533045276,
+      "detection_latency_max_ms": 19.99912419192578
+    },
+    {
+      "kind": "watchdog",
+      "timeout_ms": 25.0,
+      "gaps": 50000,
+      "misses": 216,
+      "false_reset_rate": 0.00432,
+      "false_resets_per_1000": 4.32,
+      "mean_gap_ms": 10.627145337532852,
+      "p99_gap_ms": 22.612249689387415,
+      "longest_gap_ms": 40.743197175411886,
+      "detection_latency_mean_ms": 12.500337152661436,
+      "detection_latency_p95_ms": 23.726960235706912,
+      "detection_latency_max_ms": 24.99049038381066
+    },
+    {
+      "kind": "watchdog",
+      "timeout_ms": 30.0,
+      "gaps": 50000,
+      "misses": 41,
+      "false_reset_rate": 0.00082,
+      "false_resets_per_1000": 0.82,
+      "mean_gap_ms": 10.627145337532852,
+      "p99_gap_ms": 22.612249689387415,
+      "longest_gap_ms": 40.743197175411886,
+      "detection_latency_mean_ms": 14.757825389245603,
+      "detection_latency_p95_ms": 28.207972572583568,
+      "detection_latency_max_ms": 29.978161971202187
+    },
+    {
+      "kind": "watchdog",
+      "timeout_ms": 40.0,
+      "gaps": 50000,
+      "misses": 1,
+      "false_reset_rate": 2e-05,
+      "false_resets_per_1000": 0.02,
+      "mean_gap_ms": 10.627145337532852,
+      "p99_gap_ms": 22.612249689387415,
+      "longest_gap_ms": 40.743197175411886,
+      "detection_latency_mean_ms": 20.429552003907787,
+      "detection_latency_p95_ms": 37.9760190146379,
+      "detection_latency_max_ms": 39.95487929189487
+    },
+    {
+      "kind": "watchdog",
+      "timeout_ms": 50.0,
+      "gaps": 50000,
+      "misses": 0,
+      "false_reset_rate": 0.0,
+      "false_resets_per_1000": 0.0,
+      "mean_gap_ms": 10.627145337532852,
+      "p99_gap_ms": 22.612249689387415,
+      "longest_gap_ms": 40.743197175411886,
+      "detection_latency_mean_ms": 25.291904209044347,
+      "detection_latency_p95_ms": 47.448342277047765,
+      "detection_latency_max_ms": 49.98649902795334
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/19-fault-tolerance/experiments/watchdog-model/results/figures/false-resets-vs-timeout.png",
+    "D:/projects/2026/mica/19-fault-tolerance/experiments/watchdog-model/results/figures/detection-latency-vs-timeout.png"
+  ],
+  "notes": [
+    "Heartbeat gaps are lognormal with median 10 ms and sigma 0.35; 50,000 gaps are generated once from seed 2026.",
+    "A false reset is any healthy gap longer than the timeout. This models a watchdog kicked by a periodic task, not one kicked after each inference.",
+    "Detection latency is timeout \u2212 phase, where the phase (time since the last kick) is uniform over [0, timeout]. A fault is assumed to stop kicks immediately.",
+    "The model ignores the case where the watchdog has already false-fired before the fault arrives; that is captured separately by the false-reset curve.",
+    "The two effects pull in opposite directions: a longer timeout reduces false resets but increases the worst-case detection latency.",
+    "The timeout for 1 reset per 1000 gaps is chosen from the tested grid, so the true optimum may lie between grid points.",
+    "No watchdog window, separate clock source, reset cause register, or brown-out detector is modelled.",
+    "No real scheduler, interrupt latency or flash wait state is measured; the gaps are synthetic.",
+    "This is a simulated-hardware study."
+  ]
+}

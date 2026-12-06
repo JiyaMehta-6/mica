@@ -1,0 +1,16 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "n_per_class": 60,
+  "data_noise": 0.15,
+  "evaluation_seed": 99,
+  "trials": 80,
+  "fault_types": [
+    "input_nan",
+    "input_stuck",
+    "input_bit_flip",
+    "activation_bit_flip",
+    "parameter_bit_flip_unchecked",
+    "parameter_bit_flip_checked"
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T143510Z-8c130328",
+  "timestamp_utc": "2026-12-06T14:35:10+00:00",
+  "experiment": {
+    "domain": "19-fault-tolerance",
+    "name": "fault-injection",
+    "title": "Silent corruption under input, activation and parameter faults",
+    "description": "Inject NaN, stuck pixels, float32 bit flips and parameter bit flips into the reference CNN; compare prediction changes with what simple non-finite and checksum checks detect.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "model": "image-tiny-cnn",
+    "n_per_class": 60,
+    "data_noise": 0.15,
+    "evaluation_seed": 99,
+    "trials": 80,
+    "fault_types": [
+      "input_nan",
+      "input_stuck",
+      "input_bit_flip",
+      "activation_bit_flip",
+      "parameter_bit_flip_unchecked",
+      "parameter_bit_flip_checked"
+    ]
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-06T14:35:10+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "model": {
+      "value": "image-tiny-cnn",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "samples": {
+      "value": 180,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "trials": {
+      "value": 80,
+      "unit": "trials",
+      "direction": "neutral"
+    },
+    "fault_types": {
+      "value": 6,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "clean_accuracy": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "input_nan_prediction_changed_rate": {
+      "value": 0.6666666666666667,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "input_nan_detected_rate": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "input_nan_silent_rate": {
+      "value": 0.0,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "input_stuck_prediction_changed_rate": {
+      "value": 6.944444444444444e-05,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "input_stuck_detected_rate": {
+      "value": 0.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "input_stuck_silent_rate": {
+      "value": 6.944444444444444e-05,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "input_bit_flip_prediction_changed_rate": {
+      "value": 0.014027777777777778,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "input_bit_flip_detected_rate": {
+      "value": 0.9,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "input_bit_flip_silent_rate": {
+      "value": 0.00041666666666666664,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "activation_bit_flip_prediction_changed_rate": {
+      "value": 0.019652777777777776,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "activation_bit_flip_detected_rate": {
+      "value": 0.4625,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "activation_bit_flip_silent_rate": {
+      "value": 0.009652777777777777,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "parameter_bit_flip_unchecked_prediction_changed_rate": {
+      "value": 0.020555555555555556,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "parameter_bit_flip_unchecked_detected_rate": {
+      "value": 0.0125,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "parameter_bit_flip_unchecked_silent_rate": {
+      "value": 0.012222222222222221,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "parameter_bit_flip_checked_prediction_changed_rate": {
+      "value": 0.020555555555555556,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "parameter_bit_flip_checked_detected_rate": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "parameter_bit_flip_checked_silent_rate": {
+      "value": 0.0,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "checksum_silent_reduction": {
+      "value": 0.012222222222222221,
+      "unit": "fraction",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "fault",
+      "fault_type": "input_nan",
+      "trials": 80,
+      "samples_per_trial": 180,
+      "prediction_changed_rate": 0.6666666666666667,
+      "non_finite_rate": 1.0,
+      "detected_rate": 1.0,
+      "silent_corruption_rate": 0.0
+    },
+    {
+      "kind": "fault",
+      "fault_type": "input_stuck",
+      "trials": 80,
+      "samples_per_trial": 180,
+      "prediction_changed_rate": 6.944444444444444e-05,
+      "non_finite_rate": 0.0,
+      "detected_rate": 0.0,
+      "silent_corruption_rate": 6.944444444444444e-05
+    },
+    {
+      "kind": "fault",
+      "fault_type": "input_bit_flip",
+      "trials": 80,
+      "samples_per_trial": 180,
+      "prediction_changed_rate": 0.014027777777777778,
+      "non_finite_rate": 0.9,
+      "detected_rate": 0.9,
+      "silent_corruption_rate": 0.00041666666666666664
+    },
+    {
+      "kind": "fault",
+      "fault_type": "activation_bit_flip",
+      "trials": 80,
+      "samples_per_trial": 180,
+      "prediction_changed_rate": 0.019652777777777776,
+      "non_finite_rate": 0.4625,
+      "detected_rate": 0.4625,
+      "silent_corruption_rate": 0.009652777777777777
+    },
+    {
+      "kind": "fault",
+      "fault_type": "parameter_bit_flip_unchecked",
+      "trials": 80,
+      "samples_per_trial": 180,
+      "prediction_changed_rate": 0.020555555555555556,
+      "non_finite_rate": 0.0125,
+      "detected_rate": 0.0125,
+      "silent_corruption_rate": 0.012222222222222221
+    },
+    {
+      "kind": "fault",
+      "fault_type": "parameter_bit_flip_checked",
+      "trials": 80,
+      "samples_per_trial": 180,
+      "prediction_changed_rate": 0.020555555555555556,
+      "non_finite_rate": 0.0125,
+      "detected_rate": 1.0,
+      "silent_corruption_rate": 0.0
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/19-fault-tolerance/experiments/fault-injection/results/figures/fault-outcomes.png"
+  ],
+  "notes": [
+    "The model is the committed image-tiny-cnn evaluated on 180 freshly generated synthetic images from seed 99.",
+    "Each fault is injected once per trial: one random element per sample for input faults, one random bit per sample in one randomly chosen layer for activation faults, and one random parameter bit for model faults.",
+    "Input NaN is always detected by the non-finite check; stuck pixels are finite and within [0, 1], so they pass every check used here.",
+    "A float32 bit flip can hit a sign, exponent or mantissa bit; mantissa flips are often harmless, exponent flips can create NaN or Inf, and sign flips can change a pixel drastically.",
+    "The parameter checksum is a CRC-32 over all float32 parameters. With the check enabled any changed parameter is detected; without it only non-finite outputs are caught.",
+    "The checked and unchecked parameter rows use the same injected faults per trial, so the difference is the checksum alone.",
+    "Detection is batch-level: a single non-finite input or output marks the whole trial detected. Silent corruption is counted per sample and averaged over trials.",
+    "A prediction change is not always a wrong prediction; some faults change the argmax between two wrong or between two correct classes. The clean accuracy is 100% on this easy task, so any change is an error here.",
+    "No radiation, voltage glitch, memory-cell stuck-at fault, bus error or permanent fault is modelled.",
+    "This is a desktop software experiment."
+  ]
+}

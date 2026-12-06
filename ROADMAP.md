@@ -60,7 +60,7 @@ Priority domains, implemented as measured desktop experiments with tests.
 | 14 Thermal & Frequency Characterization | Implemented (simulated hardware) |
 | 15 Numerical Correctness & Model Parity | Implemented (desktop) |
 | 17 Robustness & Distribution Shift | Implemented (desktop) |
-| 19 Fault Tolerance & Recovery | Planned |
+| 19 Fault Tolerance & Recovery | Implemented (simulated hardware + desktop) |
 | 20 Deployment, Portability & Security | Planned |
 
 ## Phase 5 — Shared tooling

@@ -192,6 +192,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Fault Tolerance & Recovery",
         "Watchdogs, fault injection, reset/brownout handling, inference "
         "timeouts, safe states and recovery-time measurement.",
+        status="implemented",
     ),
     Domain(
         "20",

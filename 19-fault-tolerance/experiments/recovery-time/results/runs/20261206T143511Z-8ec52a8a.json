@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T143511Z-8ec52a8a",
+  "timestamp_utc": "2026-12-06T14:35:11+00:00",
+  "experiment": {
+    "domain": "19-fault-tolerance",
+    "name": "recovery-time",
+    "title": "Recovery time after a fault by strategy and model size",
+    "description": "Model cold boot, cold boot without checksum verification, task restart and warm standby; report recovery percentiles and missed inference slots.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "trials": 400,
+    "jitter_sigma": 0.12,
+    "inference_period_ms": 20.0,
+    "model_sizes_mb": [
+      0.1,
+      1.0,
+      4.0,
+      16.0
+    ],
+    "strategies": [
+      "cold",
+      "cold_no_verify",
+      "cached",
+      "standby"
+    ],
+    "stages_ms": {
+      "boot_rom_ms": 4.0,
+      "bootloader_ms": 12.0,
+      "firmware_init_ms": 22.0,
+      "flash_read_mbps": 20.0,
+      "checksum_mbps": 80.0,
+      "warmup_ms": 8.0,
+      "task_restart_ms": 2.0,
+      "buffer_init_ms": 3.0,
+      "cached_warmup_ms": 7.0,
+      "standby_switch_ms": 1.5
+    }
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-06T14:35:11+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "trials": {
+      "value": 400,
+      "unit": "trials",
+      "direction": "neutral"
+    },
+    "jitter_sigma": {
+      "value": 0.12,
+      "unit": "lognormal sigma",
+      "direction": "neutral"
+    },
+    "inference_period_ms": {
+      "value": 20.0,
+      "unit": "ms",
+      "direction": "neutral"
+    },
+    "model_sizes": {
+      "value": 4,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "strategies": {
+      "value": 4,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "cold_0p1mb_p50_ms": {
+      "value": 52.264955236191895,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "cold_16mb_p50_ms": {
+      "value": 1036.790252769456,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "cold_16mb_p99_ms": {
+      "value": 1311.7785780495049,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "cached_p50_ms": {
+      "value": 12.069022208761757,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "standby_p50_ms": {
+      "value": 8.575096303326198,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "cold_speedup_over_cached_16mb": {
+      "value": 85.90507456492843,
+      "unit": "factor",
+      "direction": "higher"
+    },
+    "cold_verify_overhead_16mb_ms": {
+      "value": 192.62127804682666,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "lost_slots_cold_16mb_mean": {
+      "value": 51.8925,
+      "unit": "inferences",
+      "direction": "lower"
+    },
+    "lost_slots_cached_mean": {
+      "value": 0.0,
+      "unit": "inferences",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "recovery",
+      "strategy": "cold",
+      "model_size_mb": 0.1,
+      "samples": 400,
+      "mean_ms": 52.609889270869964,
+      "p50_ms": 52.264955236191895,
+      "p95_ms": 58.34565633543883,
+      "p99_ms": 60.18008293751597,
+      "max_ms": 65.35810260368186,
+      "lost_slots_mean": 2.015,
+      "lost_slots_p99": 3
+    },
+    {
+      "kind": "recovery",
+      "strategy": "cold_no_verify",
+      "model_size_mb": 0.1,
+      "samples": 400,
+      "mean_ms": 51.30931274899754,
+      "p50_ms": 51.037397597973865,
+      "p95_ms": 58.09753327058524,
+      "p99_ms": 60.06660739068067,
+      "max_ms": 64.51820397534502,
+      "lost_slots_mean": 2.0125,
+      "lost_slots_p99": 3
+    },
+    {
+      "kind": "recovery",
+      "strategy": "cached",
+      "model_size_mb": 0.1,
+      "samples": 400,
+      "mean_ms": 12.120218492202921,
+      "p50_ms": 12.043805416677138,
+      "p95_ms": 13.750607218621022,
+      "p99_ms": 14.417483530335117,
+      "max_ms": 14.813104169335812,
+      "lost_slots_mean": 0.0,
+      "lost_slots_p99": 0
+    },
+    {
+      "kind": "recovery",
+      "strategy": "standby",
+      "model_size_mb": 0.1,
+      "samples": 400,
+      "mean_ms": 8.580726388893783,
+      "p50_ms": 8.554225864619829,
+      "p95_ms": 10.075225816340234,
+      "p99_ms": 10.58579201065624,
+      "max_ms": 11.323559880618069,
+      "lost_slots_mean": 0.0,
+      "lost_slots_p99": 0
+    },
+    {
+      "kind": "recovery",
+      "strategy": "cold",
+      "model_size_mb": 1.0,
+      "samples": 400,
+      "mean_ms": 109.57577447357009,
+      "p50_ms": 109.15844951153572,
+      "p95_ms": 121.09096334921493,
+      "p99_ms": 126.52172846225685,
+      "max_ms": 137.414869633804,
+      "lost_slots_mean": 4.9825,
+      "lost_slots_p99": 6
+    },
+    {
+      "kind": "recovery",
+      "strategy": "cold_no_verify",
+      "model_size_mb": 1.0,
+      "samples": 400,
+      "mean_ms": 96.6896234375415,
+      "p50_ms": 96.39191654374986,
+      "p95_ms": 107.88579162419063,
+      "p99_ms": 113.79745115336571,
+      "max_ms": 116.9925624231698,
+      "lost_slots_mean": 4.3125,
+      "lost_slots_p99": 5
+    },
+    {
+      "kind": "recovery",
+      "strategy": "cached",
+      "model_size_mb": 1.0,
+      "samples": 400,
+      "mean_ms": 12.031744229757813,
+      "p50_ms": 12.011481774176398,
+      "p95_ms": 13.493368160210194,
+      "p99_ms": 14.422782164615201,
+      "max_ms": 15.126724818399104,
+      "lost_slots_mean": 0.0,
+      "lost_slots_p99": 0
+    },
+    {
+      "kind": "recovery",
+      "strategy": "standby",
+      "model_size_mb": 1.0,
+      "samples": 400,
+      "mean_ms": 8.553936766317872,
+      "p50_ms": 8.500295338530812,
+      "p95_ms": 10.034843871686327,
+      "p99_ms": 10.769268266449624,
+      "max_ms": 11.371796845267843,
+      "lost_slots_mean": 0.0,
+      "lost_slots_p99": 0
+    },
+    {
+      "kind": "recovery",
+      "strategy": "cold",
+      "model_size_mb": 4.0,
+      "samples": 400,
+      "mean_ms": 297.272767371721,
+      "p50_ms": 295.38977914317076,
+      "p95_ms": 343.5871309638732,
+      "p99_ms": 363.1241071344119,
+      "max_ms": 383.404211449438,
+      "lost_slots_mean": 14.3625,
+      "lost_slots_p99": 18
+    },
+    {
+      "kind": "recovery",
+      "strategy": "cold_no_verify",
+      "model_size_mb": 4.0,
+      "samples": 400,
+      "mean_ms": 249.90241083655243,
+      "p50_ms": 248.40174301187184,
+      "p95_ms": 296.5076601520915,
+      "p99_ms": 319.79693653459447,
+      "max_ms": 338.6400998030857,
+      "lost_slots_mean": 11.9775,
+      "lost_slots_p99": 15
+    },
+    {
+      "kind": "recovery",
+      "strategy": "cached",
+      "model_size_mb": 4.0,
+      "samples": 400,
+      "mean_ms": 12.132278462811975,
+      "p50_ms": 12.103125125019085,
+      "p95_ms": 13.819294981481516,
+      "p99_ms": 14.612780719096406,
+      "max_ms": 15.104102281214018,
+      "lost_slots_mean": 0.0,
+      "lost_slots_p99": 0
+    },
+    {
+      "kind": "recovery",
+      "strategy": "standby",
+      "model_size_mb": 4.0,
+      "samples": 400,
+      "mean_ms": 8.570160631302866,
+      "p50_ms": 8.50131828727706,
+      "p95_ms": 9.984621585062518,
+      "p99_ms": 10.499660903345873,
+      "max_ms": 11.041860664250766,
+      "lost_slots_mean": 0.0,
+      "lost_slots_p99": 0
+    },
+    {
+      "kind": "recovery",
+      "strategy": "cold",
+      "model_size_mb": 16.0,
+      "samples": 400,
+      "mean_ms": 1047.6357785117038,
+      "p50_ms": 1036.790252769456,
+      "p95_ms": 1236.7268489709238,
+      "p99_ms": 1311.7785780495049,
+      "max_ms": 1491.393122066528,
+      "lost_slots_mean": 51.8925,
+      "lost_slots_p99": 65
+    },
+    {
+      "kind": "recovery",
+      "strategy": "cold_no_verify",
+      "model_size_mb": 16.0,
+      "samples": 400,
+      "mean_ms": 855.0145004648772,
+      "p50_ms": 846.9102066509802,
+      "p95_ms": 1017.9857551960076,
+      "p99_ms": 1120.492191996444,
+      "max_ms": 1137.5108224149715,
+      "lost_slots_mean": 42.235,
+      "lost_slots_p99": 56
+    },
+    {
+      "kind": "recovery",
+      "strategy": "cached",
+      "model_size_mb": 16.0,
+      "samples": 400,
+      "mean_ms": 12.11078607476303,
+      "p50_ms": 12.069022208761757,
+      "p95_ms": 13.859308719077621,
+      "p99_ms": 14.596736536399854,
+      "max_ms": 15.657056921936675,
+      "lost_slots_mean": 0.0,
+      "lost_slots_p99": 0
+    },
+    {
+      "kind": "recovery",
+      "strategy": "standby",
+      "model_size_mb": 16.0,
+      "samples": 400,
+      "mean_ms": 8.608447279872127,
+      "p50_ms": 8.575096303326198,
+      "p95_ms": 10.075319177888392,
+      "p99_ms": 11.126310742101882,
+      "max_ms": 11.897619417849485,
+      "lost_slots_mean": 0.0,
+      "lost_slots_p99": 0
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/19-fault-tolerance/experiments/recovery-time/results/figures/cold-recovery-vs-model-size.png",
+    "D:/projects/2026/mica/19-fault-tolerance/experiments/recovery-time/results/figures/cached-recovery-vs-model-size.png"
+  ],
+  "notes": [
+    "Cold stages: 4 ms boot ROM, 12 ms bootloader, 22 ms firmware init, model load at 20 MB/s, CRC-32 verification at 80 MB/s, 8 ms warm-up.",
+    "Cached stages: 2 ms task restart, 3 ms buffer init, 7 ms warm-up; the model is assumed to remain in RAM across the fault, which is not true for a full power-on reset.",
+    "Standby stages: 1.5 ms switch and 7 ms warm-up; a second instance is assumed to be already initialised and model-resident.",
+    "Each stage gets an independent lognormal multiplier with sigma 0.12; 400 trials are used per strategy and model size.",
+    "Model load time is model_size / 20 MB/s and verification is model_size / 80 MB/s, so a 16 MB model spends 800 ms loading and 200 ms verifying.",
+    "Lost inference slots are floor(recovery_time / 20 ms); no queue carry-over or deadline phase is modelled.",
+    "Cached and standby times are independent of model size because no flash read or full reinitialisation occurs.",
+    "The cached path assumes a reset that preserves RAM. A brown-out or watchdog reset usually clears RAM, so cached recovery is only plausible for a task-level restart, not a chip reset.",
+    "No cache warming, flash read cache, wear levelling, compressed model, DMA overlap or parallel verification is modelled.",
+    "These are documented assumptions, not measurements of a real boot chain; this is a simulated-hardware study."
+  ]
+}

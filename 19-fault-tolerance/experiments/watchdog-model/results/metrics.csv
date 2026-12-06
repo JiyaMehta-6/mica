@@ -1,0 +1,15 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,gaps,50000,gaps,neutral
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,kick_median_ms,10.0,ms,neutral
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,jitter_sigma,0.35,lognormal sigma,neutral
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,timeout_settings,11,settings,neutral
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,mean_gap_ms,10.627145337532852,ms,lower
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,p99_gap_ms,22.612249689387415,ms,lower
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,longest_gap_ms,40.743197175411886,ms,lower
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,timeout_for_1_per_1000,30.0,ms,lower
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,timeout_for_1_per_10000,40.0,ms,lower
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,detection_latency_at_1_per_1000_ms,14.757825389245603,ms,lower
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,false_resets_at_10ms,500.1,per 1000,lower
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,false_resets_at_20ms,23.5,per 1000,lower
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,detection_latency_at_10ms_ms,4.985420663112679,ms,lower
+20261206T143508Z-358ddb04,2026-12-06T14:35:08+00:00,19-fault-tolerance,watchdog-model,simulated-hardware,2026,detection_latency_at_20ms_ms,10.025223614420467,ms,lower
