@@ -1,0 +1,15 @@
+{
+  "seed": 2026,
+  "voltage_v": 3.3,
+  "cycle_ms": 1000.0,
+  "states": {
+    "deep_sleep": {"current_ma": 0.005, "duration_ms": 981.8},
+    "sensor": {"current_ma": 0.9, "duration_ms": 5.0},
+    "compute": {"current_ma": 8.5, "duration_ms": 1.2},
+    "radio": {"current_ma": 18.0, "duration_ms": 12.0}
+  },
+  "battery_capacity_mah": 200.0,
+  "battery_derating": 0.85,
+  "current_scale_sweep": [0.5, 0.75, 1.0, 1.25, 1.5],
+  "duration_scale_sweep": [0.5, 0.75, 1.0, 1.25, 1.5]
+}

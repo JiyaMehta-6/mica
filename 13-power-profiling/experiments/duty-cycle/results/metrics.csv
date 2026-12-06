@@ -1,0 +1,14 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,battery_capacity_mah,200.0,mAh,neutral
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,active_ms_per_inference,18.2,ms,lower
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,energy_per_inference_mj,761.31,mJ,lower
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,periods,9,settings,neutral
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,battery_life_1s_hours,721.5344065803938,h,higher
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,battery_life_60s_hours,19223.194480304704,h,higher
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,average_current_1s_ma,0.23560899999999999,mA,lower
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,average_current_60s_ma,0.008843483333333334,mA,lower
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,duty_fraction_1s,0.0182,fraction,lower
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,life_gain_1s_to_60s,26.64210369594183,factor,higher
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,always_on_idle_life_hours,17.52577319587629,h,higher
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,latency_1s_ms,1000.0,ms,lower
+20261206T141700Z-e68f42e8,2026-12-06T14:17:00+00:00,13-power-profiling,duty-cycle,simulated-hardware,2026,latency_60s_ms,60000.0,ms,lower

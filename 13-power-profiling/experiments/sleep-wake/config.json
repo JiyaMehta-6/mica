@@ -1,0 +1,15 @@
+{
+  "seed": 2026,
+  "voltage_v": 3.3,
+  "period_ms": 1000.0,
+  "sleep_current_ma": 0.005,
+  "idle_current_ma": 1.2,
+  "wake_extra_current_ma": 3.0,
+  "wake_ms": 5.0,
+  "sensor_current_ma": 0.9,
+  "sensor_ms": 5.0,
+  "compute_current_ma": 8.5,
+  "compute_ms_sweep": [0.5, 1, 2, 5, 10, 20, 50, 100],
+  "wake_ms_sweep": [1, 2, 5, 10],
+  "wake_sweep_compute_ms": 2.0
+}

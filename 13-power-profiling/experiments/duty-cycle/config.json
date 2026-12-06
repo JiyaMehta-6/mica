@@ -1,0 +1,15 @@
+{
+  "seed": 2026,
+  "voltage_v": 3.3,
+  "battery_capacity_mah": 200.0,
+  "battery_derating": 0.85,
+  "always_on_current_ma": 1.2,
+  "sleep_current_ma": 0.005,
+  "sensor_current_ma": 0.9,
+  "sensor_ms": 5.0,
+  "compute_current_ma": 8.5,
+  "compute_ms": 1.2,
+  "radio_current_ma": 18.0,
+  "radio_ms": 12.0,
+  "periods_ms": [200, 500, 1000, 2000, 5000, 10000, 30000, 60000, 300000]
+}

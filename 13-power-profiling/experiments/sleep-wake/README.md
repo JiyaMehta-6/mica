@@ -1,0 +1,116 @@
+# Wake-Up Energy versus Compute Energy
+
+## Objective
+
+Show that waking from deep sleep is not free, and find the inference duration at
+which the wake transient stops dominating. A very short inference can spend more
+energy getting ready than computing.
+
+## Background
+
+Three strategies are compared at one inference per second:
+
+- **always idle** — the MCU stays awake at 1.2 mA and has no wake cost;
+- **deep sleep + wake** — 5 µA sleep plus a modelled wake ramp;
+- **ideal sleep** — 5 µA sleep with zero wake cost, a lower bound.
+
+The wake ramp is modelled as an extra 3.0 mA above sleep for 5 ms. That is a
+documented assumption, not a vendor number. The experiment sweeps compute
+duration with the wake time fixed, then sweeps wake time with compute fixed.
+
+## Method
+
+| Item | Value |
+|---|---|
+| Supply | 3.3 V |
+| Period | 1,000 ms, one inference |
+| Sleep current | 5 µA |
+| Idle current | 1.2 mA |
+| Wake | +3.0 mA for 5 ms |
+| Sensor | 0.9 mA for 5 ms |
+| Compute | 8.5 mA, swept 0.5–100 ms |
+| Wake sweep | 1, 2, 5, 10 ms at 2 ms compute |
+| Seed | 2026 |
+
+The break-even compute time is where wake energy equals compute energy:
+`5 ms × 3.0 mA / 8.5 mA = 1.76 ms`.
+
+## How to run
+
+```bash
+python -m mica run power-profiling --experiment sleep-wake
+```
+
+Runtime is under a second. Outputs `results/latest.json`, `results/metrics.csv`
+and two figures.
+
+## Results
+
+Measured 2026-12-06, run `20261206T141701Z-bdbaa422`, simulated hardware,
+Python 3.14.7, NumPy 2.5.5.
+
+### Compute sweep at a fixed 5 ms wake
+
+| Compute | Deep sleep + wake | Ideal sleep | Always idle | Wake share of active | Overhead vs ideal |
+|---:|---:|---:|---:|---:|---:|
+| 0.5 ms | 94.70 mJ | 45.28 mJ | 3,967 mJ | 63.2% | +109.1% |
+| 1 ms | 108.72 mJ | 59.30 mJ | 3,979 mJ | 53.6% | +83.3% |
+| 2 ms | 136.75 mJ | 87.33 mJ | 4,003 mJ | 41.1% | +56.6% |
+| 5 ms | 220.85 mJ | 171.44 mJ | 4,075 mJ | 24.2% | +28.8% |
+| 10 ms | 361.02 mJ | 311.60 mJ | 4,196 mJ | 14.4% | +15.9% |
+| 20 ms | 641.36 mJ | 591.94 mJ | 4,437 mJ | 7.9% | +8.3% |
+| 50 ms | 1,482.36 mJ | 1,432.94 mJ | 5,160 mJ | 3.4% | +3.4% |
+| 100 ms | 2,884.04 mJ | 2,834.62 mJ | 6,364 mJ | 1.7% | +1.7% |
+
+### Wake-time sweep at 2 ms compute
+
+| Wake | Wake energy | Overhead vs ideal |
+|---:|---:|---:|
+| 1 ms | 9.90 mJ | +11.3% |
+| 2 ms | 19.80 mJ | +22.6% |
+| 5 ms | 49.50 mJ | +56.6% |
+| 10 ms | 99.00 mJ | +113.2% |
+
+Observations:
+
+- **The break-even is 1.76 ms.** Below it, wake energy exceeds compute energy.
+  At 0.5 ms compute the wake ramp alone is 63% of the active energy and adds
+  109% over ideal sleep.
+- **Wake overhead fades quickly.** By 20 ms compute it is 8.3%; by 100 ms it is
+  1.7%. If the model already takes tens of milliseconds, wake tuning buys little.
+- **Deep sleep still beats staying idle everywhere tested.** At 20 ms compute it
+  uses 14.5% of the always-idle energy; at 100 ms, 45.3%. The saving shrinks
+  because a fixed sleep baseline becomes a larger share of a longer active
+  cycle, not because sleeping stops helping.
+- **A 10 ms wake can more than double the cost above ideal sleep** at 2 ms
+  compute. Wake time is a first-class energy parameter.
+- **Optimising sub-millisecond inference is pointless if wake costs 5 ms.** The
+  energy conversation should move to the power state machine, not the kernel.
+- **These are model numbers.** The 3.0 mA × 5 ms wake is an assumption; a real
+  regulator, oscillator and sensor warm-up would need measurement.
+
+## Limitations
+
+- **No measurement.** Wake current and duration are assumptions.
+- Wake is modelled as a rectangular current above sleep. Real wake has several
+  phases: regulator settle, clock start, peripheral init and sensor warm-up.
+- The always-idle comparison uses a constant 1.2 mA and no wake cost. A real
+  always-on MCU may have a different idle current and its own periodic work.
+- One period (1 s), one sensor cost and one compute current. Different
+  combinations shift the absolute numbers.
+- Battery life is not reported here; the experiment focuses on per-cycle energy
+  shares. See `duty-cycle` for life estimates.
+- No temperature, voltage droop or converter efficiency variation.
+- The ideal-sleep lower bound is not implementable; it exists to quantify the
+  wake penalty.
+
+## References
+
+1. Sinha and Chandrakasan, *Dynamic Power Management in Wireless Sensor
+   Networks*, IEEE Design & Test of Computers, 2001.
+2. Horowitz and Hill, *The Art of Electronics*, 3rd edition, Cambridge
+   University Press, 2015 (regulator and clock start-up behaviour).
+3. MICA [`src/mica/power.py`](../../../src/mica/power.py) (power-state
+   accounting).
+4. MICA [`13-power-profiling/experiments/energy-model`](../energy-model/)
+   (full-cycle state budget).

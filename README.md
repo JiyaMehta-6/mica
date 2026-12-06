@@ -39,7 +39,7 @@ an analysis of the trade-offs involved.
 | 10 | [Streaming Inference](10-streaming-inference/) | Sliding/tumbling windows, circular buffers, continuous inference | Implemented (desktop) |
 | 11 | [Sensor Fusion](11-sensor-fusion/) | Early/late fusion, complementary and Kalman filters | Implemented (desktop / simulated hardware) |
 | 12 | [Latency Profiling](12-latency-profiling/) | P50/P90/P99, cold start, throughput, layer profiles | Implemented (desktop) |
-| 13 | [Power Profiling](13-power-profiling/) | Energy per inference, sleep/wake, duty cycling, battery life | Planned |
+| 13 | [Power Profiling](13-power-profiling/) | Energy per inference, sleep/wake, duty cycling, battery life | Implemented (simulated hardware) |
 | 14 | [Thermal Characterization](14-thermal-characterization/) | Frequency scaling, throttling, sustained performance | Planned |
 | 15 | [Numerical Correctness](15-numerical-correctness/) | FP32 vs integer parity, accumulation error, saturation | Planned |
 | 16 | [Functional Testing](16-functional-testing/) | Unit/integration tests, golden datasets, regression reports | Implemented (desktop) |

@@ -1,0 +1,15 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,cycle_ms,1000.0,ms,neutral
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,voltage_v,3.3,V,neutral
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,energy_per_inference_mj,777.5097,mJ,lower
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,average_current_ma,0.23560899999999999,mA,lower
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,compute_share,0.04329206439482362,fraction,lower
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,sensor_share,0.019099440174186893,fraction,lower
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,radio_share,0.9167731283609709,fraction,lower
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,sleep_share,0.02083536707001855,fraction,lower
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,battery_capacity_mah,200.0,mAh,neutral
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,battery_life_hours,721.5344065803938,h,higher
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,battery_life_without_radio_hours,8643.042350907519,h,higher
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,compute_current_plus_50pct_delta,0.021646032197411902,fraction,lower
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,compute_duration_plus_50pct_delta,0.021646032197411902,fraction,lower
+20261206T141659Z-bd47fe0b,2026-12-06T14:16:59+00:00,13-power-profiling,energy-model,simulated-hardware,2026,settings,10,settings,neutral

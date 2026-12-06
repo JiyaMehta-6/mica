@@ -56,7 +56,7 @@ Priority domains, implemented as measured desktop experiments with tests.
 | 09 Sensor Acquisition & Calibration | Implemented (simulated hardware) |
 | 10 Streaming Inference | Implemented (desktop) |
 | 11 Sensor Fusion | Implemented (desktop / simulated hardware) |
-| 13 Power & Energy Profiling | Planned |
+| 13 Power & Energy Profiling | Implemented (simulated hardware) |
 | 14 Thermal & Frequency Characterization | Planned |
 | 15 Numerical Correctness & Model Parity | Planned |
 | 17 Robustness & Distribution Shift | Planned |

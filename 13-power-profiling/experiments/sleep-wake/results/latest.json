@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T141701Z-bdbaa422",
+  "timestamp_utc": "2026-12-06T14:17:01+00:00",
+  "experiment": {
+    "domain": "13-power-profiling",
+    "name": "sleep-wake",
+    "title": "Wake-up energy versus compute energy",
+    "description": "Compare always-idle, deep-sleep-with-wake and ideal-sleep strategies; find where wake overhead dominates a short inference.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "voltage_v": 3.3,
+    "period_ms": 1000.0,
+    "sleep_current_ma": 0.005,
+    "idle_current_ma": 1.2,
+    "wake_extra_current_ma": 3.0,
+    "wake_ms": 5.0,
+    "sensor_current_ma": 0.9,
+    "sensor_ms": 5.0,
+    "compute_current_ma": 8.5,
+    "compute_ms_sweep": [
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0,
+      20.0,
+      50.0,
+      100.0
+    ],
+    "wake_ms_sweep": [
+      1.0,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "wake_sweep_compute_ms": 2.0,
+    "default_wake_ms": 5.0
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-06T14:17:01+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "period_ms": {
+      "value": 1000.0,
+      "unit": "ms",
+      "direction": "neutral"
+    },
+    "compute_settings": {
+      "value": 8,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "wake_settings": {
+      "value": 4,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "break_even_compute_ms": {
+      "value": 1.7647058823529411,
+      "unit": "ms",
+      "direction": "lower"
+    },
+    "wake_share_at_1ms": {
+      "value": 0.5357142857142857,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "wake_share_at_20ms": {
+      "value": 0.07915567282321899,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "wake_overhead_at_1ms": {
+      "value": 0.833333333333333,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "wake_overhead_at_20ms": {
+      "value": 0.08348432055749133,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "deep_vs_always_at_1ms": {
+      "value": -0.9726778901973794,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "deep_vs_always_at_20ms": {
+      "value": -0.8554481219784307,
+      "unit": "fraction",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "compute_sweep",
+      "compute_ms": 0.5,
+      "wake_ms": 5.0,
+      "deep_sleep_mj": 94.70174999999999,
+      "ideal_sleep_mj": 45.28425,
+      "always_idle_mj": 3967.0949999999993,
+      "wake_energy_mj": 49.49999999999999,
+      "compute_energy_mj": 14.024999999999999,
+      "wake_share_of_active": 0.6315789473684209,
+      "deep_vs_always_fraction": -0.9761281869982947,
+      "wake_overhead_fraction": 1.0912734560029147
+    },
+    {
+      "kind": "compute_sweep",
+      "compute_ms": 1.0,
+      "wake_ms": 5.0,
+      "deep_sleep_mj": 108.71849999999998,
+      "ideal_sleep_mj": 59.300999999999995,
+      "always_idle_mj": 3979.1399999999994,
+      "wake_energy_mj": 49.49999999999999,
+      "compute_energy_mj": 28.049999999999997,
+      "wake_share_of_active": 0.5357142857142857,
+      "deep_vs_always_fraction": -0.9726778901973794,
+      "wake_overhead_fraction": 0.833333333333333
+    },
+    {
+      "kind": "compute_sweep",
+      "compute_ms": 2.0,
+      "wake_ms": 5.0,
+      "deep_sleep_mj": 136.75199999999998,
+      "ideal_sleep_mj": 87.33449999999999,
+      "always_idle_mj": 4003.2299999999996,
+      "wake_energy_mj": 49.49999999999999,
+      "compute_energy_mj": 56.099999999999994,
+      "wake_share_of_active": 0.410958904109589,
+      "deep_vs_always_fraction": -0.9658395845354876,
+      "wake_overhead_fraction": 0.5658416776875117
+    },
+    {
+      "kind": "compute_sweep",
+      "compute_ms": 5.0,
+      "wake_ms": 5.0,
+      "deep_sleep_mj": 220.8525,
+      "ideal_sleep_mj": 171.435,
+      "always_idle_mj": 4075.4999999999995,
+      "wake_energy_mj": 49.49999999999999,
+      "compute_energy_mj": 140.25,
+      "wake_share_of_active": 0.24193548387096772,
+      "deep_vs_always_fraction": -0.9458097165991903,
+      "wake_overhead_fraction": 0.2882579403272376
+    },
+    {
+      "kind": "compute_sweep",
+      "compute_ms": 10.0,
+      "wake_ms": 5.0,
+      "deep_sleep_mj": 361.02,
+      "ideal_sleep_mj": 311.6025,
+      "always_idle_mj": 4195.949999999999,
+      "wake_energy_mj": 49.49999999999999,
+      "compute_energy_mj": 280.5,
+      "wake_share_of_active": 0.1435406698564593,
+      "deep_vs_always_fraction": -0.9139598898938261,
+      "wake_overhead_fraction": 0.15859147471538249
+    },
+    {
+      "kind": "compute_sweep",
+      "compute_ms": 20.0,
+      "wake_ms": 5.0,
+      "deep_sleep_mj": 641.355,
+      "ideal_sleep_mj": 591.9375,
+      "always_idle_mj": 4436.849999999999,
+      "wake_energy_mj": 49.49999999999999,
+      "compute_energy_mj": 561.0,
+      "wake_share_of_active": 0.07915567282321899,
+      "deep_vs_always_fraction": -0.8554481219784307,
+      "wake_overhead_fraction": 0.08348432055749133
+    },
+    {
+      "kind": "compute_sweep",
+      "compute_ms": 50.0,
+      "wake_ms": 5.0,
+      "deep_sleep_mj": 1482.3599999999997,
+      "ideal_sleep_mj": 1432.9424999999999,
+      "always_idle_mj": 5159.549999999999,
+      "wake_energy_mj": 49.49999999999999,
+      "compute_energy_mj": 1402.4999999999998,
+      "wake_share_of_active": 0.03374578177727784,
+      "deep_vs_always_fraction": -0.7126958746402303,
+      "wake_overhead_fraction": 0.034486729230237545
+    },
+    {
+      "kind": "compute_sweep",
+      "compute_ms": 100.0,
+      "wake_ms": 5.0,
+      "deep_sleep_mj": 2884.0349999999994,
+      "ideal_sleep_mj": 2834.6174999999994,
+      "always_idle_mj": 6364.049999999999,
+      "wake_energy_mj": 49.49999999999999,
+      "compute_energy_mj": 2804.9999999999995,
+      "wake_share_of_active": 0.017251293847038527,
+      "deep_vs_always_fraction": -0.5468239564428312,
+      "wake_overhead_fraction": 0.01743356907942606
+    },
+    {
+      "kind": "wake_sweep",
+      "compute_ms": 2.0,
+      "wake_ms": 1.0,
+      "deep_sleep_mj": 97.21799999999999,
+      "ideal_sleep_mj": 87.33449999999999,
+      "wake_energy_mj": 9.899999999999999,
+      "wake_overhead_fraction": 0.11316833553750238
+    },
+    {
+      "kind": "wake_sweep",
+      "compute_ms": 2.0,
+      "wake_ms": 2.0,
+      "deep_sleep_mj": 107.10149999999999,
+      "ideal_sleep_mj": 87.33449999999999,
+      "wake_energy_mj": 19.799999999999997,
+      "wake_overhead_fraction": 0.22633667107500477
+    },
+    {
+      "kind": "wake_sweep",
+      "compute_ms": 2.0,
+      "wake_ms": 5.0,
+      "deep_sleep_mj": 136.75199999999998,
+      "ideal_sleep_mj": 87.33449999999999,
+      "wake_energy_mj": 49.49999999999999,
+      "wake_overhead_fraction": 0.5658416776875117
+    },
+    {
+      "kind": "wake_sweep",
+      "compute_ms": 2.0,
+      "wake_ms": 10.0,
+      "deep_sleep_mj": 186.16949999999997,
+      "ideal_sleep_mj": 87.33449999999999,
+      "wake_energy_mj": 98.99999999999999,
+      "wake_overhead_fraction": 1.1316833553750234
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/13-power-profiling/experiments/sleep-wake/results/figures/strategy-energy-vs-compute.png",
+    "D:/projects/2026/mica/13-power-profiling/experiments/sleep-wake/results/figures/wake-overhead-vs-wake-time.png"
+  ],
+  "notes": [
+    "Wake is modelled as 5 ms of an extra 3.0 mA above the 5 uA sleep current; this is an assumption, not a vendor measurement.",
+    "Deep sleep saves energy only when the sleep interval is long enough to pay for the wake transient.",
+    "The break-even compute duration is where wake energy equals compute energy: wake_ms * wake_extra_current / compute_current.",
+    "The always-idle strategy keeps a 1.2 mA idle current for all non-compute time and has no wake cost.",
+    "The ideal-sleep strategy is a lower bound with zero wake cost; it is not implementable on real hardware.",
+    "One inference per second is held fixed; the sensor acquisition is a fixed 5 ms at 0.9 mA.",
+    "Current is assumed constant within each state; regulator efficiency, decoupling and clock ramp are not modelled.",
+    "This is a simulated-hardware budget, not a measurement."
+  ]
+}

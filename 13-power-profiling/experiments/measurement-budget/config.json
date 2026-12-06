@@ -1,0 +1,13 @@
+{
+  "seed": 2026,
+  "true_current_ma": 10.0,
+  "resistance_ohm": 0.1,
+  "gain": 100.0,
+  "gain_error_fraction": 0.01,
+  "offset_v": 0.0005,
+  "reference_v": 3.3,
+  "noise_v_rms": 0.0002,
+  "adc_bits_sweep": [8, 10, 12, 16],
+  "samples_sweep": [1, 4, 16, 64, 256],
+  "resistance_sweep_ohm": [1.0, 0.1, 0.01]
+}

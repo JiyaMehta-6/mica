@@ -1,0 +1,492 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T141703Z-23d2741d",
+  "timestamp_utc": "2026-12-06T14:17:03+00:00",
+  "experiment": {
+    "domain": "13-power-profiling",
+    "name": "measurement-budget",
+    "title": "Shunt and ADC uncertainty budget",
+    "description": "Model quantisation, offset, gain and noise errors for a shunt current measurement; sweep ADC bits, averaging and shunt resistance.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "true_current_ma": 10.0,
+    "resistance_ohm": 0.1,
+    "gain": 100.0,
+    "gain_error_fraction": 0.01,
+    "offset_v": 0.0005,
+    "reference_v": 3.3,
+    "noise_v_rms": 0.0002,
+    "adc_bits_sweep": [
+      8,
+      10,
+      12,
+      16
+    ],
+    "samples_sweep": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "resistance_sweep_ohm": [
+      1.0,
+      0.1,
+      0.01
+    ]
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-06T14:17:03+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "true_current_ma": {
+      "value": 10.0,
+      "unit": "mA",
+      "direction": "neutral"
+    },
+    "resistance_ohm": {
+      "value": 0.1,
+      "unit": "ohm",
+      "direction": "neutral"
+    },
+    "gain": {
+      "value": 100.0,
+      "unit": "V/V",
+      "direction": "neutral"
+    },
+    "adc_settings": {
+      "value": 20,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "resistance_settings": {
+      "value": 3,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "quantization_12bit_a": {
+      "value": 2.3257518168039127e-05,
+      "unit": "A",
+      "direction": "lower"
+    },
+    "relative_uncertainty_12bit_1sample": {
+      "value": 0.0071467326926388805,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "relative_uncertainty_12bit_64samples": {
+      "value": 0.006865732894602977,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "averaging_gain_1_to_64": {
+      "value": 1.04092786631079,
+      "unit": "factor",
+      "direction": "higher"
+    },
+    "best_relative_uncertainty": {
+      "value": 0.0064578185982248106,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "best_adc_bits": {
+      "value": 16,
+      "unit": "bits",
+      "direction": "higher"
+    },
+    "best_samples": {
+      "value": 256,
+      "unit": "samples",
+      "direction": "higher"
+    },
+    "burden_1ohm_mv": {
+      "value": 10.0,
+      "unit": "mV",
+      "direction": "lower"
+    },
+    "burden_0p01ohm_mv": {
+      "value": 0.1,
+      "unit": "mV",
+      "direction": "lower"
+    },
+    "gain_error_contribution_a": {
+      "value": 5.7735026918962585e-05,
+      "unit": "A",
+      "direction": "lower"
+    },
+    "offset_contribution_a": {
+      "value": 2.886751345948129e-05,
+      "unit": "A",
+      "direction": "lower"
+    },
+    "noise_contribution_a": {
+      "value": 1.9999999999999998e-05,
+      "unit": "A",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 8,
+      "samples": 1,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 0.00037820652745405414,
+      "relative": 0.037820652745405414,
+      "quantization_a": 0.00037212029068862604,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 1.9999999999999998e-05,
+      "adc_step_a": 0.0012890625,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 8,
+      "samples": 4,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 0.0003778097105804114,
+      "relative": 0.03778097105804114,
+      "quantization_a": 0.00037212029068862604,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 9.999999999999999e-06,
+      "adc_step_a": 0.0012890625,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 8,
+      "samples": 16,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 0.0003777104412229747,
+      "relative": 0.03777104412229747,
+      "quantization_a": 0.00037212029068862604,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 4.9999999999999996e-06,
+      "adc_step_a": 0.0012890625,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 8,
+      "samples": 64,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 0.00037768561980681,
+      "relative": 0.037768561980681,
+      "quantization_a": 0.00037212029068862604,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 2.4999999999999998e-06,
+      "adc_step_a": 0.0012890625,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 8,
+      "samples": 256,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 0.00037767941419788054,
+      "relative": 0.03776794141978805,
+      "quantization_a": 0.00037212029068862604,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 1.2499999999999999e-06,
+      "adc_step_a": 0.0012890625,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 10,
+      "samples": 1,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 0.00011498374271197381,
+      "relative": 0.011498374271197381,
+      "quantization_a": 9.303007267215651e-05,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 1.9999999999999998e-05,
+      "adc_step_a": 0.000322265625,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 10,
+      "samples": 4,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 0.0001136717251037099,
+      "relative": 0.011367172510370989,
+      "quantization_a": 9.303007267215651e-05,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 9.999999999999999e-06,
+      "adc_step_a": 0.000322265625,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 10,
+      "samples": 16,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 0.00011334134765412571,
+      "relative": 0.011334134765412571,
+      "quantization_a": 9.303007267215651e-05,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 4.9999999999999996e-06,
+      "adc_step_a": 0.000322265625,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 10,
+      "samples": 64,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 0.00011325860271102319,
+      "relative": 0.011325860271102318,
+      "quantization_a": 9.303007267215651e-05,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 2.4999999999999998e-06,
+      "adc_step_a": 0.000322265625,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 10,
+      "samples": 256,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 0.00011323790702787379,
+      "relative": 0.011323790702787379,
+      "quantization_a": 9.303007267215651e-05,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 1.2499999999999999e-06,
+      "adc_step_a": 0.000322265625,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 12,
+      "samples": 1,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 7.14673269263888e-05,
+      "relative": 0.0071467326926388805,
+      "quantization_a": 2.3257518168039127e-05,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 1.9999999999999998e-05,
+      "adc_step_a": 8.056640625e-05,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 12,
+      "samples": 4,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 6.933670613753827e-05,
+      "relative": 0.006933670613753827,
+      "quantization_a": 2.3257518168039127e-05,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 9.999999999999999e-06,
+      "adc_step_a": 8.056640625e-05,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 12,
+      "samples": 16,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 6.879374112521674e-05,
+      "relative": 0.006879374112521674,
+      "quantization_a": 2.3257518168039127e-05,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 4.9999999999999996e-06,
+      "adc_step_a": 8.056640625e-05,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 12,
+      "samples": 64,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 6.865732894602977e-05,
+      "relative": 0.006865732894602977,
+      "quantization_a": 2.3257518168039127e-05,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 2.4999999999999998e-06,
+      "adc_step_a": 8.056640625e-05,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 12,
+      "samples": 256,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 6.862318353153938e-05,
+      "relative": 0.0068623183531539384,
+      "quantization_a": 2.3257518168039127e-05,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 1.2499999999999999e-06,
+      "adc_step_a": 8.056640625e-05,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 16,
+      "samples": 1,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 6.759274816692858e-05,
+      "relative": 0.006759274816692858,
+      "quantization_a": 1.4535948855024455e-06,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 1.9999999999999998e-05,
+      "adc_step_a": 5.035400390625e-06,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 16,
+      "samples": 4,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 6.533589828538234e-05,
+      "relative": 0.006533589828538234,
+      "quantization_a": 1.4535948855024455e-06,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 9.999999999999999e-06,
+      "adc_step_a": 5.035400390625e-06,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 16,
+      "samples": 16,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 6.475939781033968e-05,
+      "relative": 0.0064759397810339675,
+      "quantization_a": 1.4535948855024455e-06,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 4.9999999999999996e-06,
+      "adc_step_a": 5.035400390625e-06,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 16,
+      "samples": 64,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 6.461446900468832e-05,
+      "relative": 0.0064614469004688315,
+      "quantization_a": 1.4535948855024455e-06,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 2.4999999999999998e-06,
+      "adc_step_a": 5.035400390625e-06,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "adc_sweep",
+      "adc_bits": 16,
+      "samples": 256,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 6.45781859822481e-05,
+      "relative": 0.0064578185982248106,
+      "quantization_a": 1.4535948855024455e-06,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 1.2499999999999999e-06,
+      "adc_step_a": 5.035400390625e-06,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "resistance_sweep",
+      "adc_bits": 12,
+      "samples": 16,
+      "resistance_ohm": 1.0,
+      "uncertainty_a": 5.7856078230208745e-05,
+      "relative": 0.0057856078230208744,
+      "quantization_a": 2.3257518168039126e-06,
+      "offset_a": 2.886751345948129e-06,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 5e-07,
+      "adc_step_a": 8.056640625e-06,
+      "burden_v": 0.01
+    },
+    {
+      "kind": "resistance_sweep",
+      "adc_bits": 12,
+      "samples": 16,
+      "resistance_ohm": 0.1,
+      "uncertainty_a": 6.879374112521674e-05,
+      "relative": 0.006879374112521674,
+      "quantization_a": 2.3257518168039127e-05,
+      "offset_a": 2.886751345948129e-05,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 4.9999999999999996e-06,
+      "adc_step_a": 8.056640625e-05,
+      "burden_v": 0.001
+    },
+    {
+      "kind": "resistance_sweep",
+      "adc_bits": 12,
+      "samples": 16,
+      "resistance_ohm": 0.01,
+      "uncertainty_a": 0.0003784942295469426,
+      "relative": 0.03784942295469426,
+      "quantization_a": 0.00023257518168039127,
+      "offset_a": 0.0002886751345948129,
+      "gain_a": 5.7735026918962585e-05,
+      "noise_a": 4.9999999999999996e-05,
+      "adc_step_a": 0.0008056640625000001,
+      "burden_v": 0.0001
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/13-power-profiling/experiments/measurement-budget/results/figures/uncertainty-vs-adc-bits.png",
+    "D:/projects/2026/mica/13-power-profiling/experiments/measurement-budget/results/figures/uncertainty-vs-shunt.png"
+  ],
+  "notes": [
+    "The true current is a fixed 10 mA; the shunt drop is 1 mV at 0.1 ohm.",
+    "Amplifier gain is fixed at 100 V/V; the offset and noise are output-referred constants of 0.5 mV and 0.2 mV RMS.",
+    "Quantisation is treated as independent uniform error per sample, so averaging reduces it; without dither the quantisation error can be correlated.",
+    "Gain error is a fixed 1% rectangular uncertainty; it is not reduced by averaging and is proportional to the true current.",
+    "Offset is a fixed rectangular uncertainty of +/-0.5 mV; it is also not reduced by averaging because a DC offset is systematic.",
+    "The combined uncertainty is the quadrature sum of the four terms and is a one-sigma estimate.",
+    "Burden voltage is I * R; a larger shunt improves signal-to-noise but steals supply headroom.",
+    "The model ignores temperature coefficients, common-mode rejection, ADC nonlinearity, shunt tolerance and PCB layout.",
+    "No instrument was used. This is an uncertainty budget for selecting measurement hardware."
+  ]
+}

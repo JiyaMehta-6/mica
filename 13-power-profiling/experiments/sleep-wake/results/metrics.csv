@@ -1,0 +1,11 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261206T141701Z-bdbaa422,2026-12-06T14:17:01+00:00,13-power-profiling,sleep-wake,simulated-hardware,2026,period_ms,1000.0,ms,neutral
+20261206T141701Z-bdbaa422,2026-12-06T14:17:01+00:00,13-power-profiling,sleep-wake,simulated-hardware,2026,compute_settings,8,settings,neutral
+20261206T141701Z-bdbaa422,2026-12-06T14:17:01+00:00,13-power-profiling,sleep-wake,simulated-hardware,2026,wake_settings,4,settings,neutral
+20261206T141701Z-bdbaa422,2026-12-06T14:17:01+00:00,13-power-profiling,sleep-wake,simulated-hardware,2026,break_even_compute_ms,1.7647058823529411,ms,lower
+20261206T141701Z-bdbaa422,2026-12-06T14:17:01+00:00,13-power-profiling,sleep-wake,simulated-hardware,2026,wake_share_at_1ms,0.5357142857142857,fraction,lower
+20261206T141701Z-bdbaa422,2026-12-06T14:17:01+00:00,13-power-profiling,sleep-wake,simulated-hardware,2026,wake_share_at_20ms,0.07915567282321899,fraction,lower
+20261206T141701Z-bdbaa422,2026-12-06T14:17:01+00:00,13-power-profiling,sleep-wake,simulated-hardware,2026,wake_overhead_at_1ms,0.833333333333333,fraction,lower
+20261206T141701Z-bdbaa422,2026-12-06T14:17:01+00:00,13-power-profiling,sleep-wake,simulated-hardware,2026,wake_overhead_at_20ms,0.08348432055749133,fraction,lower
+20261206T141701Z-bdbaa422,2026-12-06T14:17:01+00:00,13-power-profiling,sleep-wake,simulated-hardware,2026,deep_vs_always_at_1ms,-0.9726778901973794,fraction,lower
+20261206T141701Z-bdbaa422,2026-12-06T14:17:01+00:00,13-power-profiling,sleep-wake,simulated-hardware,2026,deep_vs_always_at_20ms,-0.8554481219784307,fraction,lower

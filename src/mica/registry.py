@@ -144,6 +144,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Power & Energy Profiling",
         "Active/idle power, energy per inference, sleep/wake costs, duty "
         "cycling, current measurement and battery-life estimation.",
+        status="implemented",
     ),
     Domain(
         "14",
