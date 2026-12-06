@@ -1,0 +1,14 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,samples,3000,samples,neutral
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,duration_s,30.0,s,neutral
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,alphas,9,settings,neutral
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,gyro_bias,0.5,deg/s,neutral
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,gyro_noise,0.5,deg/s,neutral
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,accel_noise,2.0,deg,neutral
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,gyro_only_rmse,7.746923048386023,degrees,lower
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,accel_only_rmse,2.0015948733930866,degrees,lower
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,best_alpha,0.95,coefficient,neutral
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,best_rmse,0.34275561526336595,degrees,lower
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,alpha_0_98_rmse,0.34933562843075433,degrees,lower
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,alpha_1_rmse,7.587117087224058,degrees,lower
+20261204T112134Z-08f4623e,2026-12-04T11:21:34+00:00,11-sensor-fusion,complementary-filter,simulated-hardware,2026,gyro_final_drift,13.837494926297078,degrees,lower

@@ -1,0 +1,25 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,tuning_cases,12,settings,neutral
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,tuning_seed,2026,seed,neutral
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,evaluation_seed,777,seed,neutral
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,best_q_angle,0.01,variance,neutral
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,best_r_measure,4.0,variance,neutral
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,best_tuning_rmse,0.1585525178576988,degrees,lower
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,kalman_eval_rmse,0.14893141179266864,degrees,lower
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,complementary_eval_rmse,0.34927813671074165,degrees,lower
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,accel_eval_rmse,2.0136135815647624,degrees,lower
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,gyro_eval_rmse,8.756315884172167,degrees,lower
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,kalman_step_p50_ns,11749.25,ns (desktop),lower
+20261204T112219Z-34074b39,2026-12-04T11:22:19+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,kalman_step_p99_ns,14248.532000000003,ns (desktop),lower
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,tuning_cases,15,settings,neutral
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,tuning_seed,2026,seed,neutral
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,evaluation_seed,777,seed,neutral
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,best_q_angle,0.01,variance,neutral
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,best_r_measure,4.0,variance,neutral
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,best_tuning_rmse,0.1585525178576988,degrees,lower
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,kalman_eval_rmse,0.14893141179266864,degrees,lower
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,complementary_eval_rmse,0.34927813671074165,degrees,lower
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,accel_eval_rmse,2.0136135815647624,degrees,lower
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,gyro_eval_rmse,8.756315884172167,degrees,lower
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,kalman_step_p50_ns,11856.550000000001,ns (desktop),lower
+20261204T112233Z-086a2a5a,2026-12-04T11:22:33+00:00,11-sensor-fusion,kalman-filter,simulated-hardware,2026,kalman_step_p99_ns,15129.879000000015,ns (desktop),lower

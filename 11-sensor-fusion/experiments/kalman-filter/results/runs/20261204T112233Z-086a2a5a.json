@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T112233Z-086a2a5a",
+  "timestamp_utc": "2026-12-04T11:22:33+00:00",
+  "experiment": {
+    "domain": "11-sensor-fusion",
+    "name": "kalman-filter",
+    "title": "Kalman filter tuning and held-out validation",
+    "description": "Grid-search q_angle and r_measure on one simulated tilt stream, then evaluate the selected filter on a different seed against complementary and raw baselines.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "n_samples": 3000,
+    "sample_period_s": 0.01,
+    "amplitude_deg": 30.0,
+    "frequency_hz": 0.1,
+    "gyro_bias_deg_per_s": 0.5,
+    "gyro_noise_deg_per_s": 0.5,
+    "accel_noise_deg": 2.0,
+    "tuning_seed": 2026,
+    "evaluation_seed": 777,
+    "q_angles": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "q_bias": 1e-05,
+    "r_measures": [
+      1.0,
+      4.0,
+      9.0
+    ],
+    "complementary_alpha": 0.95,
+    "iterations": 100,
+    "warmup": 10,
+    "inner_loops": 1000
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-04T11:22:33+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "tuning_cases": {
+      "value": 15,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "tuning_seed": {
+      "value": 2026,
+      "unit": "seed",
+      "direction": "neutral"
+    },
+    "evaluation_seed": {
+      "value": 777,
+      "unit": "seed",
+      "direction": "neutral"
+    },
+    "best_q_angle": {
+      "value": 0.01,
+      "unit": "variance",
+      "direction": "neutral"
+    },
+    "best_r_measure": {
+      "value": 4.0,
+      "unit": "variance",
+      "direction": "neutral"
+    },
+    "best_tuning_rmse": {
+      "value": 0.1585525178576988,
+      "unit": "degrees",
+      "direction": "lower"
+    },
+    "kalman_eval_rmse": {
+      "value": 0.14893141179266864,
+      "unit": "degrees",
+      "direction": "lower"
+    },
+    "complementary_eval_rmse": {
+      "value": 0.34927813671074165,
+      "unit": "degrees",
+      "direction": "lower"
+    },
+    "accel_eval_rmse": {
+      "value": 2.0136135815647624,
+      "unit": "degrees",
+      "direction": "lower"
+    },
+    "gyro_eval_rmse": {
+      "value": 8.756315884172167,
+      "unit": "degrees",
+      "direction": "lower"
+    },
+    "kalman_step_p50_ns": {
+      "value": 11856.550000000001,
+      "unit": "ns (desktop)",
+      "direction": "lower"
+    },
+    "kalman_step_p99_ns": {
+      "value": 15129.879000000015,
+      "unit": "ns (desktop)",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "tuning",
+      "q_angle": 1e-05,
+      "q_bias": 1e-05,
+      "r_measure": 1.0,
+      "rmse_deg": 0.1678472876151404
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 1e-05,
+      "q_bias": 1e-05,
+      "r_measure": 4.0,
+      "rmse_deg": 0.15959814006533485
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 1e-05,
+      "q_bias": 1e-05,
+      "r_measure": 9.0,
+      "rmse_deg": 0.16116398720881214
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.0001,
+      "q_bias": 1e-05,
+      "r_measure": 1.0,
+      "rmse_deg": 0.16723986829630377
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.0001,
+      "q_bias": 1e-05,
+      "r_measure": 4.0,
+      "rmse_deg": 0.15951826024785734
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.0001,
+      "q_bias": 1e-05,
+      "r_measure": 9.0,
+      "rmse_deg": 0.16114614236280767
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.001,
+      "q_bias": 1e-05,
+      "r_measure": 1.0,
+      "rmse_deg": 0.16443561913164798
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.001,
+      "q_bias": 1e-05,
+      "r_measure": 4.0,
+      "rmse_deg": 0.15888209302789907
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.001,
+      "q_bias": 1e-05,
+      "r_measure": 9.0,
+      "rmse_deg": 0.16097916907827065
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.01,
+      "q_bias": 1e-05,
+      "r_measure": 1.0,
+      "rmse_deg": 0.17533622973282043
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.01,
+      "q_bias": 1e-05,
+      "r_measure": 4.0,
+      "rmse_deg": 0.1585525178576988
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.01,
+      "q_bias": 1e-05,
+      "r_measure": 9.0,
+      "rmse_deg": 0.16013694619772778
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.1,
+      "q_bias": 1e-05,
+      "r_measure": 1.0,
+      "rmse_deg": 0.25736871060488753
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.1,
+      "q_bias": 1e-05,
+      "r_measure": 4.0,
+      "rmse_deg": 0.19271711340233127
+    },
+    {
+      "kind": "tuning",
+      "q_angle": 0.1,
+      "q_bias": 1e-05,
+      "r_measure": 9.0,
+      "rmse_deg": 0.17396483830567241
+    },
+    {
+      "kind": "evaluation",
+      "method": "kalman",
+      "rmse_deg": 0.14893141179266864,
+      "max_abs_error_deg": 0.4874656059626965,
+      "mean_error_deg": 0.02055266566632033
+    },
+    {
+      "kind": "evaluation",
+      "method": "complementary",
+      "rmse_deg": 0.34927813671074165,
+      "max_abs_error_deg": 1.1289383201460534,
+      "mean_error_deg": 0.08502035289273292
+    },
+    {
+      "kind": "evaluation",
+      "method": "accel_only",
+      "rmse_deg": 2.0136135815647624,
+      "max_abs_error_deg": 6.900344307317544,
+      "mean_error_deg": -0.009420588011345245
+    },
+    {
+      "kind": "evaluation",
+      "method": "gyro_only",
+      "rmse_deg": 8.756315884172167,
+      "max_abs_error_deg": 15.359649250292179,
+      "mean_error_deg": 7.537073065590844
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/11-sensor-fusion/experiments/kalman-filter/results/figures/tuning-rmse.png",
+    "D:/projects/2026/mica/11-sensor-fusion/experiments/kalman-filter/results/figures/evaluation-rmse.png"
+  ],
+  "notes": [
+    "The filter state is [angle, gyro bias]; the process model uses the measured rate minus the estimated bias and a random-walk bias.",
+    "q_angle and r_measure are selected on the tuning seed and evaluated once on a different seed; the tuning grid is not reported as validation performance.",
+    "The complementary baseline uses the best alpha from the complementary-filter experiment (0.95) on the same evaluation seed.",
+    "The first output is initialised from the first accelerometer sample for all methods.",
+    "RMSE is computed over the full 30 s including start-up; no warm-up is excluded.",
+    "The tuned parameters are specific to this simulated noise model and would need re-tuning on real data.",
+    "Host Python timing of one scalar predict+update step; it is not an MCU cycle count.",
+    "Single-axis simulation only; no 3-D attitude, magnetometer, vibration or temperature effects."
+  ]
+}

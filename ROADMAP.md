@@ -55,7 +55,7 @@ Priority domains, implemented as measured desktop experiments with tests.
 | 08 Input Pipeline & Preprocessing | Implemented (desktop) |
 | 09 Sensor Acquisition & Calibration | Implemented (simulated hardware) |
 | 10 Streaming Inference | Implemented (desktop) |
-| 11 Sensor Fusion | Planned |
+| 11 Sensor Fusion | Implemented (desktop / simulated hardware) |
 | 13 Power & Energy Profiling | Planned |
 | 14 Thermal & Frequency Characterization | Planned |
 | 15 Numerical Correctness & Model Parity | Planned |

@@ -1,0 +1,19 @@
+{
+  "seed": 2026,
+  "n_samples": 3000,
+  "sample_period_s": 0.01,
+  "amplitude_deg": 30.0,
+  "frequency_hz": 0.1,
+  "gyro_bias_deg_per_s": 0.5,
+  "gyro_noise_deg_per_s": 0.5,
+  "accel_noise_deg": 2.0,
+  "tuning_seed": 2026,
+  "evaluation_seed": 777,
+  "q_angles": [0.00001, 0.0001, 0.001, 0.01, 0.1],
+  "q_bias": 0.00001,
+  "r_measures": [1.0, 4.0, 9.0],
+  "complementary_alpha": 0.95,
+  "iterations": 100,
+  "warmup": 10,
+  "inner_loops": 1000
+}

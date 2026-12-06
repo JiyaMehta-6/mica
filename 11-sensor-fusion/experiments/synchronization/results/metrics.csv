@@ -1,0 +1,14 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,rate_a_hz,100.0,Hz,neutral
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,rate_b_hz,50.0,Hz,neutral
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,duration_s,4.0,s,neutral
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,settings,18,settings,neutral
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,max_lag_samples,20,samples,neutral
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,estimate_50ms_error_samples,0.0,samples,lower
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,estimate_20ms_error_samples,0.0,samples,lower
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,unaligned_rmse_20ms,0.29464168972037236,signal units,lower
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,aligned_rmse_20ms,0.03916887594954563,signal units,lower
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,aligned_rmse_50ms,0.03972291986648047,signal units,lower
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,zero_delay_rmse,0.03866987106686938,signal units,lower
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,max_abs_lag_error_samples,0.5000000000000004,samples,lower
+20261206T141228Z-4aae3a6e,2026-12-06T14:12:28+00:00,11-sensor-fusion,synchronization,simulated-hardware,2026,all_lags_exact,0,boolean,higher

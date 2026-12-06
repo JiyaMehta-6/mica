@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261204T112134Z-08f4623e",
+  "timestamp_utc": "2026-12-04T11:21:34+00:00",
+  "experiment": {
+    "domain": "11-sensor-fusion",
+    "name": "complementary-filter",
+    "title": "Complementary filter: gyro bias versus accelerometer noise",
+    "description": "Sweep alpha on a simulated 1-D tilt sensor and measure angle RMSE against gyro-only integration and the raw accelerometer.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "n_samples": 3000,
+    "sample_period_s": 0.01,
+    "duration_s": 30.0,
+    "amplitude_deg": 30.0,
+    "frequency_hz": 0.1,
+    "drift_deg_per_s": 0.0,
+    "gyro_bias_deg_per_s": 0.5,
+    "gyro_noise_deg_per_s": 0.5,
+    "accel_noise_deg": 2.0,
+    "alphas": [
+      0.0,
+      0.5,
+      0.8,
+      0.9,
+      0.95,
+      0.98,
+      0.99,
+      0.995,
+      1.0
+    ]
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-04T11:21:34+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "samples": {
+      "value": 3000,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "duration_s": {
+      "value": 30.0,
+      "unit": "s",
+      "direction": "neutral"
+    },
+    "alphas": {
+      "value": 9,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "gyro_bias": {
+      "value": 0.5,
+      "unit": "deg/s",
+      "direction": "neutral"
+    },
+    "gyro_noise": {
+      "value": 0.5,
+      "unit": "deg/s",
+      "direction": "neutral"
+    },
+    "accel_noise": {
+      "value": 2.0,
+      "unit": "deg",
+      "direction": "neutral"
+    },
+    "gyro_only_rmse": {
+      "value": 7.746923048386023,
+      "unit": "degrees",
+      "direction": "lower"
+    },
+    "accel_only_rmse": {
+      "value": 2.0015948733930866,
+      "unit": "degrees",
+      "direction": "lower"
+    },
+    "best_alpha": {
+      "value": 0.95,
+      "unit": "coefficient",
+      "direction": "neutral"
+    },
+    "best_rmse": {
+      "value": 0.34275561526336595,
+      "unit": "degrees",
+      "direction": "lower"
+    },
+    "alpha_0_98_rmse": {
+      "value": 0.34933562843075433,
+      "unit": "degrees",
+      "direction": "lower"
+    },
+    "alpha_1_rmse": {
+      "value": 7.587117087224058,
+      "unit": "degrees",
+      "direction": "lower"
+    },
+    "gyro_final_drift": {
+      "value": 13.837494926297078,
+      "unit": "degrees",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "alpha",
+      "alpha": 0.0,
+      "rmse_deg": 2.0015948733930866,
+      "max_abs_error_deg": 7.241901994532482,
+      "mean_error_deg": 0.05618179758576923,
+      "final_error_deg": -1.5396379424668114
+    },
+    {
+      "kind": "alpha",
+      "alpha": 0.5,
+      "rmse_deg": 1.1565500012686833,
+      "max_abs_error_deg": 4.212713034630479,
+      "mean_error_deg": 0.06100681861869894,
+      "final_error_deg": -0.8270981193316892
+    },
+    {
+      "kind": "alpha",
+      "alpha": 0.8,
+      "rmse_deg": 0.6647313368321263,
+      "max_abs_error_deg": 2.600202644012743,
+      "mean_error_deg": 0.07484757331254528,
+      "final_error_deg": -0.3513668156244464
+    },
+    {
+      "kind": "alpha",
+      "alpha": 0.9,
+      "rmse_deg": 0.46023624475150554,
+      "max_abs_error_deg": 1.836434141034541,
+      "mean_error_deg": 0.09785388872435873,
+      "final_error_deg": -0.24273206673909628
+    },
+    {
+      "kind": "alpha",
+      "alpha": 0.95,
+      "rmse_deg": 0.34275561526336595,
+      "max_abs_error_deg": 1.2315545414215059,
+      "mean_error_deg": 0.14376344216263306,
+      "final_error_deg": -0.18071574320522418
+    },
+    {
+      "kind": "alpha",
+      "alpha": 0.98,
+      "rmse_deg": 0.34933562843075433,
+      "max_abs_error_deg": 0.9181883481533726,
+      "mean_error_deg": 0.2774616988243393,
+      "final_error_deg": 0.10021592403476393
+    },
+    {
+      "kind": "alpha",
+      "alpha": 0.99,
+      "rmse_deg": 0.5405120620332886,
+      "max_abs_error_deg": 0.9102233065696985,
+      "mean_error_deg": 0.4920420215939872,
+      "final_error_deg": 0.4400794034509895
+    },
+    {
+      "kind": "alpha",
+      "alpha": 0.995,
+      "rmse_deg": 0.9584203217276714,
+      "max_abs_error_deg": 1.2871870986002953,
+      "mean_error_deg": 0.8938626978799127,
+      "final_error_deg": 1.0196096986412364
+    },
+    {
+      "kind": "alpha",
+      "alpha": 1.0,
+      "rmse_deg": 7.587117087224058,
+      "max_abs_error_deg": 13.64796497945736,
+      "mean_error_deg": 6.3698361706940725,
+      "final_error_deg": 13.64796497945736
+    },
+    {
+      "kind": "reference",
+      "method": "gyro_only",
+      "rmse_deg": 7.746923048386023,
+      "max_abs_error_deg": 13.837494926297078,
+      "mean_error_deg": 6.559366117533723,
+      "final_error_deg": 13.837494926297078
+    },
+    {
+      "kind": "reference",
+      "method": "accel_only",
+      "rmse_deg": 2.0015948733930866,
+      "max_abs_error_deg": 7.241901994532482,
+      "mean_error_deg": 0.05618179758576923,
+      "final_error_deg": -1.5396379424668114
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/11-sensor-fusion/experiments/complementary-filter/results/figures/rmse-vs-alpha.png",
+    "D:/projects/2026/mica/11-sensor-fusion/experiments/complementary-filter/results/figures/angle-trace.png"
+  ],
+  "notes": [
+    "The true angle is a 0.1 Hz, 30-degree sine with no added drift; the gyro reports its derivative plus a constant 0.5 deg/s bias and 0.5 deg/s white noise.",
+    "The accelerometer reports the true angle plus 2 degrees of white noise; it is not affected by the gyro bias.",
+    "The filter is initialised from the first accelerometer sample for every alpha so the comparison is not dominated by a different starting point.",
+    "alpha = 1 is pure gyro integration and alpha = 0 is the raw accelerometer; intermediate values blend prediction and correction.",
+    "RMSE is computed over the full 30 s including start-up; no warm-up is excluded.",
+    "The simulation is single-axis. Real IMUs have 3-D coupling, gravity direction changes, vibration and temperature-dependent bias.",
+    "No specific IMU, sample rate or board is measured."
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T141228Z-4aae3a6e",
+  "timestamp_utc": "2026-12-06T14:12:28+00:00",
+  "experiment": {
+    "domain": "11-sensor-fusion",
+    "name": "synchronization",
+    "title": "Asynchronous stream alignment by cross-correlation",
+    "description": "Sample a multi-tone signal at two rates with known delays; estimate the lag and compare pre- and post-alignment RMSE.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "duration_s": 4.0,
+    "rate_a_hz": 100.0,
+    "rate_b_hz": 50.0,
+    "offsets_ms": [
+      0.0,
+      5.0,
+      10.0,
+      20.0,
+      35.0,
+      50.0
+    ],
+    "noise_levels": [
+      0.02,
+      0.05,
+      0.1
+    ],
+    "frequencies_hz": [
+      3.0,
+      7.0,
+      13.0
+    ],
+    "amplitudes": [
+      0.5,
+      0.3,
+      0.2
+    ],
+    "phases": [
+      0.0,
+      0.7,
+      1.3
+    ],
+    "max_lag_samples": 20
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-06T14:12:28+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "rate_a_hz": {
+      "value": 100.0,
+      "unit": "Hz",
+      "direction": "neutral"
+    },
+    "rate_b_hz": {
+      "value": 50.0,
+      "unit": "Hz",
+      "direction": "neutral"
+    },
+    "duration_s": {
+      "value": 4.0,
+      "unit": "s",
+      "direction": "neutral"
+    },
+    "settings": {
+      "value": 18,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "max_lag_samples": {
+      "value": 20,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "estimate_50ms_error_samples": {
+      "value": 0.0,
+      "unit": "samples",
+      "direction": "lower"
+    },
+    "estimate_20ms_error_samples": {
+      "value": 0.0,
+      "unit": "samples",
+      "direction": "lower"
+    },
+    "unaligned_rmse_20ms": {
+      "value": 0.29464168972037236,
+      "unit": "signal units",
+      "direction": "lower"
+    },
+    "aligned_rmse_20ms": {
+      "value": 0.03916887594954563,
+      "unit": "signal units",
+      "direction": "lower"
+    },
+    "aligned_rmse_50ms": {
+      "value": 0.03972291986648047,
+      "unit": "signal units",
+      "direction": "lower"
+    },
+    "zero_delay_rmse": {
+      "value": 0.03866987106686938,
+      "unit": "signal units",
+      "direction": "lower"
+    },
+    "max_abs_lag_error_samples": {
+      "value": 0.5000000000000004,
+      "unit": "samples",
+      "direction": "lower"
+    },
+    "all_lags_exact": {
+      "value": 0,
+      "unit": "boolean",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "alignment",
+      "offset_ms": 0.0,
+      "noise_std": 0.02,
+      "true_lag_samples": 0.0,
+      "estimated_lag_samples": 0,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.03866987106686938,
+      "aligned_rmse": 0.03866987106686938,
+      "fused_rmse": 0.02152772648976606,
+      "sensor_a_rmse": 0.019328914928374352
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 5.0,
+      "noise_std": 0.02,
+      "true_lag_samples": 0.5,
+      "estimated_lag_samples": 0,
+      "lag_error_samples": -0.5,
+      "lag_error_ms": -5.0,
+      "unaligned_rmse": 0.08588243956534253,
+      "aligned_rmse": 0.08588243956534253,
+      "fused_rmse": 0.044011982699276114,
+      "sensor_a_rmse": 0.02064963042044257
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 10.0,
+      "noise_std": 0.02,
+      "true_lag_samples": 1.0,
+      "estimated_lag_samples": 1,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.15745498484266526,
+      "aligned_rmse": 0.038202345546825486,
+      "fused_rmse": 0.02121756992186438,
+      "sensor_a_rmse": 0.019577848743879907
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 20.0,
+      "noise_std": 0.02,
+      "true_lag_samples": 2.0,
+      "estimated_lag_samples": 2,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.29464168972037236,
+      "aligned_rmse": 0.03916887594954563,
+      "fused_rmse": 0.021788829305808947,
+      "sensor_a_rmse": 0.019445213359417363
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 35.0,
+      "noise_std": 0.02,
+      "true_lag_samples": 3.5000000000000004,
+      "estimated_lag_samples": 3,
+      "lag_error_samples": -0.5000000000000004,
+      "lag_error_ms": -5.000000000000004,
+      "unaligned_rmse": 0.4538352703161887,
+      "aligned_rmse": 0.08664284021966386,
+      "fused_rmse": 0.04435917338570013,
+      "sensor_a_rmse": 0.019936613551843053
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 50.0,
+      "noise_std": 0.02,
+      "true_lag_samples": 5.0,
+      "estimated_lag_samples": 5,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.5453950504134542,
+      "aligned_rmse": 0.03972291986648047,
+      "fused_rmse": 0.02226073113098715,
+      "sensor_a_rmse": 0.02067945686137699
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 0.0,
+      "noise_std": 0.05,
+      "true_lag_samples": 0.0,
+      "estimated_lag_samples": 0,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.05096149339677267,
+      "aligned_rmse": 0.05096149339677267,
+      "fused_rmse": 0.03529024886125734,
+      "sensor_a_rmse": 0.051197827554141054
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 5.0,
+      "noise_std": 0.05,
+      "true_lag_samples": 0.5,
+      "estimated_lag_samples": 0,
+      "lag_error_samples": -0.5,
+      "lag_error_ms": -5.0,
+      "unaligned_rmse": 0.09880952624398023,
+      "aligned_rmse": 0.09880952624398023,
+      "fused_rmse": 0.055610394601065594,
+      "sensor_a_rmse": 0.05307940226851654
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 10.0,
+      "noise_std": 0.05,
+      "true_lag_samples": 1.0,
+      "estimated_lag_samples": 1,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.15871024368083872,
+      "aligned_rmse": 0.055400698162267115,
+      "fused_rmse": 0.03731060813460535,
+      "sensor_a_rmse": 0.049953951179665515
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 20.0,
+      "noise_std": 0.05,
+      "true_lag_samples": 2.0,
+      "estimated_lag_samples": 2,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.2975714467792736,
+      "aligned_rmse": 0.05471594948248289,
+      "fused_rmse": 0.038369695351483574,
+      "sensor_a_rmse": 0.05241900627039602
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 35.0,
+      "noise_std": 0.05,
+      "true_lag_samples": 3.5000000000000004,
+      "estimated_lag_samples": 3,
+      "lag_error_samples": -0.5000000000000004,
+      "lag_error_ms": -5.000000000000004,
+      "unaligned_rmse": 0.45328063863391116,
+      "aligned_rmse": 0.09467491675837157,
+      "fused_rmse": 0.05333680968568596,
+      "sensor_a_rmse": 0.04801792924283299
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 50.0,
+      "noise_std": 0.05,
+      "true_lag_samples": 5.0,
+      "estimated_lag_samples": 5,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.5480901138376097,
+      "aligned_rmse": 0.054965096484025165,
+      "fused_rmse": 0.03463394061013648,
+      "sensor_a_rmse": 0.047753722664440695
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 0.0,
+      "noise_std": 0.1,
+      "true_lag_samples": 0.0,
+      "estimated_lag_samples": 0,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.08842958445104311,
+      "aligned_rmse": 0.08842958445104311,
+      "fused_rmse": 0.0650504605830142,
+      "sensor_a_rmse": 0.10192392900168412
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 5.0,
+      "noise_std": 0.1,
+      "true_lag_samples": 0.5,
+      "estimated_lag_samples": 1,
+      "lag_error_samples": 0.5,
+      "lag_error_ms": 5.0,
+      "unaligned_rmse": 0.12017546306134361,
+      "aligned_rmse": 0.12382884247385767,
+      "fused_rmse": 0.08123815013455501,
+      "sensor_a_rmse": 0.10283205345482874
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 10.0,
+      "noise_std": 0.1,
+      "true_lag_samples": 1.0,
+      "estimated_lag_samples": 1,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.1882900269370206,
+      "aligned_rmse": 0.0892266404794515,
+      "fused_rmse": 0.06798460052078457,
+      "sensor_a_rmse": 0.09774947324249939
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 20.0,
+      "noise_std": 0.1,
+      "true_lag_samples": 2.0,
+      "estimated_lag_samples": 2,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.3103285855442279,
+      "aligned_rmse": 0.08883960543768822,
+      "fused_rmse": 0.0690753179166704,
+      "sensor_a_rmse": 0.09824282824142637
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 35.0,
+      "noise_std": 0.1,
+      "true_lag_samples": 3.5000000000000004,
+      "estimated_lag_samples": 4,
+      "lag_error_samples": 0.49999999999999956,
+      "lag_error_ms": 4.999999999999996,
+      "unaligned_rmse": 0.4559398487101994,
+      "aligned_rmse": 0.11662437678540172,
+      "fused_rmse": 0.07800492776065203,
+      "sensor_a_rmse": 0.10582078556250862
+    },
+    {
+      "kind": "alignment",
+      "offset_ms": 50.0,
+      "noise_std": 0.1,
+      "true_lag_samples": 5.0,
+      "estimated_lag_samples": 5,
+      "lag_error_samples": 0.0,
+      "lag_error_ms": 0.0,
+      "unaligned_rmse": 0.5535257098146809,
+      "aligned_rmse": 0.09032503550714593,
+      "fused_rmse": 0.0693192380072565,
+      "sensor_a_rmse": 0.10160755922391713
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/11-sensor-fusion/experiments/synchronization/results/figures/estimated-lag.png",
+    "D:/projects/2026/mica/11-sensor-fusion/experiments/synchronization/results/figures/alignment-error.png"
+  ],
+  "notes": [
+    "The underlying signal is a sum of 3, 7 and 13 Hz sinusoids sampled for 4 s; sensor A runs at 100 Hz and sensor B at 50 Hz.",
+    "Sensor B is delayed by evaluating it at t - offset; the delay is applied before noise, and both sensors use independent noise draws.",
+    "Sensor B is resampled to 100 Hz by linear interpolation before cross-correlation; no anti-alias filter is applied.",
+    "The lag search is integer-valued at 100 Hz, so the best possible resolution is 10 ms; a 5 ms offset cannot be represented exactly.",
+    "Alignment shifts B by the estimated lag; the first and last max_lag samples are excluded from the RMSE comparison.",
+    "The fused estimate is a 50/50 average of sensor A and the aligned sensor B; no weighting or Kalman fusion is used.",
+    "The experiment models timestamp offset, not clock-rate drift, jitter, packet loss or non-uniform sampling.",
+    "No specific sensor, bus or clock is measured."
+  ]
+}

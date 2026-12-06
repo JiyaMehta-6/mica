@@ -128,6 +128,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Sensor Fusion",
         "Early/late fusion, accelerometer-gyroscope fusion, complementary and "
         "Kalman filters, synchronisation and computational cost.",
+        status="implemented",
     ),
     Domain(
         "12",
