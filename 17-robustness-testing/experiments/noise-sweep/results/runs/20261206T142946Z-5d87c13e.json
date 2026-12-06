@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T142946Z-5d87c13e",
+  "timestamp_utc": "2026-12-06T14:29:46+00:00",
+  "experiment": {
+    "domain": "17-robustness-testing",
+    "name": "noise-sweep",
+    "title": "Accuracy and confidence versus additive input noise",
+    "description": "Add Gaussian pixel noise to held-out synthetic images and measure accuracy, confidence, true-class probability, margin and agreement with clean predictions.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "model": "image-tiny-cnn",
+    "n_per_class": 150,
+    "data_noise": 0.15,
+    "evaluation_seed": 99,
+    "noise_sigmas": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "trials": 3
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-06T14:29:46+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "model": {
+      "value": "image-tiny-cnn",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "evaluation_samples": {
+      "value": 450,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "noise_levels": {
+      "value": 13,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "trials": {
+      "value": 3,
+      "unit": "trials",
+      "direction": "neutral"
+    },
+    "clean_accuracy": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "sigma_for_90pct_accuracy": {
+      "value": 0.75,
+      "unit": "noise std",
+      "direction": "higher"
+    },
+    "sigma_for_50pct_accuracy": {
+      "value": 1.25,
+      "unit": "noise std",
+      "direction": "higher"
+    },
+    "accuracy_at_0.5": {
+      "value": 0.9014814814814814,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "accuracy_at_1.0": {
+      "value": 0.5592592592592592,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "accuracy_at_2.0": {
+      "value": 0.41185185185185186,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "confidence_at_1.0": {
+      "value": 0.8685376801752506,
+      "unit": "probability",
+      "direction": "higher"
+    },
+    "confidence_at_2.0": {
+      "value": 0.8763768478243525,
+      "unit": "probability",
+      "direction": "higher"
+    },
+    "true_probability_at_1.0": {
+      "value": 0.5539157373952812,
+      "unit": "probability",
+      "direction": "higher"
+    },
+    "agreement_at_1.0": {
+      "value": 0.5592592592592592,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "accuracy_drop_at_1.0": {
+      "value": 0.44074074074074077,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "confidence_drop_at_2.0": {
+      "value": 0.12360387542890561,
+      "unit": "probability",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "noise",
+      "sigma": 0.0,
+      "trials": 3,
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "mean_confidence": 0.9999807232532582,
+      "mean_true_probability": 0.9999807232532582,
+      "mean_logit_margin": 13.459033966064453,
+      "mean_entropy": 0.00020457773537175912,
+      "agreement_with_clean": 1.0
+    },
+    {
+      "kind": "noise",
+      "sigma": 0.05,
+      "trials": 3,
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "mean_confidence": 0.9999711041977953,
+      "mean_true_probability": 0.9999711041977953,
+      "mean_logit_margin": 13.098708152770996,
+      "mean_entropy": 0.00028600225809105985,
+      "agreement_with_clean": 1.0
+    },
+    {
+      "kind": "noise",
+      "sigma": 0.1,
+      "trials": 3,
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "mean_confidence": 0.9999339429546072,
+      "mean_true_probability": 0.9999339429546072,
+      "mean_logit_margin": 12.481374422709147,
+      "mean_entropy": 0.0005655641774854063,
+      "agreement_with_clean": 1.0
+    },
+    {
+      "kind": "noise",
+      "sigma": 0.15,
+      "trials": 3,
+      "accuracy": 1.0,
+      "accuracy_std": 0.0,
+      "mean_confidence": 0.9997784065669125,
+      "mean_true_probability": 0.9997784065669125,
+      "mean_logit_margin": 11.753609339396158,
+      "mean_entropy": 0.001558307577502322,
+      "agreement_with_clean": 1.0
+    },
+    {
+      "kind": "noise",
+      "sigma": 0.2,
+      "trials": 3,
+      "accuracy": 0.9992592592592593,
+      "accuracy_std": 0.001047565601757855,
+      "mean_confidence": 0.9989631950375797,
+      "mean_true_probability": 0.9989308414641327,
+      "mean_logit_margin": 10.92991828918457,
+      "mean_entropy": 0.004246427393602678,
+      "agreement_with_clean": 0.9992592592592593
+    },
+    {
+      "kind": "noise",
+      "sigma": 0.3,
+      "trials": 3,
+      "accuracy": 0.9903703703703703,
+      "accuracy_std": 0.004190262407031367,
+      "mean_confidence": 0.9882377073355051,
+      "mean_true_probability": 0.9841162524807746,
+      "mean_logit_margin": 8.838441848754883,
+      "mean_entropy": 0.03597030483978989,
+      "agreement_with_clean": 0.9903703703703703
+    },
+    {
+      "kind": "noise",
+      "sigma": 0.4,
+      "trials": 3,
+      "accuracy": 0.9577777777777778,
+      "accuracy_std": 0.0054433105395181635,
+      "mean_confidence": 0.9649516984157377,
+      "mean_true_probability": 0.9439375847325957,
+      "mean_logit_margin": 7.062203248341878,
+      "mean_entropy": 0.09639677204963885,
+      "agreement_with_clean": 0.9577777777777778
+    },
+    {
+      "kind": "noise",
+      "sigma": 0.5,
+      "trials": 3,
+      "accuracy": 0.9014814814814814,
+      "accuracy_std": 0.00913246518958368,
+      "mean_confidence": 0.9357515244485449,
+      "mean_true_probability": 0.8796245321644468,
+      "mean_logit_margin": 5.641788959503174,
+      "mean_entropy": 0.1691348472877372,
+      "agreement_with_clean": 0.9014814814814814
+    },
+    {
+      "kind": "noise",
+      "sigma": 0.75,
+      "trials": 3,
+      "accuracy": 0.6829629629629629,
+      "accuracy_std": 0.010936905970543283,
+      "mean_confidence": 0.8898804507030554,
+      "mean_true_probability": 0.6669604518335491,
+      "mean_logit_margin": 4.298792997996013,
+      "mean_entropy": 0.27389704334478354,
+      "agreement_with_clean": 0.6829629629629629
+    },
+    {
+      "kind": "noise",
+      "sigma": 1.0,
+      "trials": 3,
+      "accuracy": 0.5592592592592592,
+      "accuracy_std": 0.015216769321610465,
+      "mean_confidence": 0.8685376801752506,
+      "mean_true_probability": 0.5539157373952812,
+      "mean_logit_margin": 3.820911248524984,
+      "mean_entropy": 0.3238209623632299,
+      "agreement_with_clean": 0.5592592592592592
+    },
+    {
+      "kind": "noise",
+      "sigma": 1.25,
+      "trials": 3,
+      "accuracy": 0.49333333333333335,
+      "accuracy_std": 0.004800548665487292,
+      "mean_confidence": 0.8647098179452165,
+      "mean_true_probability": 0.4899257601841078,
+      "mean_logit_margin": 3.750594695409139,
+      "mean_entropy": 0.32961189279602593,
+      "agreement_with_clean": 0.49333333333333335
+    },
+    {
+      "kind": "noise",
+      "sigma": 1.5,
+      "trials": 3,
+      "accuracy": 0.4525925925925926,
+      "accuracy_std": 0.021494249079328762,
+      "mean_confidence": 0.866826026415786,
+      "mean_true_probability": 0.44291945798176346,
+      "mean_logit_margin": 3.8476922512054443,
+      "mean_entropy": 0.3228552069217274,
+      "agreement_with_clean": 0.4525925925925926
+    },
+    {
+      "kind": "noise",
+      "sigma": 2.0,
+      "trials": 3,
+      "accuracy": 0.41185185185185186,
+      "accuracy_std": 0.017245106261959724,
+      "mean_confidence": 0.8763768478243525,
+      "mean_true_probability": 0.4084898340560463,
+      "mean_logit_margin": 3.9142375787099204,
+      "mean_entropy": 0.3097633696458357,
+      "agreement_with_clean": 0.41185185185185186
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/17-robustness-testing/experiments/noise-sweep/results/figures/accuracy-vs-noise.png",
+    "D:/projects/2026/mica/17-robustness-testing/experiments/noise-sweep/results/figures/confidence-vs-noise.png"
+  ],
+  "notes": [
+    "The model is the committed image-tiny-cnn; images are freshly generated synthetic patterns from seed 99, not the training split.",
+    "Noise is additive Gaussian per pixel and inputs are clipped to [0, 1] afterwards, as a camera pipeline would clip.",
+    "Three independent noise draws are averaged per sigma; the clean prediction is fixed once per image.",
+    "Accuracy is against the true labels of the clean images, so a noisy image that changes the argmax counts as an error even if the visual class is ambiguous.",
+    "Confidence is the largest softmax probability; true-class probability is the softmax value of the labelled class.",
+    "The logit margin is the difference between the two largest logits, reported in logits rather than probability.",
+    "Degradation is not a sensor measurement: there is no optics, exposure, colour pipeline, compression or MCU capture path.",
+    "The synthetic classes are well separated, so the model tolerates substantial noise before accuracy falls.",
+    "A single 1,299-parameter model and one data generator; do not generalise the threshold to other models or tasks.",
+    "This is a desktop experiment."
+  ]
+}

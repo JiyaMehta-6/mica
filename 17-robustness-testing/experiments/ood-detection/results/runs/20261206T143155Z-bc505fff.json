@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T143155Z-bc505fff",
+  "timestamp_utc": "2026-12-06T14:31:55+00:00",
+  "experiment": {
+    "domain": "17-robustness-testing",
+    "name": "ood-detection",
+    "title": "Out-of-distribution detection with confidence and energy scores",
+    "description": "Compare max softmax, max logit and energy scores on uniform noise, inverted images, checkerboards and heavily noised images.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "model": "image-tiny-cnn",
+    "n_per_class": 150,
+    "data_noise": 0.15,
+    "evaluation_seed": 99,
+    "ood_seed": 1234,
+    "ood_types": [
+      "uniform",
+      "inverted",
+      "checker",
+      "noise_1p5"
+    ],
+    "noise_sigma": 1.5,
+    "temperature": 1.0
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-06T14:31:55+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "model": {
+      "value": "image-tiny-cnn",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "id_samples": {
+      "value": 450,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "ood_types": {
+      "value": 4,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "ood_samples_per_type": {
+      "value": 450,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "pooled_energy_auroc": {
+      "value": 0.7781555555555556,
+      "unit": "AUROC",
+      "direction": "higher"
+    },
+    "pooled_max_softmax_auroc": {
+      "value": 0.6922172839506173,
+      "unit": "AUROC",
+      "direction": "higher"
+    },
+    "pooled_max_logit_auroc": {
+      "value": 0.7781530864197531,
+      "unit": "AUROC",
+      "direction": "higher"
+    },
+    "uniform_energy_auroc": {
+      "value": 0.9678962962962963,
+      "unit": "AUROC",
+      "direction": "higher"
+    },
+    "inverted_energy_auroc": {
+      "value": 0.6000790123456791,
+      "unit": "AUROC",
+      "direction": "higher"
+    },
+    "checker_energy_auroc": {
+      "value": 0.5511111111111111,
+      "unit": "AUROC",
+      "direction": "higher"
+    },
+    "noise_1p5_energy_auroc": {
+      "value": 0.9935358024691358,
+      "unit": "AUROC",
+      "direction": "higher"
+    },
+    "uniform_confidence_auroc": {
+      "value": 0.9427061728395062,
+      "unit": "AUROC",
+      "direction": "higher"
+    },
+    "checker_confidence_auroc": {
+      "value": 0.3422222222222222,
+      "unit": "AUROC",
+      "direction": "higher"
+    },
+    "pooled_energy_tpr_at_5pct_fpr": {
+      "value": 0.48777777777777775,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "pooled_confidence_tpr_at_5pct_fpr": {
+      "value": 0.4677777777777778,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "id_mean_confidence": {
+      "value": 0.9999807232532582,
+      "unit": "probability",
+      "direction": "neutral"
+    },
+    "ood_mean_confidence": {
+      "value": 0.9581366686472794,
+      "unit": "probability",
+      "direction": "neutral"
+    },
+    "id_mean_energy": {
+      "value": -8.291800695573617,
+      "unit": "energy",
+      "direction": "neutral"
+    },
+    "ood_mean_energy": {
+      "value": -5.187690521173904,
+      "unit": "energy",
+      "direction": "neutral"
+    },
+    "temperature": {
+      "value": 1.0,
+      "unit": "scalar",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "ood",
+      "ood_type": "uniform",
+      "score": "energy",
+      "auroc": 0.9678962962962963,
+      "tpr_at_5pct_fpr": 0.8044444444444444,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -5.351998903429385,
+      "id_mean": -8.291800695573617,
+      "ood_mean": -3.9530335713950637,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "ood",
+      "ood_type": "uniform",
+      "score": "max_softmax",
+      "auroc": 0.9427061728395062,
+      "tpr_at_5pct_fpr": 0.7333333333333333,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -0.9999085219037938,
+      "id_mean": -0.9999807232532582,
+      "ood_mean": -0.9902677729376483,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "ood",
+      "ood_type": "uniform",
+      "score": "max_logit",
+      "auroc": 0.9678913580246914,
+      "tpr_at_5pct_fpr": 0.8044444444444444,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -5.351905822753906,
+      "id_mean": -8.29178141646915,
+      "ood_mean": -3.9421483537885877,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "ood",
+      "ood_type": "inverted",
+      "score": "energy",
+      "auroc": 0.6000790123456791,
+      "tpr_at_5pct_fpr": 0.18666666666666668,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -5.351998903429385,
+      "id_mean": -8.291800695573617,
+      "ood_mean": -7.256306762614184,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "ood",
+      "ood_type": "inverted",
+      "score": "max_softmax",
+      "auroc": 0.49031604938271606,
+      "tpr_at_5pct_fpr": 0.17555555555555555,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -0.9999085219037938,
+      "id_mean": -0.9999807232532582,
+      "ood_mean": -0.989895881480413,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "ood",
+      "ood_type": "inverted",
+      "score": "max_logit",
+      "auroc": 0.6000790123456791,
+      "tpr_at_5pct_fpr": 0.18666666666666668,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -5.351905822753906,
+      "id_mean": -8.29178141646915,
+      "ood_mean": -7.244155413442188,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "ood",
+      "ood_type": "checker",
+      "score": "energy",
+      "auroc": 0.5511111111111111,
+      "tpr_at_5pct_fpr": 0.0,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -5.351998903429385,
+      "id_mean": -8.291800695573617,
+      "ood_mean": -7.965783454421411,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "ood",
+      "ood_type": "checker",
+      "score": "max_softmax",
+      "auroc": 0.3422222222222222,
+      "tpr_at_5pct_fpr": 0.0,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -0.9999085219037938,
+      "id_mean": -0.9999807232532582,
+      "ood_mean": -0.9999988700522905,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "ood",
+      "ood_type": "checker",
+      "score": "max_logit",
+      "auroc": 0.5511111111111111,
+      "tpr_at_5pct_fpr": 0.0,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -5.351905822753906,
+      "id_mean": -8.29178141646915,
+      "ood_mean": -7.9657823244730634,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "ood",
+      "ood_type": "noise_1p5",
+      "score": "energy",
+      "auroc": 0.9935358024691358,
+      "tpr_at_5pct_fpr": 0.96,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -5.351998903429385,
+      "id_mean": -8.291800695573617,
+      "ood_mean": -1.575638296264956,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "ood",
+      "ood_type": "noise_1p5",
+      "score": "max_softmax",
+      "auroc": 0.9936246913580247,
+      "tpr_at_5pct_fpr": 0.9622222222222222,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -0.9999085219037938,
+      "id_mean": -0.9999807232532582,
+      "ood_mean": -0.852384150118766,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "ood",
+      "ood_type": "noise_1p5",
+      "score": "max_logit",
+      "auroc": 0.9935308641975309,
+      "tpr_at_5pct_fpr": 0.96,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -5.351905822753906,
+      "id_mean": -8.29178141646915,
+      "ood_mean": -1.3926073023883834,
+      "id_samples": 450,
+      "ood_samples": 450
+    },
+    {
+      "kind": "pooled",
+      "ood_type": "all",
+      "score": "energy",
+      "auroc": 0.7781555555555556,
+      "tpr_at_5pct_fpr": 0.48777777777777775,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -5.351998903429385,
+      "id_mean": -8.291800695573617,
+      "ood_mean": -5.187690521173904,
+      "id_samples": 450,
+      "ood_samples": 1800
+    },
+    {
+      "kind": "pooled",
+      "ood_type": "all",
+      "score": "max_softmax",
+      "auroc": 0.6922172839506173,
+      "tpr_at_5pct_fpr": 0.4677777777777778,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -0.9999085219037938,
+      "id_mean": -0.9999807232532582,
+      "ood_mean": -0.9581366686472794,
+      "id_samples": 450,
+      "ood_samples": 1800
+    },
+    {
+      "kind": "pooled",
+      "ood_type": "all",
+      "score": "max_logit",
+      "auroc": 0.7781530864197531,
+      "tpr_at_5pct_fpr": 0.48777777777777775,
+      "measured_fpr": 0.04888888888888889,
+      "threshold": -5.351905822753906,
+      "id_mean": -8.29178141646915,
+      "ood_mean": -5.136173348523055,
+      "id_samples": 450,
+      "ood_samples": 1800
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/17-robustness-testing/experiments/ood-detection/results/figures/auroc-by-ood-type.png"
+  ],
+  "notes": [
+    "The classifier is the committed image-tiny-cnn, trained on three synthetic patterns; OOD inputs were never seen in training.",
+    "In-distribution evaluation uses 450 freshly generated images from seed 99, not the training split.",
+    "Uniform noise is U(0, 1) per pixel; inverted is 1 \u2212 x; checker is an alternating 0/1 board; noise_1p5 adds N(0, 1.5) and clips to [0, 1].",
+    "Max softmax and max logit are negated before AUROC so that higher means more out-of-distribution, matching the energy score.",
+    "Energy is \u2212logsumexp(logits) at temperature 1; lower energy is more in-distribution.",
+    "The threshold for the 5% FPR column is the 95th percentile of in-distribution scores; the measured FPR on the supplied negatives is reported per row.",
+    "The four OOD types are not equally difficult: noise-like inputs are far from the training manifold, while inverted or checker patterns can still produce confident logits.",
+    "High confidence on OOD inputs is a failure of the confidence score, not evidence that the inputs are in-distribution.",
+    "AUROC measures ranking, not calibration; a high AUROC does not set a usable threshold by itself.",
+    "No real OOD dataset, no near-OOD examples and no production model were used; this is a desktop demonstration.",
+    "This is a desktop experiment."
+  ]
+}

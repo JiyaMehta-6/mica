@@ -43,7 +43,7 @@ an analysis of the trade-offs involved.
 | 14 | [Thermal Characterization](14-thermal-characterization/) | Frequency scaling, throttling, sustained performance | Implemented (simulated hardware) |
 | 15 | [Numerical Correctness](15-numerical-correctness/) | FP32 vs integer parity, accumulation error, saturation | Implemented (desktop) |
 | 16 | [Functional Testing](16-functional-testing/) | Unit/integration tests, golden datasets, regression reports | Implemented (desktop) |
-| 17 | [Robustness Testing](17-robustness-testing/) | Noise, missing data, OOD inputs, drift, confidence degradation | Planned |
+| 17 | [Robustness Testing](17-robustness-testing/) | Noise, missing data, OOD inputs, drift, confidence degradation | Implemented (desktop) |
 | 18 | [Stress, Fuzz & Endurance](18-stress-fuzz-endurance/) | Soak tests, fuzzing, leak detection, resource exhaustion | Implemented (desktop) |
 | 19 | [Fault Tolerance](19-fault-tolerance/) | Watchdogs, fault injection, brownout, safe states, recovery time | Planned |
 | 20 | [Deployment & Security](20-deployment-portability-security/) | TFLM, CMSIS-NN, ESP-NN, OTA, signing, rollback | Planned |

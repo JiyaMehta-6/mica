@@ -1,0 +1,11 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "n_per_class": 150,
+  "data_noise": 0.15,
+  "evaluation_seed": 99,
+  "ood_seed": 1234,
+  "ood_types": ["uniform", "inverted", "checker", "noise_1p5"],
+  "noise_sigma": 1.5,
+  "temperature": 1.0
+}

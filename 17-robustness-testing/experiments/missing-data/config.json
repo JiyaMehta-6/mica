@@ -1,0 +1,10 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "n_per_class": 150,
+  "data_noise": 0.15,
+  "evaluation_seed": 99,
+  "fractions": [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+  "modes": ["pixels", "rows", "block"],
+  "fills": ["zero", "mean"]
+}

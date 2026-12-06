@@ -176,6 +176,7 @@ DOMAINS: tuple[Domain, ...] = (
         "Robustness & Distribution Shift",
         "Noise injection, missing data, out-of-distribution inputs, drift "
         "detection, confidence degradation and robustness evaluation.",
+        status="implemented",
     ),
     Domain(
         "18",

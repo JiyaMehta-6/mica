@@ -1,0 +1,835 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261206T142948Z-9deed0f4",
+  "timestamp_utc": "2026-12-06T14:29:48+00:00",
+  "experiment": {
+    "domain": "17-robustness-testing",
+    "name": "missing-data",
+    "title": "Accuracy under missing pixels, rows and blocks",
+    "description": "Remove increasing fractions of 8x8 inputs as random pixels, whole rows or a square block; compare zero fill with observed-mean fill.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "model": "image-tiny-cnn",
+    "n_per_class": 150,
+    "data_noise": 0.15,
+    "evaluation_seed": 99,
+    "fractions": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "modes": [
+      "pixels",
+      "rows",
+      "block"
+    ],
+    "fills": [
+      "zero",
+      "mean"
+    ]
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-06T14:29:48+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "model": {
+      "value": "image-tiny-cnn",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "evaluation_samples": {
+      "value": 450,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "configurations": {
+      "value": 60,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "clean_accuracy": {
+      "value": 1.0,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "pixels_zero_10": {
+      "value": 0.9533333333333334,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "pixels_mean_10": {
+      "value": 0.9977777777777778,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "pixels_zero_50": {
+      "value": 0.38,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "pixels_mean_50": {
+      "value": 0.7711111111111111,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "rows_zero_50": {
+      "value": 0.5244444444444445,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "rows_mean_50": {
+      "value": 0.8244444444444444,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "block_zero_10": {
+      "value": 0.8311111111111111,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "block_mean_10": {
+      "value": 0.9888888888888889,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "mean_fill_gain_pixels_50": {
+      "value": 0.3911111111111111,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "mean_fill_gain_rows_50": {
+      "value": 0.29999999999999993,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "mean_fill_gain_block_10": {
+      "value": 0.1577777777777778,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "pixels_mean_max_fraction_above_90": {
+      "value": 0.4,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "rows_mean_max_fraction_above_90": {
+      "value": 0.4,
+      "unit": "fraction",
+      "direction": "higher"
+    },
+    "block_mean_max_fraction_above_90": {
+      "value": 0.1,
+      "unit": "fraction",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "zero",
+      "requested_fraction": 0.0,
+      "actual_fraction": 0.0,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9999807232532582,
+      "mean_true_probability": 0.9999807232532582,
+      "agreement_with_clean": 1.0
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "zero",
+      "requested_fraction": 0.1,
+      "actual_fraction": 0.09760416666666667,
+      "accuracy": 0.9533333333333334,
+      "mean_confidence": 0.9880597224046527,
+      "mean_true_probability": 0.9532496234294222,
+      "agreement_with_clean": 0.9533333333333334
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "zero",
+      "requested_fraction": 0.2,
+      "actual_fraction": 0.19604166666666667,
+      "accuracy": 0.8488888888888889,
+      "mean_confidence": 0.9598478916977153,
+      "mean_true_probability": 0.8413037522658188,
+      "agreement_with_clean": 0.8488888888888889
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "zero",
+      "requested_fraction": 0.3,
+      "actual_fraction": 0.29614583333333333,
+      "accuracy": 0.6488888888888888,
+      "mean_confidence": 0.940761066150918,
+      "mean_true_probability": 0.6485954339684987,
+      "agreement_with_clean": 0.6488888888888888
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "zero",
+      "requested_fraction": 0.4,
+      "actual_fraction": 0.4017013888888889,
+      "accuracy": 0.49777777777777776,
+      "mean_confidence": 0.9551431087079391,
+      "mean_true_probability": 0.5023603687711005,
+      "agreement_with_clean": 0.49777777777777776
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "zero",
+      "requested_fraction": 0.5,
+      "actual_fraction": 0.4998958333333333,
+      "accuracy": 0.38,
+      "mean_confidence": 0.9734003922406156,
+      "mean_true_probability": 0.3898786802067855,
+      "agreement_with_clean": 0.38
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "zero",
+      "requested_fraction": 0.6,
+      "actual_fraction": 0.6050694444444444,
+      "accuracy": 0.3466666666666667,
+      "mean_confidence": 0.9887374093123331,
+      "mean_true_probability": 0.35426774865200433,
+      "agreement_with_clean": 0.3466666666666667
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "zero",
+      "requested_fraction": 0.7,
+      "actual_fraction": 0.6992361111111111,
+      "accuracy": 0.33555555555555555,
+      "mean_confidence": 0.9978767532062814,
+      "mean_true_probability": 0.33755279600073057,
+      "agreement_with_clean": 0.33555555555555555
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "zero",
+      "requested_fraction": 0.8,
+      "actual_fraction": 0.8053125,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.9998651664682555,
+      "mean_true_probability": 0.3334669596251096,
+      "agreement_with_clean": 0.3333333333333333
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "zero",
+      "requested_fraction": 0.9,
+      "actual_fraction": 0.9026041666666667,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.9999993493186364,
+      "mean_true_probability": 0.33333357722037327,
+      "agreement_with_clean": 0.3333333333333333
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "mean",
+      "requested_fraction": 0.0,
+      "actual_fraction": 0.0,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9999807232532582,
+      "mean_true_probability": 0.9999807232532582,
+      "agreement_with_clean": 1.0
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "mean",
+      "requested_fraction": 0.1,
+      "actual_fraction": 0.10024305555555556,
+      "accuracy": 0.9977777777777778,
+      "mean_confidence": 0.9982454799986304,
+      "mean_true_probability": 0.9969833008723392,
+      "agreement_with_clean": 0.9977777777777778
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "mean",
+      "requested_fraction": 0.2,
+      "actual_fraction": 0.19930555555555557,
+      "accuracy": 0.9911111111111112,
+      "mean_confidence": 0.9911200911655784,
+      "mean_true_probability": 0.9873774390704821,
+      "agreement_with_clean": 0.9911111111111112
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "mean",
+      "requested_fraction": 0.3,
+      "actual_fraction": 0.3032986111111111,
+      "accuracy": 0.9755555555555555,
+      "mean_confidence": 0.9786217601324259,
+      "mean_true_probability": 0.9627213353980242,
+      "agreement_with_clean": 0.9755555555555555
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "mean",
+      "requested_fraction": 0.4,
+      "actual_fraction": 0.39684027777777775,
+      "accuracy": 0.9022222222222223,
+      "mean_confidence": 0.9545785447091546,
+      "mean_true_probability": 0.8829487841700019,
+      "agreement_with_clean": 0.9022222222222223
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "mean",
+      "requested_fraction": 0.5,
+      "actual_fraction": 0.49569444444444444,
+      "accuracy": 0.7711111111111111,
+      "mean_confidence": 0.9307338103126993,
+      "mean_true_probability": 0.7581324285870524,
+      "agreement_with_clean": 0.7711111111111111
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "mean",
+      "requested_fraction": 0.6,
+      "actual_fraction": 0.5973611111111111,
+      "accuracy": 0.62,
+      "mean_confidence": 0.9172022177479444,
+      "mean_true_probability": 0.6288561560590501,
+      "agreement_with_clean": 0.62
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "mean",
+      "requested_fraction": 0.7,
+      "actual_fraction": 0.6994791666666667,
+      "accuracy": 0.5333333333333333,
+      "mean_confidence": 0.9235716793956428,
+      "mean_true_probability": 0.5277413908712277,
+      "agreement_with_clean": 0.5333333333333333
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "mean",
+      "requested_fraction": 0.8,
+      "actual_fraction": 0.8055555555555556,
+      "accuracy": 0.44,
+      "mean_confidence": 0.9528763069364811,
+      "mean_true_probability": 0.44891601265179487,
+      "agreement_with_clean": 0.44
+    },
+    {
+      "kind": "missing",
+      "mode": "pixels",
+      "fill": "mean",
+      "requested_fraction": 0.9,
+      "actual_fraction": 0.9022916666666667,
+      "accuracy": 0.41555555555555557,
+      "mean_confidence": 0.9711057575696862,
+      "mean_true_probability": 0.4154786863508048,
+      "agreement_with_clean": 0.41555555555555557
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "zero",
+      "requested_fraction": 0.0,
+      "actual_fraction": 0.0,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9999807232532582,
+      "mean_true_probability": 0.9999807232532582,
+      "agreement_with_clean": 1.0
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "zero",
+      "requested_fraction": 0.1,
+      "actual_fraction": 0.125,
+      "accuracy": 0.9222222222222223,
+      "mean_confidence": 0.9688202923638748,
+      "mean_true_probability": 0.9191604149321242,
+      "agreement_with_clean": 0.9222222222222223
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "zero",
+      "requested_fraction": 0.2,
+      "actual_fraction": 0.25,
+      "accuracy": 0.7711111111111111,
+      "mean_confidence": 0.9560351217305677,
+      "mean_true_probability": 0.7667723703200507,
+      "agreement_with_clean": 0.7711111111111111
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "zero",
+      "requested_fraction": 0.3,
+      "actual_fraction": 0.25,
+      "accuracy": 0.7355555555555555,
+      "mean_confidence": 0.9474438388763711,
+      "mean_true_probability": 0.7336345963526546,
+      "agreement_with_clean": 0.7355555555555555
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "zero",
+      "requested_fraction": 0.4,
+      "actual_fraction": 0.375,
+      "accuracy": 0.5822222222222222,
+      "mean_confidence": 0.9578213113457592,
+      "mean_true_probability": 0.5907403352858506,
+      "agreement_with_clean": 0.5822222222222222
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "zero",
+      "requested_fraction": 0.5,
+      "actual_fraction": 0.5,
+      "accuracy": 0.5244444444444445,
+      "mean_confidence": 0.9728429766148841,
+      "mean_true_probability": 0.5253681240951388,
+      "agreement_with_clean": 0.5244444444444445
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "zero",
+      "requested_fraction": 0.6,
+      "actual_fraction": 0.625,
+      "accuracy": 0.4577777777777778,
+      "mean_confidence": 0.9832364804261259,
+      "mean_true_probability": 0.46171309228937407,
+      "agreement_with_clean": 0.4577777777777778
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "zero",
+      "requested_fraction": 0.7,
+      "actual_fraction": 0.75,
+      "accuracy": 0.4266666666666667,
+      "mean_confidence": 0.9896620737089394,
+      "mean_true_probability": 0.4286558253317051,
+      "agreement_with_clean": 0.4266666666666667
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "zero",
+      "requested_fraction": 0.8,
+      "actual_fraction": 0.75,
+      "accuracy": 0.42,
+      "mean_confidence": 0.9908658121008116,
+      "mean_true_probability": 0.4214875180121442,
+      "agreement_with_clean": 0.42
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "zero",
+      "requested_fraction": 0.9,
+      "actual_fraction": 0.875,
+      "accuracy": 0.3688888888888889,
+      "mean_confidence": 0.9945691136287617,
+      "mean_true_probability": 0.3697757798693747,
+      "agreement_with_clean": 0.3688888888888889
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "mean",
+      "requested_fraction": 0.0,
+      "actual_fraction": 0.0,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9999807232532582,
+      "mean_true_probability": 0.9999807232532582,
+      "agreement_with_clean": 1.0
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "mean",
+      "requested_fraction": 0.1,
+      "actual_fraction": 0.125,
+      "accuracy": 0.9844444444444445,
+      "mean_confidence": 0.994566524215684,
+      "mean_true_probability": 0.9854942811431606,
+      "agreement_with_clean": 0.9844444444444445
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "mean",
+      "requested_fraction": 0.2,
+      "actual_fraction": 0.25,
+      "accuracy": 0.9711111111111111,
+      "mean_confidence": 0.9887523290526762,
+      "mean_true_probability": 0.9643064195587905,
+      "agreement_with_clean": 0.9711111111111111
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "mean",
+      "requested_fraction": 0.3,
+      "actual_fraction": 0.25,
+      "accuracy": 0.9844444444444445,
+      "mean_confidence": 0.9888499910627857,
+      "mean_true_probability": 0.9768570365838936,
+      "agreement_with_clean": 0.9844444444444445
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "mean",
+      "requested_fraction": 0.4,
+      "actual_fraction": 0.375,
+      "accuracy": 0.9,
+      "mean_confidence": 0.9776858838125243,
+      "mean_true_probability": 0.8904051094677914,
+      "agreement_with_clean": 0.9
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "mean",
+      "requested_fraction": 0.5,
+      "actual_fraction": 0.5,
+      "accuracy": 0.8244444444444444,
+      "mean_confidence": 0.9546979416304416,
+      "mean_true_probability": 0.8094400243632912,
+      "agreement_with_clean": 0.8244444444444444
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "mean",
+      "requested_fraction": 0.6,
+      "actual_fraction": 0.625,
+      "accuracy": 0.72,
+      "mean_confidence": 0.929437785017545,
+      "mean_true_probability": 0.7141631947308259,
+      "agreement_with_clean": 0.72
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "mean",
+      "requested_fraction": 0.7,
+      "actual_fraction": 0.75,
+      "accuracy": 0.5822222222222222,
+      "mean_confidence": 0.920756896410698,
+      "mean_true_probability": 0.5677590506770038,
+      "agreement_with_clean": 0.5822222222222222
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "mean",
+      "requested_fraction": 0.8,
+      "actual_fraction": 0.75,
+      "accuracy": 0.5311111111111111,
+      "mean_confidence": 0.9302061279840526,
+      "mean_true_probability": 0.5301395120592434,
+      "agreement_with_clean": 0.5311111111111111
+    },
+    {
+      "kind": "missing",
+      "mode": "rows",
+      "fill": "mean",
+      "requested_fraction": 0.9,
+      "actual_fraction": 0.875,
+      "accuracy": 0.4022222222222222,
+      "mean_confidence": 0.9559817153158257,
+      "mean_true_probability": 0.40755865758506216,
+      "agreement_with_clean": 0.4022222222222222
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "zero",
+      "requested_fraction": 0.0,
+      "actual_fraction": 0.0,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9999807232532582,
+      "mean_true_probability": 0.9999807232532582,
+      "agreement_with_clean": 1.0
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "zero",
+      "requested_fraction": 0.1,
+      "actual_fraction": 0.140625,
+      "accuracy": 0.8311111111111111,
+      "mean_confidence": 0.9683948683852547,
+      "mean_true_probability": 0.8341131550965067,
+      "agreement_with_clean": 0.8311111111111111
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "zero",
+      "requested_fraction": 0.2,
+      "actual_fraction": 0.25,
+      "accuracy": 0.6333333333333333,
+      "mean_confidence": 0.9447898208595623,
+      "mean_true_probability": 0.6201817015533829,
+      "agreement_with_clean": 0.6333333333333333
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "zero",
+      "requested_fraction": 0.3,
+      "actual_fraction": 0.25,
+      "accuracy": 0.5622222222222222,
+      "mean_confidence": 0.9369998337382446,
+      "mean_true_probability": 0.5693718245716836,
+      "agreement_with_clean": 0.5622222222222222
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "zero",
+      "requested_fraction": 0.4,
+      "actual_fraction": 0.390625,
+      "accuracy": 0.3488888888888889,
+      "mean_confidence": 0.9858795154869944,
+      "mean_true_probability": 0.35749756407165795,
+      "agreement_with_clean": 0.3488888888888889
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "zero",
+      "requested_fraction": 0.5,
+      "actual_fraction": 0.5625,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.9999904797439112,
+      "mean_true_probability": 0.33334248138282396,
+      "agreement_with_clean": 0.3333333333333333
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "zero",
+      "requested_fraction": 0.6,
+      "actual_fraction": 0.5625,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.9999850459190048,
+      "mean_true_probability": 0.33334757801345266,
+      "agreement_with_clean": 0.3333333333333333
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "zero",
+      "requested_fraction": 0.7,
+      "actual_fraction": 0.765625,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.9999999864115752,
+      "mean_true_probability": 0.33333333781455504,
+      "agreement_with_clean": 0.3333333333333333
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "zero",
+      "requested_fraction": 0.8,
+      "actual_fraction": 0.765625,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.999999986013689,
+      "mean_true_probability": 0.33333333775355867,
+      "agreement_with_clean": 0.3333333333333333
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "zero",
+      "requested_fraction": 0.9,
+      "actual_fraction": 1.0,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.999999992119691,
+      "mean_true_probability": 0.3333333333333332,
+      "agreement_with_clean": 0.3333333333333333
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "mean",
+      "requested_fraction": 0.0,
+      "actual_fraction": 0.0,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9999807232532582,
+      "mean_true_probability": 0.9999807232532582,
+      "agreement_with_clean": 1.0
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "mean",
+      "requested_fraction": 0.1,
+      "actual_fraction": 0.140625,
+      "accuracy": 0.9888888888888889,
+      "mean_confidence": 0.9881510161378296,
+      "mean_true_probability": 0.9831366589794054,
+      "agreement_with_clean": 0.9888888888888889
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "mean",
+      "requested_fraction": 0.2,
+      "actual_fraction": 0.25,
+      "accuracy": 0.8955555555555555,
+      "mean_confidence": 0.9544257821754946,
+      "mean_true_probability": 0.8843431203184812,
+      "agreement_with_clean": 0.8955555555555555
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "mean",
+      "requested_fraction": 0.3,
+      "actual_fraction": 0.25,
+      "accuracy": 0.8977777777777778,
+      "mean_confidence": 0.9490074607821457,
+      "mean_true_probability": 0.8914833217339547,
+      "agreement_with_clean": 0.8977777777777778
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "mean",
+      "requested_fraction": 0.4,
+      "actual_fraction": 0.390625,
+      "accuracy": 0.6422222222222222,
+      "mean_confidence": 0.9291204315393624,
+      "mean_true_probability": 0.6417640212041921,
+      "agreement_with_clean": 0.6422222222222222
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "mean",
+      "requested_fraction": 0.5,
+      "actual_fraction": 0.5625,
+      "accuracy": 0.38,
+      "mean_confidence": 0.9622376552045486,
+      "mean_true_probability": 0.39488288247629416,
+      "agreement_with_clean": 0.38
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "mean",
+      "requested_fraction": 0.6,
+      "actual_fraction": 0.5625,
+      "accuracy": 0.3933333333333333,
+      "mean_confidence": 0.9516782533664544,
+      "mean_true_probability": 0.3986550842304203,
+      "agreement_with_clean": 0.3933333333333333
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "mean",
+      "requested_fraction": 0.7,
+      "actual_fraction": 0.765625,
+      "accuracy": 0.2911111111111111,
+      "mean_confidence": 0.9649802071279686,
+      "mean_true_probability": 0.29947471677594495,
+      "agreement_with_clean": 0.2911111111111111
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "mean",
+      "requested_fraction": 0.8,
+      "actual_fraction": 0.765625,
+      "accuracy": 0.31333333333333335,
+      "mean_confidence": 0.9619346279431347,
+      "mean_true_probability": 0.31429485754828673,
+      "agreement_with_clean": 0.31333333333333335
+    },
+    {
+      "kind": "missing",
+      "mode": "block",
+      "fill": "mean",
+      "requested_fraction": 0.9,
+      "actual_fraction": 1.0,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.999999992119691,
+      "mean_true_probability": 0.3333333333333332,
+      "agreement_with_clean": 0.3333333333333333
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/17-robustness-testing/experiments/missing-data/results/figures/accuracy-vs-missing-fraction.png"
+  ],
+  "notes": [
+    "The model is the committed image-tiny-cnn evaluated on 450 freshly generated synthetic images from seed 99.",
+    "Masks are generated deterministically from the base seed, mode, fill and fraction index; the same images are reused across configurations.",
+    "Pixels removes individual elements independently; rows removes whole spatial rows; block removes a square of side round(sqrt(fraction) * 8).",
+    "The requested fraction is not exact for rows and blocks because whole rows or an integer square are removed; actual_fraction is reported per row.",
+    "Zero fill leaves the missing entries at 0; mean fill replaces them with the mean of the observed elements of the same sample.",
+    "Mean filling is per sample, not a running statistic, so it cannot be used before the whole input arrives.",
+    "A fully masked sample would be filled with zero under mean fill; this does not occur for fractions below 1.0 except at 1.0, which is not tested.",
+    "The 8x8 image is small; a 2x2 or 3x3 block is a large part of the field of view, so block corruption is harsher than the same pixel fraction.",
+    "This models missing values, not a physical dead pixel, stuck bus or broken sensor. No hardware was used.",
+    "This is a desktop experiment."
+  ]
+}

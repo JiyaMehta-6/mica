@@ -1,0 +1,16 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,evaluation_samples,450,samples,neutral
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,noise_levels,13,settings,neutral
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,trials,3,trials,neutral
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,clean_accuracy,1.0,fraction,higher
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,sigma_for_90pct_accuracy,0.75,noise std,higher
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,sigma_for_50pct_accuracy,1.25,noise std,higher
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,accuracy_at_0.5,0.9014814814814814,fraction,higher
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,accuracy_at_1.0,0.5592592592592592,fraction,higher
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,accuracy_at_2.0,0.41185185185185186,fraction,higher
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,confidence_at_1.0,0.8685376801752506,probability,higher
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,confidence_at_2.0,0.8763768478243525,probability,higher
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,true_probability_at_1.0,0.5539157373952812,probability,higher
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,agreement_at_1.0,0.5592592592592592,fraction,higher
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,accuracy_drop_at_1.0,0.44074074074074077,fraction,lower
+20261206T142946Z-5d87c13e,2026-12-06T14:29:46+00:00,17-robustness-testing,noise-sweep,desktop,2026,confidence_drop_at_2.0,0.12360387542890561,probability,lower

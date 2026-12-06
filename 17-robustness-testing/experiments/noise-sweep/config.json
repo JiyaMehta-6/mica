@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "n_per_class": 150,
+  "data_noise": 0.15,
+  "evaluation_seed": 99,
+  "noise_sigmas": [0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0],
+  "trials": 3
+}
