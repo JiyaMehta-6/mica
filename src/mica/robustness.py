@@ -76,6 +76,73 @@ def predictive_entropy(probabilities: np.ndarray) -> np.ndarray:
     return -np.sum(array * np.log(np.clip(array, 1e-12, None)), axis=1)
 
 
+def negative_log_likelihood(
+    logits: np.ndarray,
+    labels: np.ndarray,
+    *,
+    temperature: float = 1.0,
+) -> float:
+    """Mean negative log-likelihood after temperature scaling.
+
+    ``p = softmax(logits / T)``; the NLL is the average ``-log p[label]``.
+    """
+    array = _as_2d(logits, "logits")
+    labels = np.asarray(labels, dtype=np.int64).ravel()
+    if labels.size != array.shape[0]:
+        raise ValueError("labels must have one entry per logit row")
+    if np.any(labels < 0) or np.any(labels >= array.shape[1]):
+        raise ValueError("labels must be valid class indices")
+    if temperature <= 0.0 or not np.isfinite(temperature):
+        raise ValueError("temperature must be finite and positive")
+    scaled = array / temperature
+    maximum = np.max(scaled, axis=1)
+    log_sum_exp = maximum + np.log(
+        np.sum(np.exp(scaled - maximum[:, None]), axis=1)
+    )
+    selected = scaled[np.arange(array.shape[0]), labels]
+    return float(np.mean(log_sum_exp - selected))
+
+
+def fit_temperature(
+    logits: np.ndarray,
+    labels: np.ndarray,
+    *,
+    minimum: float = 0.05,
+    maximum: float = 20.0,
+    grid_points: int = 400,
+) -> dict[str, float]:
+    """Choose a single temperature by minimising validation NLL on a grid.
+
+    A deterministic log-spaced grid is used instead of an optimiser so the
+    result does not depend on an initial value or a convergence tolerance. The
+    returned temperature is the best grid point; report the grid so the
+    resolution is visible.
+    """
+    if minimum <= 0.0 or maximum <= minimum:
+        raise ValueError("require 0 < minimum < maximum")
+    if grid_points < 3:
+        raise ValueError("grid_points must be >= 3")
+    array = _as_2d(logits, "logits")
+    labels = np.asarray(labels, dtype=np.int64).ravel()
+    if labels.size != array.shape[0]:
+        raise ValueError("labels must have one entry per logit row")
+
+    grid = np.logspace(
+        np.log10(minimum), np.log10(maximum), int(grid_points)
+    )
+    losses = np.array(
+        [negative_log_likelihood(array, labels, temperature=float(t)) for t in grid]
+    )
+    best = int(np.argmin(losses))
+    return {
+        "temperature": float(grid[best]),
+        "nll": float(losses[best]),
+        "grid_min": float(minimum),
+        "grid_max": float(maximum),
+        "grid_points": int(grid_points),
+    }
+
+
 def auroc(positive_scores: np.ndarray, negative_scores: np.ndarray) -> float:
     """Area under the ROC curve for scores where higher means positive.
 

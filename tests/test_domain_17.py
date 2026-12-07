@@ -10,9 +10,11 @@ from mica.robustness import (
     auroc,
     energy_score,
     fill_masked,
+    fit_temperature,
     mask_arrays,
     max_logit,
     max_softmax,
+    negative_log_likelihood,
     predictive_entropy,
     softmax,
     tpr_at_fpr,
@@ -228,3 +230,69 @@ def test_ood_detection_result() -> None:
     )
     assert checker["auroc"] < 0.5
     assert checker["tpr_at_5pct_fpr"] == pytest.approx(0.0)
+
+
+def test_negative_log_likelihood_and_temperature_fit() -> None:
+    uniform = np.zeros((2, 2), dtype=np.float64)
+    assert negative_log_likelihood(uniform, [0, 1]) == pytest.approx(np.log(2.0))
+
+    # The model is confidently wrong; softening must lower the NLL.
+    wrong = np.array([[10.0, 0.0], [0.0, 10.0]], dtype=np.float64)
+    labels = [1, 0]
+    assert negative_log_likelihood(wrong, labels) > 5.0
+    fit = fit_temperature(wrong, labels, minimum=0.5, maximum=10.0, grid_points=50)
+    assert fit["temperature"] == pytest.approx(10.0)
+    assert fit["nll"] < negative_log_likelihood(wrong, labels)
+    assert fit["grid_min"] == 0.5 and fit["grid_max"] == 10.0
+    assert fit["grid_points"] == 50
+
+    with pytest.raises(ValueError):
+        negative_log_likelihood(uniform, [0, 2])
+    with pytest.raises(ValueError):
+        negative_log_likelihood(uniform, [0])
+    with pytest.raises(ValueError):
+        negative_log_likelihood(uniform, [0, 1], temperature=0.0)
+    with pytest.raises(ValueError):
+        fit_temperature(uniform, [0, 1], minimum=0.0)
+    with pytest.raises(ValueError):
+        fit_temperature(uniform, [0, 1], grid_points=2)
+
+
+def test_calibration_under_shift_result() -> None:
+    result = load_result("calibration-under-shift")
+    metrics = result["metrics"]
+    assert result["environment"]["kind"] == "desktop"
+    assert metrics["conditions"]["value"] == 5
+    assert metrics["validation_samples"]["value"] == 300
+    assert metrics["test_samples"]["value"] == 360
+    assert metrics["clean_accuracy"]["value"] == pytest.approx(1.0)
+    assert metrics["mean_shifted_accuracy"]["value"] == pytest.approx(
+        0.5270833333333333
+    )
+    assert metrics["worst_shifted_accuracy"]["value"] == pytest.approx(1.0 / 3.0)
+    assert metrics["clean_ece_uncalibrated"]["value"] < 1e-3
+
+    rows = {row["condition"]: row for row in result["measurements"]}
+    assert len(rows) == 5
+    assert rows["clean"]["accuracy"] == pytest.approx(1.0)
+    assert rows["clean"]["ece_uncalibrated"] < 1e-3
+    assert rows["occlusion-4x4"]["accuracy"] == pytest.approx(1.0 / 3.0)
+    assert rows["occlusion-4x4"]["mean_confidence"] > 0.99
+    assert rows["occlusion-4x4"]["ece_uncalibrated"] > 0.6
+
+    # The clean-fitted temperature is below one and makes shift worse.
+    assert metrics["clean_fitted_temperature"]["value"] < 1.0
+    assert metrics["mean_shifted_ece_clean_temperature"]["value"] > metrics[
+        "mean_shifted_ece_uncalibrated"
+    ]["value"]
+    assert metrics["clean_temperature_ece_reduction"]["value"] < 0.0
+
+    # Knowing the condition recovers part, not all, of the calibration.
+    assert metrics["mean_shifted_ece_condition_temperature"]["value"] < metrics[
+        "mean_shifted_ece_uncalibrated"
+    ]["value"]
+    assert metrics["worst_shifted_ece_condition_temperature"]["value"] < metrics[
+        "worst_shifted_ece_uncalibrated"
+    ]["value"]
+    assert metrics["condition_temperature_ece_reduction"]["value"] > 0.0
+    assert rows["occlusion-4x4"]["condition_temperature"] == pytest.approx(20.0)

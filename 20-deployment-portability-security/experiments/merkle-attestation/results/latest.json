@@ -1,0 +1,1655 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261207T103148Z-0559c337",
+  "timestamp_utc": "2026-12-07T10:31:48+00:00",
+  "experiment": {
+    "domain": "20-deployment-portability-security",
+    "name": "merkle-attestation",
+    "title": "Merkle-tree firmware attestation: proofs, localisation and cost",
+    "description": "Split a firmware image into blocks, build a Merkle tree, and measure proof size, verification cost, tamper detection and localisation against a flat digest.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "block_size": 256,
+    "block_counts": [
+      16,
+      64,
+      256
+    ],
+    "timing_repeats": 2000,
+    "max_tamper_trials_per_tree": 64
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-07T10:31:48+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "block_counts": {
+      "value": 3,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "block_size_bytes": {
+      "value": 256,
+      "unit": "bytes",
+      "direction": "neutral"
+    },
+    "largest_image_bytes": {
+      "value": 65536,
+      "unit": "bytes",
+      "direction": "neutral"
+    },
+    "tamper_trials": {
+      "value": 144,
+      "unit": "trials",
+      "direction": "neutral"
+    },
+    "tamper_detected": {
+      "value": 144,
+      "unit": "trials",
+      "direction": "higher"
+    },
+    "tamper_detection_rate": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "false_accepts": {
+      "value": 0,
+      "unit": "trials",
+      "direction": "lower"
+    },
+    "localised_trials": {
+      "value": 144,
+      "unit": "trials",
+      "direction": "higher"
+    },
+    "localisation_rate": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "flat_digest_detected": {
+      "value": 144,
+      "unit": "trials",
+      "direction": "higher"
+    },
+    "flat_digest_localised": {
+      "value": 0,
+      "unit": "trials",
+      "direction": "neutral"
+    },
+    "middle_proof_siblings": {
+      "value": 6,
+      "unit": "hashes",
+      "direction": "lower"
+    },
+    "middle_proof_bytes": {
+      "value": 192,
+      "unit": "bytes",
+      "direction": "lower"
+    },
+    "middle_verify_us": {
+      "value": 18.700000000000003,
+      "unit": "microseconds",
+      "direction": "lower"
+    },
+    "largest_proof_fraction_of_image": {
+      "value": 0.00390625,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "intact_block_accept_rate": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "record_type": "tree",
+      "block_count": 16,
+      "block_size": 256,
+      "image_bytes": 4096,
+      "depth": 4,
+      "root": "a26ffb1467d9efbad7f28cdebcccb779e208d2c81f4a6729bc0737731dddc14b",
+      "proof_siblings": 4,
+      "proof_bytes": 128,
+      "proof_fraction_of_image": 0.03125,
+      "intact_accepted": 16,
+      "intact_total": 16,
+      "tamper_trials": 16,
+      "tamper_detected": 16,
+      "false_accepts": 0,
+      "localised": 16,
+      "flat_digest_detected": 16,
+      "flat_digest_localised": 0,
+      "build_us": 61.3,
+      "prove_us": 2.1,
+      "verify_us": 11.9,
+      "flat_digest_us": 9.6
+    },
+    {
+      "record_type": "tree",
+      "block_count": 64,
+      "block_size": 256,
+      "image_bytes": 16384,
+      "depth": 6,
+      "root": "2be6fc4b45705eda27b978b664d45c8b2190a16553eab7f8033900f90b19df90",
+      "proof_siblings": 6,
+      "proof_bytes": 192,
+      "proof_fraction_of_image": 0.01171875,
+      "intact_accepted": 64,
+      "intact_total": 64,
+      "tamper_trials": 64,
+      "tamper_detected": 64,
+      "false_accepts": 0,
+      "localised": 64,
+      "flat_digest_detected": 64,
+      "flat_digest_localised": 0,
+      "build_us": 291.95,
+      "prove_us": 2.6,
+      "verify_us": 18.700000000000003,
+      "flat_digest_us": 37.900000000000006
+    },
+    {
+      "record_type": "tree",
+      "block_count": 256,
+      "block_size": 256,
+      "image_bytes": 65536,
+      "depth": 8,
+      "root": "a616d44d6979928751d8f88f8b8d3503a0bfd9936da4aa2aa2141d2fdd17cbb7",
+      "proof_siblings": 8,
+      "proof_bytes": 256,
+      "proof_fraction_of_image": 0.00390625,
+      "intact_accepted": 256,
+      "intact_total": 256,
+      "tamper_trials": 64,
+      "tamper_detected": 64,
+      "false_accepts": 0,
+      "localised": 64,
+      "flat_digest_detected": 64,
+      "flat_digest_localised": 0,
+      "build_us": 1133.6499999999999,
+      "prove_us": 2.4,
+      "verify_us": 16.55,
+      "flat_digest_us": 133.0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 0,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 1,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 2,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 3,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 4,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 5,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 6,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 7,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 8,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 9,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 10,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 11,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 12,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 13,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 14,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 16,
+      "index": 15,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 0,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 1,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 2,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 3,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 4,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 5,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 6,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 7,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 8,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 9,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 10,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 11,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 12,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 13,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 14,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 15,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 16,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 17,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 18,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 19,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 20,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 21,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 22,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 23,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 24,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 25,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 26,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 27,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 28,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 29,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 30,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 31,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 32,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 33,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 34,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 35,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 36,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 37,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 38,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 39,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 40,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 41,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 42,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 43,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 44,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 45,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 46,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 47,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 48,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 49,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 50,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 51,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 52,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 53,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 54,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 55,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 56,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 57,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 58,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 59,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 60,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 61,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 62,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 64,
+      "index": 63,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 0,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 1,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 2,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 3,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 4,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 5,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 6,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 7,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 8,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 9,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 10,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 11,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 12,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 13,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 14,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 15,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 16,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 17,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 18,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 19,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 20,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 21,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 22,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 23,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 24,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 25,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 26,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 27,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 28,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 29,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 30,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 31,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 32,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 33,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 34,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 35,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 36,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 37,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 38,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 39,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 40,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 41,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 42,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 43,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 44,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 45,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 46,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 47,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 48,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 49,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 50,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 51,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 52,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 53,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 54,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 55,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 56,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 57,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 58,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 59,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 60,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 61,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 62,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    },
+    {
+      "record_type": "tamper",
+      "block_count": 256,
+      "index": 63,
+      "proof_accepted": 0,
+      "audit_changed_count": 1,
+      "audit_localised": 1,
+      "flat_digest_detected": 1,
+      "flat_digest_localised": 0
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/20-deployment-portability-security/experiments/merkle-attestation/results/figures/proof-bytes-by-block-count.png",
+    "D:/projects/2026/mica/20-deployment-portability-security/experiments/merkle-attestation/results/figures/attestation-cost-by-block-count.png"
+  ],
+  "notes": [
+    "The Merkle root is assumed to be provisioned in immutable boot-ROM or signed storage; a replaceable root removes the authenticity guarantee.",
+    "A flat SHA-256 digest detects corruption but cannot identify the damaged block; the Merkle audit localises it exactly.",
+    "Proof verification is logarithmic in block count; full-image hashing is linear in image size.",
+    "Timings are desktop Python hashlib calls, not MCU or hardware-SHA timings.",
+    "The firmware bytes are deterministic pseudo-random data, not compiled code; block boundaries are fixed and not sector-aligned.",
+    "Tamper trials flip one byte in one block; multiple simultaneous corruptions are detected by the audit but not exhaustively tested here.",
+    "Desktop only. This is an integrity mechanism, not a secure-boot implementation."
+  ]
+}

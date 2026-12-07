@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261207T102931Z-b1b529f8",
+  "timestamp_utc": "2026-12-07T10:29:31+00:00",
+  "experiment": {
+    "domain": "17-robustness-testing",
+    "name": "calibration-under-shift",
+    "title": "Confidence calibration before and after controlled input shifts",
+    "description": "Measure ECE and NLL on clean, noisy, low-contrast, occluded and blurred images; compare one clean-fitted temperature with a condition-specific temperature.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "validation_per_class": 100,
+    "test_per_class": 120,
+    "noise_sigma": 0.6,
+    "contrast_factor": 0.5,
+    "occlusion_size": 4,
+    "bins": 15,
+    "conditions": [
+      {
+        "name": "clean",
+        "kind": "clean",
+        "value": 0.0
+      },
+      {
+        "name": "noise-0.6",
+        "kind": "noise",
+        "value": 0.6
+      },
+      {
+        "name": "contrast-0.5",
+        "kind": "contrast",
+        "value": 0.5
+      },
+      {
+        "name": "occlusion-4x4",
+        "kind": "occlusion",
+        "value": 4.0
+      },
+      {
+        "name": "blur-3x3",
+        "kind": "blur",
+        "value": 0.0
+      }
+    ],
+    "temperature_grid": {
+      "minimum": 0.05,
+      "maximum": 20.0,
+      "points": 400
+    },
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff"
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-07T10:29:31+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "conditions": {
+      "value": 5,
+      "unit": "conditions",
+      "direction": "neutral"
+    },
+    "validation_samples": {
+      "value": 300,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "test_samples": {
+      "value": 360,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "clean_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "mean_shifted_accuracy": {
+      "value": 0.5270833333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "worst_shifted_accuracy": {
+      "value": 0.3333333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "clean_ece_uncalibrated": {
+      "value": 1.763652835462537e-05,
+      "unit": "ECE",
+      "direction": "lower"
+    },
+    "clean_ece_after_clean_temperature": {
+      "value": 0.0,
+      "unit": "ECE",
+      "direction": "lower"
+    },
+    "mean_shifted_ece_uncalibrated": {
+      "value": 0.42814342464359734,
+      "unit": "ECE",
+      "direction": "lower"
+    },
+    "mean_shifted_ece_clean_temperature": {
+      "value": 0.4715628549456774,
+      "unit": "ECE",
+      "direction": "lower"
+    },
+    "mean_shifted_ece_condition_temperature": {
+      "value": 0.2543621172776874,
+      "unit": "ECE",
+      "direction": "lower"
+    },
+    "worst_shifted_ece_uncalibrated": {
+      "value": 0.6651377515977381,
+      "unit": "ECE",
+      "direction": "lower"
+    },
+    "worst_shifted_ece_clean_temperature": {
+      "value": 0.6666666666666667,
+      "unit": "ECE",
+      "direction": "lower"
+    },
+    "worst_shifted_ece_condition_temperature": {
+      "value": 0.3967576671332977,
+      "unit": "ECE",
+      "direction": "lower"
+    },
+    "clean_fitted_temperature": {
+      "value": 0.049999999999999996,
+      "unit": "scale",
+      "direction": "neutral"
+    },
+    "clean_fitted_nll": {
+      "value": 0.0,
+      "unit": "nats",
+      "direction": "lower"
+    },
+    "clean_temperature_ece_reduction": {
+      "value": -0.043419430302080064,
+      "unit": "ECE",
+      "direction": "higher"
+    },
+    "condition_temperature_ece_reduction": {
+      "value": 0.1737813073659099,
+      "unit": "ECE",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "condition": "clean",
+      "kind": "clean",
+      "value": 0.0,
+      "test_samples": 360,
+      "accuracy": 1.0,
+      "mean_confidence": 0.9999823634716454,
+      "ece_uncalibrated": 1.763652835462537e-05,
+      "ece_clean_temperature": 0.0,
+      "ece_condition_temperature": 0.0,
+      "nll_uncalibrated": 1.7638217945398832e-05,
+      "nll_clean_temperature": 0.0,
+      "nll_condition_temperature": 0.0,
+      "clean_temperature": 0.049999999999999996,
+      "condition_temperature": 0.049999999999999996,
+      "confidence_after_clean_temperature": 1.0
+    },
+    {
+      "condition": "noise-0.6",
+      "kind": "noise",
+      "value": 0.6,
+      "test_samples": 360,
+      "accuracy": 0.8083333333333333,
+      "mean_confidence": 0.8990056967092853,
+      "ece_uncalibrated": 0.09763983339062388,
+      "ece_clean_temperature": 0.19129749254052228,
+      "ece_condition_temperature": 0.06022863751351948,
+      "nll_uncalibrated": 0.556948946138431,
+      "nll_clean_temperature": 8.705112265545049,
+      "nll_condition_temperature": 0.4673581518995301,
+      "clean_temperature": 0.049999999999999996,
+      "condition_temperature": 1.7561212998963547,
+      "confidence_after_clean_temperature": 0.9957008237926713
+    },
+    {
+      "condition": "contrast-0.5",
+      "kind": "contrast",
+      "value": 0.5,
+      "test_samples": 360,
+      "accuracy": 0.35555555555555557,
+      "mean_confidence": 0.9379504790081149,
+      "ece_uncalibrated": 0.5823949234525593,
+      "ece_clean_temperature": 0.6413603820179445,
+      "ece_condition_temperature": 0.3967576671332977,
+      "nll_uncalibrated": 2.2344716579314534,
+      "nll_clean_temperature": 43.249022130150834,
+      "nll_condition_temperature": 0.8352533097612599,
+      "clean_temperature": 0.049999999999999996,
+      "condition_temperature": 6.016081439807186,
+      "confidence_after_clean_temperature": 0.9969159375735
+    },
+    {
+      "condition": "occlusion-4x4",
+      "kind": "occlusion",
+      "value": 4.0,
+      "test_samples": 360,
+      "accuracy": 0.3333333333333333,
+      "mean_confidence": 0.9984710849310714,
+      "ece_uncalibrated": 0.6651377515977381,
+      "ece_clean_temperature": 0.6666666666666667,
+      "ece_condition_temperature": 0.2790577214252582,
+      "nll_uncalibrated": 6.632634539658877,
+      "nll_clean_temperature": 132.62163962672153,
+      "nll_condition_temperature": 1.0237222849790997,
+      "clean_temperature": 0.049999999999999996,
+      "condition_temperature": 20.000000000000004,
+      "confidence_after_clean_temperature": 1.0
+    },
+    {
+      "condition": "blur-3x3",
+      "kind": "blur",
+      "value": 0.0,
+      "test_samples": 360,
+      "accuracy": 0.6111111111111112,
+      "mean_confidence": 0.9369333968647262,
+      "ece_uncalibrated": 0.3674011901334682,
+      "ece_clean_temperature": 0.386926878557576,
+      "ece_condition_temperature": 0.2814044430386745,
+      "nll_uncalibrated": 2.8104204408324804,
+      "nll_clean_temperature": 54.665261306308494,
+      "nll_condition_temperature": 0.8798889771482575,
+      "clean_temperature": 0.049999999999999996,
+      "condition_temperature": 7.0965896974718845,
+      "confidence_after_clean_temperature": 0.9972687981843608
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/17-robustness-testing/experiments/calibration-under-shift/results/figures/ece-by-condition.png",
+    "D:/projects/2026/mica/17-robustness-testing/experiments/calibration-under-shift/results/figures/accuracy-by-condition.png"
+  ],
+  "notes": [
+    "Shifts are synthetic and deterministic: Gaussian pixel noise, contrast reduction, a central occlusion and a 3x3 box blur.",
+    "Temperature is fitted by a deterministic 400-point log-spaced grid on validation NLL, not on the test labels.",
+    "The condition-fitted temperature is an upper bound that requires knowing the deployment condition; the clean-fitted temperature is the realistic no-shift-knowledge baseline.",
+    "Accuracy is invariant to positive temperature scaling, so accuracy rows are identical across calibration columns by construction.",
+    "ECE uses 15 equal-width confidence bins; a different bin count changes the number, not the ordering.",
+    "Reference model: c8c0bfc2f6c48024... trained on synthetic 8x8 patterns.",
+    "Desktop only; this is a confidence-calibration study, not a sensor or MCU robustness claim."
+  ]
+}

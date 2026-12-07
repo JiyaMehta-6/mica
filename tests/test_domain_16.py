@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+from contextlib import contextmanager
 
 import pytest
 
 from mica.memory import ArenaAllocator
+from mica.mutation import Mutation, TestCase, evaluate, run_suite
 from mica.paths import REPO_ROOT
 from mica.testing import load_golden
 
@@ -104,3 +106,95 @@ def test_regression_runner_reports_each_gate() -> None:
     assert "1 passed, 6 failed" in report
     assert "zero-conv2" in report
     assert (artifacts / "regression-report.csv").exists()
+
+
+def test_mutation_harness_kills_a_deliberate_change() -> None:
+    state = {"value": 1}
+
+    def check_value() -> None:
+        assert state["value"] == 1, state["value"]
+
+    @contextmanager
+    def corrupt_value():
+        state["value"] = 2
+        try:
+            yield
+        finally:
+            state["value"] = 1
+
+    tests = [TestCase("value", "state stays at one", check_value)]
+    baseline = run_suite(tests)
+    assert baseline[0]["passed"] == 1
+
+    report = evaluate(
+        tests,
+        [Mutation("corrupt", "set state to two", corrupt_value)],
+    )
+    assert report["total_mutants"] == 1
+    assert report["killed_mutants"] == 1
+    assert report["mutation_score"] == 1.0
+    assert report["rows"][0]["killed_by"] == "value"
+    assert state["value"] == 1
+
+    @contextmanager
+    def broken_baseline():
+        state["value"] = 2
+        try:
+            yield
+        finally:
+            state["value"] = 1
+
+    def broken_check() -> None:
+        raise AssertionError("always fails")
+
+    with pytest.raises(RuntimeError, match="baseline test suite does not pass"):
+        evaluate(
+            [TestCase("broken", "always fails", broken_check)],
+            [Mutation("broken", "baseline fails", broken_baseline)],
+        )
+
+
+def test_mutation_testing_result_and_suite_gap() -> None:
+    result = load_result("mutation-testing")
+    metrics = result["metrics"]
+    assert result["environment"]["kind"] == "desktop"
+    assert metrics["invariant_tests"]["value"] == 10
+    assert metrics["numeric_tests"]["value"] == 12
+    assert metrics["mutants"]["value"] == 13
+    assert metrics["invariant_killed"]["value"] == 8
+    assert metrics["numeric_killed"]["value"] == 13
+    assert metrics["invariant_mutation_score"]["value"] == pytest.approx(
+        8 / 13
+    )
+    assert metrics["numeric_mutation_score"]["value"] == pytest.approx(1.0)
+    assert metrics["score_improvement"]["value"] == pytest.approx(5 / 13)
+    assert metrics["extra_mutants_killed"]["value"] == 5
+    assert metrics["invariant_survivors"]["value"] == 5
+    assert metrics["numeric_survivors"]["value"] == 0
+    assert metrics["strongest_test_kills"]["value"] == 7
+
+    mutants = {
+        (row["suite"], row["mutant"]): row
+        for row in result["measurements"]
+        if row["record_type"] == "mutant"
+    }
+    for survivor in (
+        "relu_leaky",
+        "softmax_hot",
+        "conv_width_halved",
+        "pool_max",
+        "classifier_bias_flip",
+    ):
+        assert mutants[("invariant", survivor)]["killed"] == 0
+        assert mutants[("numeric", survivor)]["killed"] == 1
+
+    tests = {
+        row["test"]: row
+        for row in result["measurements"]
+        if row["record_type"] == "test" and row["suite"] == "numeric"
+    }
+    assert tests["golden_probabilities"]["mutants_killed"] == 7
+    assert tests["golden_logits"]["mutants_killed"] == 5
+    assert tests["quantisation_roundtrip"]["mutants_killed"] == 2
+    assert tests["output_shape"]["mutants_killed"] == 0
+    assert tests["coalescing"]["mutants_killed"] == 0

@@ -13,7 +13,7 @@ arithmetic inspectable rather than hidden behind a framework flag.
 |---|---|---|---|
 | [`affine-quantization`](experiments/affine-quantization/) | Implement affine quantisation from scratch; verify round-trip bounds, saturation, rounding and per-channel scaling | Desktop | Implemented |
 | [`int8-ptq`](experiments/int8-ptq/) | Quantise the reference CNN; compare per-tensor vs per-channel weights, activation quantisation, accuracy and logit drift | Desktop | Implemented |
-| `calibration-sweep` | Activation-range sensitivity to calibration size and outliers | Desktop | Planned |
+| [`activation-calibration`](experiments/activation-calibration/) | Compare min-max, percentile and MSE-optimal activation clipping at three calibration-set sizes | Desktop | Implemented |
 | `qat-comparison` | Quantisation-aware training comparison (requires TensorFlow) | Desktop | Planned |
 
 ## Measured summary
@@ -34,6 +34,15 @@ argmax on the held-out split. INT4 preserves task accuracy on the saturated
 synthetic task but drifts by ~0.437. See the experiment READMEs for the full
 tables.
 
+From `activation-calibration` (`20261207T103038Z-ff3aa1cf`), at 40 calibration
+samples with per-channel INT8 weights: min-max activation scaling gives the
+lowest end-to-end logit MAE (**0.0592**), percentile-99.9 gives 0.0664, and
+MSE-optimal gives 0.0822. MSE-optimal does achieve the lowest local activation
+MSE (0.000364 versus 0.000373 for min-max), so minimising per-layer
+reconstruction error made the end-to-end error **38.8% worse**. All nine
+method/size combinations keep 100% accuracy, which means accuracy cannot
+distinguish the schemes on this task.
+
 ## Important limits
 
 These experiments use **fake quantisation**: tensors are quantised and
@@ -44,6 +53,6 @@ is a weak signal; logit and weight error are reported alongside it.
 
 ## Status
 
-**Implemented (desktop).** Two experiments, committed results, plots and
-regression tests. Calibration sensitivity and QAT remain planned; QAT will be
-optional because it requires TensorFlow.
+**Implemented (desktop).** Three experiments, committed results, plots and
+regression tests. QAT remains planned; it will be optional because it requires
+TensorFlow.

@@ -8,10 +8,12 @@ and update mechanics that make a deployment reproducible and recoverable:
 - a versioned package with a manifest, digest, shapes, operators and size
   budgets;
 - SHA-256 plus HMAC-SHA256 verification and an anti-rollback version gate;
+- a Merkle tree over firmware blocks for tamper localisation and logarithmic
+  inclusion proofs;
 - an A/B slot state machine that survives power loss, failed trial boots and
   repeated bad updates.
 
-All three are `desktop` experiments. They exercise software state machines and
+All four are `desktop` experiments. They exercise software state machines and
 standard-library cryptography; they are not a secure-boot certification and do
 not run on a board. TFLM/CMSIS-NN ports and cross-builds remain hardware-phase
 work.
@@ -24,6 +26,8 @@ work.
 - Does an update verify integrity and authenticity before activation, and which
   stage catches which attack?
 - What happens if an update is interrupted, fails its self-test, or is replayed?
+- Can a verifier identify *which* block of a firmware image changed, and what
+  does that localisation cost?
 - How is rollback performed without bricking the device, and can a later update
   still succeed?
 
@@ -33,13 +37,15 @@ work.
 |---|---|---|---|
 | [`model-packaging`](experiments/model-packaging/) | Versioned manifest, deterministic payload, digest, device compatibility | Desktop | Implemented |
 | [`signed-update`](experiments/signed-update/) | Size/digest/HMAC/version gate across 11 valid and tampered cases | Desktop | Implemented |
+| [`merkle-attestation`](experiments/merkle-attestation/) | Merkle proofs and tamper localisation over chunked firmware, compared with a flat digest | Desktop | Implemented |
 | [`rollback`](experiments/rollback/) | A/B slot rollback under power loss, failed self-tests and repeated bad updates | Desktop | Implemented |
 
 Shared helpers live in
 [`src/mica/deployment.py`](../../src/mica/deployment.py): deterministic array
 encoding, canonical manifests, SHA-256, HMAC-SHA256 with constant-time
 comparison, device budget checks, an ordered update-verification gate and the
-`ABUpdater` state machine.
+`ABUpdater` state machine. Merkle-tree construction, proofs and audits live in
+[`src/mica/attestation.py`](../../src/mica/attestation.py).
 
 ## Measured summary
 
@@ -68,6 +74,14 @@ the golden slot; two interrupted confirmations retire the new image; five
 consecutive bad updates still end on the golden version 1; and a later good
 update confirms version 3.
 
+**Merkle attestation** (`20261207T103148Z-0559c337`): 144 single-byte tamper
+trials across 4 KB, 16 KB and 64 KB images are all rejected by the inclusion
+proof and exactly localised by the leaf audit. A flat SHA-256 digest also
+detects all 144 changes but localises **0 / 144**. A 64-block image uses a
+192-byte, 6-sibling proof to verify one block — 1.17% of the image — and
+verification is roughly flat at 12–19 µs while full-image hashing grows from
+9.6 µs to 133 µs. The largest tree (256 blocks) builds in 1,134 µs.
+
 ## What the experiments establish
 
 - A deployment package should be self-describing. Digest, shapes, dtype,
@@ -87,6 +101,11 @@ update confirms version 3.
   confirms normally.
 - Bootability alone is not enough: the final slot and version distinguish a
   device that recovered from one that is stuck on the old image.
+- Detection and localisation are different guarantees. A flat digest says that
+  something changed; a Merkle audit says which block, for a logarithmic-size
+  proof and a stored tree.
+- A Merkle root is only as trustworthy as its storage. Without a signature or
+  immutable boot ROM, an attacker can replace the root with the data.
 
 ## Important limits
 
@@ -106,11 +125,14 @@ update confirms version 3.
 - The rollback simulation ignores flash erase/program timing and wear, metadata
   double-buffering and partial-sector corruption.
 - The tamper and update case sets are curated, not exhaustive fuzzing.
+- The Merkle experiment hashes deterministic pseudo-random bytes, not compiled
+  firmware, and the root is assumed to be provisioned securely. Its timings are
+  desktop `hashlib` calls, not MCU or hardware-SHA costs.
 - Desktop only.
 
 ## Status
 
-**Implemented (desktop).** Three experiments with committed results, figures,
+**Implemented (desktop).** Four experiments with committed results, figures,
 artifacts and regression tests. The `tflm-port` and `portable-build`
 experiments remain planned for the hardware phase, where a real SDK, compiler
 and board can be recorded.

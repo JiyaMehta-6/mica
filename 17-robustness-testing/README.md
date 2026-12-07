@@ -3,14 +3,16 @@
 ## Scope
 
 A model that passes a clean test can fail when inputs are noisy, incomplete or
-simply not from the training distribution. This domain measures three failure
+simply not from the training distribution. This domain measures four failure
 modes on the committed reference CNN:
 
 - additive input noise, and whether confidence tracks accuracy;
 - missing pixels, rows and blocks, with zero versus mean filling;
-- out-of-distribution detection using confidence, max logit and energy scores.
+- out-of-distribution detection using confidence, max logit and energy scores;
+- confidence calibration before and after controlled distribution shift, with
+  temperature scaling as the intervention.
 
-All three are `desktop` experiments on synthetic data. They establish behaviour
+All four are `desktop` experiments on synthetic data. They establish behaviour
 of this model and this data generator, not a hardware or field-robustness claim.
 
 ## Questions
@@ -21,6 +23,8 @@ of this model and this data generator, not a hardware or field-robustness claim.
   corruption pattern matter more than the raw missing fraction?
 - Can simple output scores separate unseen inputs from known ones, and where do
   they fail?
+- When accuracy drops under shift, does confidence drop with it, and can a
+  temperature fitted without knowledge of the shift help?
 
 ## Experiments
 
@@ -29,10 +33,12 @@ of this model and this data generator, not a hardware or field-robustness claim.
 | [`noise-sweep`](experiments/noise-sweep/) | Accuracy, confidence and margin versus Gaussian pixel noise | Desktop | Implemented |
 | [`missing-data`](experiments/missing-data/) | Random pixels, whole rows and blocks; zero vs mean fill | Desktop | Implemented |
 | [`ood-detection`](experiments/ood-detection/) | AUROC and TPR-at-FPR for confidence, max logit and energy scores | Desktop | Implemented |
+| [`calibration-under-shift`](experiments/calibration-under-shift/) | ECE and NLL on clean, noisy, low-contrast, occluded and blurred inputs; clean-fitted vs condition-fitted temperature | Desktop | Implemented |
 
 Shared helpers live in [`src/mica/robustness.py`](../../src/mica/robustness.py):
 softmax, log-sum-exp, energy, entropy, AUROC with tie handling,
-TPR-at-fixed-FPR, deterministic missing masks and fill strategies.
+TPR-at-fixed-FPR, deterministic missing masks and fill strategies, plus
+negative log-likelihood and a deterministic grid search for temperature scaling.
 
 ## Measured summary
 
@@ -60,6 +66,17 @@ on inverted images and 0.551 on checkerboards. Max softmax is worse, with a
 more confident than in-distribution data. Pooled energy AUROC is 0.778, but at
 a 5% false-positive rate it catches only 48.8% of OOD inputs.
 
+**Calibration under shift** (`20261207T102931Z-b1b529f8`): clean accuracy is
+1.000 with ECE 0.00002. Across noise σ=0.6, contrast ×0.5, a 4×4 occlusion and
+a 3×3 blur, mean accuracy falls to **0.527** (worst 0.333) while mean confidence
+stays at 0.94 and uncalibrated ECE rises to **0.428**. Occlusion is the worst
+case: **33.3% accuracy at 99.8% confidence**, ECE 0.665. A temperature fitted
+on clean validation data returns its grid floor of 0.05 because clean
+validation is saturated; applying it makes shifted ECE **worse** (0.472). A
+temperature fitted per condition helps but does not repair the predictions:
+mean ECE falls to **0.254**, and occlusion still needs the grid maximum T = 20
+and remains the worst condition at 0.397.
+
 ## What the experiments establish
 
 - Accuracy and confidence degrade at different rates. A model can be 41%
@@ -78,6 +95,12 @@ a 5% false-positive rate it catches only 48.8% of OOD inputs.
   point (TPR at fixed FPR) is more honest than a single pooled number.
 - Degenerate inputs can produce near-1.0 confidence at chance accuracy, so a
   deployment needs an input-validity check in addition to a model score.
+- Calibration learned on clean data does not transfer through shift. A
+  temperature that lowers clean NLL can sharpen the model and increase shifted
+  ECE, because clean validation says nothing about the shifted error rate.
+- Temperature scaling changes confidence, never the predicted class. It cannot
+  make a confidently wrong prediction correct; it can only make it less
+  confident.
 
 ## Important limits
 
@@ -95,10 +118,13 @@ a 5% false-positive rate it catches only 48.8% of OOD inputs.
 - AUROC is a ranking metric, not calibration. TPR-at-FPR depends on the chosen
   FPR and is still an estimate from 450 samples.
 - Confidence is the raw softmax of an uncalibrated model.
+- Calibration shifts are synthetic and use one scalar temperature per
+  condition. Clean validation is saturated, so the clean-fitted temperature hits
+  its grid boundary; a realistic error rate would give a different value.
 - All results are desktop; no embedded deployment or hardware was used.
 
 ## Status
 
-**Implemented (desktop).** Three experiments with committed results, figures
+**Implemented (desktop).** Four experiments with committed results, figures
 and regression tests. Sensor-noise robustness, real missing-data faults and
 field OOD monitoring remain hardware-phase work.

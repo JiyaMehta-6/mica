@@ -1,0 +1,6 @@
+{
+  "seed": 2026,
+  "block_size": 256,
+  "block_counts": [16, 64, 256],
+  "timing_repeats": 2000
+}

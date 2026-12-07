@@ -1,0 +1,597 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261207T102828Z-331c9596",
+  "timestamp_utc": "2026-12-07T10:28:28+00:00",
+  "experiment": {
+    "domain": "16-functional-testing",
+    "name": "mutation-testing",
+    "title": "Mutation testing of inference, quantisation and arena behaviour",
+    "description": "Inject thirteen runtime corruptions into the reference pipeline and measure how many the behavioural test suite kills, and which tests do the killing.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "mutants": [
+      "relu_leaky",
+      "relu_negated",
+      "softmax_no_shift",
+      "softmax_hot",
+      "softmax_unnormalised",
+      "conv_width_halved",
+      "pool_max",
+      "classifier_bias_flip",
+      "parameter_count_ignores_bias",
+      "macs_ignore_bias",
+      "quantisation_scale_halved",
+      "quantisation_floor",
+      "arena_first_fit"
+    ],
+    "invariant_tests": [
+      "parameter_count",
+      "mac_count",
+      "output_shape",
+      "probability_simplex",
+      "golden_predictions",
+      "confidence_floor",
+      "stable_softmax",
+      "quantisation_roundtrip",
+      "best_fit_succeeds",
+      "coalescing"
+    ],
+    "numeric_tests": [
+      "parameter_count",
+      "mac_count",
+      "output_shape",
+      "probability_simplex",
+      "golden_predictions",
+      "confidence_floor",
+      "stable_softmax",
+      "quantisation_roundtrip",
+      "best_fit_succeeds",
+      "coalescing",
+      "golden_logits",
+      "golden_probabilities"
+    ],
+    "invariant_kills_by_test": {
+      "golden_predictions": 1,
+      "confidence_floor": 1,
+      "stable_softmax": 1,
+      "probability_simplex": 1,
+      "parameter_count": 1,
+      "mac_count": 1,
+      "quantisation_roundtrip": 2,
+      "best_fit_succeeds": 1
+    },
+    "numeric_kills_by_test": {
+      "golden_logits": 5,
+      "golden_probabilities": 7,
+      "golden_predictions": 1,
+      "confidence_floor": 1,
+      "stable_softmax": 1,
+      "probability_simplex": 1,
+      "parameter_count": 1,
+      "mac_count": 1,
+      "quantisation_roundtrip": 2,
+      "best_fit_succeeds": 1
+    }
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-07T10:28:28+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "invariant_tests": {
+      "value": 10,
+      "unit": "tests",
+      "direction": "neutral"
+    },
+    "numeric_tests": {
+      "value": 12,
+      "unit": "tests",
+      "direction": "neutral"
+    },
+    "mutants": {
+      "value": 13,
+      "unit": "mutants",
+      "direction": "neutral"
+    },
+    "invariant_killed": {
+      "value": 8,
+      "unit": "mutants",
+      "direction": "higher"
+    },
+    "numeric_killed": {
+      "value": 13,
+      "unit": "mutants",
+      "direction": "higher"
+    },
+    "invariant_mutation_score": {
+      "value": 0.6153846153846154,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "numeric_mutation_score": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "score_improvement": {
+      "value": 0.3846153846153846,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "extra_mutants_killed": {
+      "value": 5,
+      "unit": "mutants",
+      "direction": "higher"
+    },
+    "invariant_survivors": {
+      "value": 5,
+      "unit": "mutants",
+      "direction": "lower"
+    },
+    "numeric_survivors": {
+      "value": 0,
+      "unit": "mutants",
+      "direction": "lower"
+    },
+    "strongest_test_kills": {
+      "value": 7,
+      "unit": "mutants",
+      "direction": "higher"
+    },
+    "baseline_pass_rate": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "relu_leaky",
+      "description": "ReLU leaks 1% of negative values",
+      "killed": 0,
+      "killed_by": "",
+      "first_error": null
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "relu_negated",
+      "description": "ReLU returns -x",
+      "killed": 1,
+      "killed_by": "golden_predictions,confidence_floor",
+      "first_error": "AssertionError: 31/90 correct"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "softmax_no_shift",
+      "description": "softmax omits the max-shift",
+      "killed": 1,
+      "killed_by": "stable_softmax",
+      "first_error": "AssertionError: [[nan  0.  0.]\n [ 0.  0. nan]]"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "softmax_hot",
+      "description": "softmax divides logits by 2",
+      "killed": 0,
+      "killed_by": "",
+      "first_error": null
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "softmax_unnormalised",
+      "description": "softmax returns unnormalised exponentials",
+      "killed": 1,
+      "killed_by": "probability_simplex",
+      "first_error": "AssertionError: [1.00000234 1.00001259 1.00000375 1.00000172 1.00000148 1.0000315\n 1.00000017 1.        ]"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "conv_width_halved",
+      "description": "first conv returns every second column",
+      "killed": 0,
+      "killed_by": "",
+      "first_error": null
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "pool_max",
+      "description": "global average pool uses max",
+      "killed": 0,
+      "killed_by": "",
+      "first_error": null
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "classifier_bias_flip",
+      "description": "classifier bias sign is flipped",
+      "killed": 0,
+      "killed_by": "",
+      "first_error": null
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "parameter_count_ignores_bias",
+      "description": "parameter count omits biases",
+      "killed": 1,
+      "killed_by": "parameter_count",
+      "first_error": "AssertionError: 1272"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "macs_ignore_bias",
+      "description": "MAC count loses one operation",
+      "killed": 1,
+      "killed_by": "mac_count",
+      "first_error": "AssertionError: 21618"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "quantisation_scale_halved",
+      "description": "symmetric quantisation scale is halved",
+      "killed": 1,
+      "killed_by": "quantisation_roundtrip",
+      "first_error": "AssertionError: max error 1.57545 > bound 0.00620258"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "quantisation_floor",
+      "description": "quantisation truncates instead of rounding",
+      "killed": 1,
+      "killed_by": "quantisation_roundtrip",
+      "first_error": "AssertionError: max error 0.0241347 > bound 0.0124052"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "invariant",
+      "mutant": "arena_first_fit",
+      "description": "best-fit always takes the first fitting block",
+      "killed": 1,
+      "killed_by": "best_fit_succeeds",
+      "first_error": "MemoryError: cannot allocate 32 bytes for 'd'"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "relu_leaky",
+      "description": "ReLU leaks 1% of negative values",
+      "killed": 1,
+      "killed_by": "golden_logits,golden_probabilities",
+      "first_error": "AssertionError: 0.2568645477294922"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "relu_negated",
+      "description": "ReLU returns -x",
+      "killed": 1,
+      "killed_by": "golden_predictions,confidence_floor,golden_logits,golden_probabilities",
+      "first_error": "AssertionError: 31/90 correct"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "softmax_no_shift",
+      "description": "softmax omits the max-shift",
+      "killed": 1,
+      "killed_by": "stable_softmax",
+      "first_error": "AssertionError: [[nan  0.  0.]\n [ 0.  0. nan]]"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "softmax_hot",
+      "description": "softmax divides logits by 2",
+      "killed": 1,
+      "killed_by": "golden_probabilities",
+      "first_error": "AssertionError: 0.01684506729931312"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "softmax_unnormalised",
+      "description": "softmax returns unnormalised exponentials",
+      "killed": 1,
+      "killed_by": "probability_simplex,golden_probabilities",
+      "first_error": "AssertionError: [1.00000234 1.00001259 1.00000375 1.00000172 1.00000148 1.0000315\n 1.00000017 1.        ]"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "conv_width_halved",
+      "description": "first conv returns every second column",
+      "killed": 1,
+      "killed_by": "golden_logits,golden_probabilities",
+      "first_error": "AssertionError: 3.951663017272949"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "pool_max",
+      "description": "global average pool uses max",
+      "killed": 1,
+      "killed_by": "golden_logits,golden_probabilities",
+      "first_error": "AssertionError: 12.601863861083984"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "classifier_bias_flip",
+      "description": "classifier bias sign is flipped",
+      "killed": 1,
+      "killed_by": "golden_logits,golden_probabilities",
+      "first_error": "AssertionError: 0.25330162048339844"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "parameter_count_ignores_bias",
+      "description": "parameter count omits biases",
+      "killed": 1,
+      "killed_by": "parameter_count",
+      "first_error": "AssertionError: 1272"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "macs_ignore_bias",
+      "description": "MAC count loses one operation",
+      "killed": 1,
+      "killed_by": "mac_count",
+      "first_error": "AssertionError: 21618"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "quantisation_scale_halved",
+      "description": "symmetric quantisation scale is halved",
+      "killed": 1,
+      "killed_by": "quantisation_roundtrip",
+      "first_error": "AssertionError: max error 1.57545 > bound 0.00620258"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "quantisation_floor",
+      "description": "quantisation truncates instead of rounding",
+      "killed": 1,
+      "killed_by": "quantisation_roundtrip",
+      "first_error": "AssertionError: max error 0.0241347 > bound 0.0124052"
+    },
+    {
+      "record_type": "mutant",
+      "suite": "numeric",
+      "mutant": "arena_first_fit",
+      "description": "best-fit always takes the first fitting block",
+      "killed": 1,
+      "killed_by": "best_fit_succeeds",
+      "first_error": "MemoryError: cannot allocate 32 bytes for 'd'"
+    },
+    {
+      "record_type": "test",
+      "suite": "invariant",
+      "test": "parameter_count",
+      "description": "1,299 parameters",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "invariant",
+      "test": "mac_count",
+      "description": "21,619 MACs",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "invariant",
+      "test": "output_shape",
+      "description": "logits are (8, 3) and finite",
+      "baseline_passed": 1,
+      "mutants_killed": 0
+    },
+    {
+      "record_type": "test",
+      "suite": "invariant",
+      "test": "probability_simplex",
+      "description": "probabilities are finite and sum to one",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "invariant",
+      "test": "golden_predictions",
+      "description": "all 90 held-out samples keep their label",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "invariant",
+      "test": "confidence_floor",
+      "description": "minimum top-class probability stays above 0.95",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "invariant",
+      "test": "stable_softmax",
+      "description": "extreme logits do not overflow",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "invariant",
+      "test": "quantisation_roundtrip",
+      "description": "symmetric INT8 error is at most half a scale",
+      "baseline_passed": 1,
+      "mutants_killed": 2
+    },
+    {
+      "record_type": "test",
+      "suite": "invariant",
+      "test": "best_fit_succeeds",
+      "description": "best-fit completes an adversarial allocation trace",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "invariant",
+      "test": "coalescing",
+      "description": "freeing all blocks restores capacity",
+      "baseline_passed": 1,
+      "mutants_killed": 0
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "parameter_count",
+      "description": "1,299 parameters",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "mac_count",
+      "description": "21,619 MACs",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "output_shape",
+      "description": "logits are (8, 3) and finite",
+      "baseline_passed": 1,
+      "mutants_killed": 0
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "probability_simplex",
+      "description": "probabilities are finite and sum to one",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "golden_predictions",
+      "description": "all 90 held-out samples keep their label",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "confidence_floor",
+      "description": "minimum top-class probability stays above 0.95",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "stable_softmax",
+      "description": "extreme logits do not overflow",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "quantisation_roundtrip",
+      "description": "symmetric INT8 error is at most half a scale",
+      "baseline_passed": 1,
+      "mutants_killed": 2
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "best_fit_succeeds",
+      "description": "best-fit completes an adversarial allocation trace",
+      "baseline_passed": 1,
+      "mutants_killed": 1
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "coalescing",
+      "description": "freeing all blocks restores capacity",
+      "baseline_passed": 1,
+      "mutants_killed": 0
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "golden_logits",
+      "description": "logits match a pristine golden vector within 1e-5",
+      "baseline_passed": 1,
+      "mutants_killed": 5
+    },
+    {
+      "record_type": "test",
+      "suite": "numeric",
+      "test": "golden_probabilities",
+      "description": "probabilities match a pristine golden vector within 1e-6",
+      "baseline_passed": 1,
+      "mutants_killed": 7
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/16-functional-testing/experiments/mutation-testing/results/figures/mutants-killed-by-test.png",
+    "D:/projects/2026/mica/16-functional-testing/experiments/mutation-testing/results/figures/mutation-score-by-suite.png"
+  ],
+  "notes": [
+    "Mutants are injected at runtime with context managers; no source file is modified and the working tree stays clean.",
+    "Invariant-only survivors: relu_leaky, softmax_hot, conv_width_halved, pool_max, classifier_bias_flip.",
+    "Numeric-suite survivors: none.",
+    "A surviving mutant is a test gap, not necessarily a defect: the suite may not constrain that behaviour.",
+    "The numeric suite adds exact logit and probability comparisons against a pristine golden vector; that closes most of the gap left by label-only assertions.",
+    "This measures the fixed behavioural suites in this experiment, not source-line coverage or the whole pytest suite.",
+    "The reference model is trained on synthetic data; golden values are a controlled-task invariant.",
+    "Desktop only. No MCU, compiler or timing behaviour is involved."
+  ]
+}

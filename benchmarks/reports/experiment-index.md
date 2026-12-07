@@ -3,14 +3,14 @@
 Generated from committed `results/latest.json` files. Do not edit by hand;
 regenerate with `python -m mica report`.
 
-Generated: 2026-12-06T14:45:39+00:00
-Experiments: 62
+Generated: 2026-12-07T10:36:04+00:00
+Experiments: 66
 
 | Domain | Experiments | Kinds |
 |---|---:|---|
 | [01-model-architecture](../01-model-architecture/) | 2 | desktop |
 | [02-model-graphs](../02-model-graphs/) | 3 | desktop |
-| [03-quantization](../03-quantization/) | 2 | desktop |
+| [03-quantization](../03-quantization/) | 3 | desktop |
 | [04-model-compression](../04-model-compression/) | 3 | desktop |
 | [05-kernel-optimization](../05-kernel-optimization/) | 3 | desktop |
 | [06-memory-management](../06-memory-management/) | 2 | desktop |
@@ -23,11 +23,11 @@ Experiments: 62
 | [13-power-profiling](../13-power-profiling/) | 4 | simulated-hardware |
 | [14-thermal-characterization](../14-thermal-characterization/) | 3 | simulated-hardware |
 | [15-numerical-correctness](../15-numerical-correctness/) | 3 | desktop |
-| [16-functional-testing](../16-functional-testing/) | 3 | desktop |
-| [17-robustness-testing](../17-robustness-testing/) | 3 | desktop |
+| [16-functional-testing](../16-functional-testing/) | 4 | desktop |
+| [17-robustness-testing](../17-robustness-testing/) | 4 | desktop |
 | [18-stress-fuzz-endurance](../18-stress-fuzz-endurance/) | 4 | desktop |
 | [19-fault-tolerance](../19-fault-tolerance/) | 3 | desktop, simulated-hardware |
-| [20-deployment-portability-security](../20-deployment-portability-security/) | 3 | desktop |
+| [20-deployment-portability-security](../20-deployment-portability-security/) | 4 | desktop |
 
 ## 01-model-architecture
 
@@ -48,6 +48,7 @@ Experiments: 62
 
 | Experiment | Kind | Run | Key metrics |
 |---|---|---|---|
+| `activation-calibration` | desktop | `20261207T103038Z-ff3aa1cf` | `fp32_accuracy=1 ratio`, `min_accuracy=1 ratio`, `best_logit_mae=0.05922 abs (logit)`, `minmax_logit_mae=0.05922 abs (logit)`, `minmax_activation_mse=0.0003733 MSE` |
 | `affine-quantization` | desktop | `20261203T110621Z-87c3765d` | `int8_symmetric_per_tensor_mae=0.001381 abs`, `int8_symmetric_per_tensor_snr_db=36.33 dB`, `int8_asymmetric_per_tensor_mae=0.001009 abs`, `int8_asymmetric_per_tensor_snr_db=39.13 dB`, `int8_symmetric_per_channel_mae=0.000299 abs` |
 | `int8-ptq` | desktop | `20261203T110724Z-241ebf90` | `fp32_accuracy=1 ratio`, `fp32_logit_mae=0 abs (logit)`, `fp32_logit_cosine=1 ratio`, `int8_weights_per_tensor_accuracy=1 ratio`, `int8_weights_per_tensor_logit_mae=0.07213 abs (logit)` |
 
@@ -156,12 +157,14 @@ Experiments: 62
 |---|---|---|---|
 | `boundary-tests` | desktop | `20261203T112547Z-e9ba8dd7` | `passed_cases=34 cases`, `failed_cases=0 cases`, `pass_rate=1 ratio`, `arena_passed=11 cases`, `arena_failed=0 cases` |
 | `golden-known-answer` | desktop | `20261203T112458Z-2a577d88` | `exact_logit_matches=1 boolean`, `max_recompute_abs_diff=0 logit units`, `prediction_agreement=1 ratio`, `digest_match=1 boolean`, `tolerance_pass=1 boolean` |
+| `mutation-testing` | desktop | `20261207T102828Z-331c9596` | `invariant_killed=8 mutants`, `numeric_killed=13 mutants`, `invariant_mutation_score=0.6154 ratio`, `numeric_mutation_score=1 ratio`, `score_improvement=0.3846 ratio` |
 | `regression-runner` | desktop | `20261203T112653Z-18ed02c8` | `baseline_accuracy=0.9583 ratio`, `candidates_passed=1 count`, `candidates_failed=6 count`, `baseline_max_abs_logit_diff=0 logit units`, `baseline_passed=1 boolean` |
 
 ## 17-robustness-testing
 
 | Experiment | Kind | Run | Key metrics |
 |---|---|---|---|
+| `calibration-under-shift` | desktop | `20261207T102931Z-b1b529f8` | `clean_accuracy=1 ratio`, `mean_shifted_accuracy=0.5271 ratio`, `worst_shifted_accuracy=0.3333 ratio`, `clean_ece_uncalibrated=1.764e-05 ECE`, `clean_ece_after_clean_temperature=0 ECE` |
 | `missing-data` | desktop | `20261206T142948Z-9deed0f4` | `clean_accuracy=1 fraction`, `pixels_zero_10=0.9533 fraction`, `pixels_mean_10=0.9978 fraction`, `pixels_zero_50=0.38 fraction`, `pixels_mean_50=0.7711 fraction` |
 | `noise-sweep` | desktop | `20261206T142946Z-5d87c13e` | `clean_accuracy=1 fraction`, `sigma_for_90pct_accuracy=0.75 noise std`, `sigma_for_50pct_accuracy=1.25 noise std`, `accuracy_at_0.5=0.9015 fraction`, `accuracy_at_1.0=0.5593 fraction` |
 | `ood-detection` | desktop | `20261206T143155Z-bc505fff` | `pooled_energy_auroc=0.7782 AUROC`, `pooled_max_softmax_auroc=0.6922 AUROC`, `pooled_max_logit_auroc=0.7782 AUROC`, `uniform_energy_auroc=0.9679 AUROC`, `inverted_energy_auroc=0.6001 AUROC` |
@@ -187,6 +190,7 @@ Experiments: 62
 
 | Experiment | Kind | Run | Key metrics |
 |---|---|---|---|
+| `merkle-attestation` | desktop | `20261207T103148Z-0559c337` | `tamper_detected=144 trials`, `tamper_detection_rate=1 ratio`, `false_accepts=0 trials`, `localised_trials=144 trials`, `localisation_rate=1 ratio` |
 | `model-packaging` | desktop | `20261206T144313Z-3c396aac` | `model_bytes=5355 bytes`, `parameter_bytes=5196 bytes`, `arena_bytes=2304 bytes`, `manifest_bytes=376 bytes`, `package_bytes=5732 bytes` |
 | `rollback` | desktop | `20261206T144055Z-3ba12ac2` | `bootable_fraction=1 fraction`, `bricked_trials=0 trials` |
 | `signed-update` | desktop | `20261206T144026Z-2dc63c2c` | `package_bytes=5732 bytes`, `invalid_rejected=10 cases`, `invalid_rejection_rate=1 fraction`, `valid_accepted=1 cases`, `sha256_us=11.8 us` |

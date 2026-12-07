@@ -94,8 +94,9 @@ def plot_bars(
     title: str,
     ylabel: str,
     errors: Sequence[float] | None = None,
+    ylim: tuple[float, float] | None = None,
 ):
-    """Plot a labelled bar chart with optional error bars."""
+    """Plot a labelled bar chart with optional error bars and y limits."""
     plt = _pyplot()
     fig, ax = plt.subplots(figsize=(5.8, 3.2))
     positions = np.arange(len(labels))
@@ -107,6 +108,8 @@ def plot_bars(
         color="#2f6f8f",
         alpha=0.9,
     )
+    if ylim is not None:
+        ax.set_ylim(*ylim)
     ax.set_xticks(positions, labels, rotation=15, ha="right")
     ax.set_title(title)
     ax.set_ylabel(ylabel)

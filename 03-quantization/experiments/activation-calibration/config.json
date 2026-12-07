@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "n_per_class": 80,
+  "calibration_sizes": [16, 40, 80],
+  "default_calibration_size": 40,
+  "percentile": 99.9,
+  "mse_fractions": 101
+}

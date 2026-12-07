@@ -1,0 +1,17 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,block_counts,3,settings,neutral
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,block_size_bytes,256,bytes,neutral
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,largest_image_bytes,65536,bytes,neutral
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,tamper_trials,144,trials,neutral
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,tamper_detected,144,trials,higher
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,tamper_detection_rate,1.0,ratio,higher
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,false_accepts,0,trials,lower
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,localised_trials,144,trials,higher
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,localisation_rate,1.0,ratio,higher
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,flat_digest_detected,144,trials,higher
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,flat_digest_localised,0,trials,neutral
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,middle_proof_siblings,6,hashes,lower
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,middle_proof_bytes,192,bytes,lower
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,middle_verify_us,18.700000000000003,microseconds,lower
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,largest_proof_fraction_of_image,0.00390625,ratio,lower
+20261207T103148Z-0559c337,2026-12-07T10:31:48+00:00,20-deployment-portability-security,merkle-attestation,desktop,2026,intact_block_accept_rate,1.0,ratio,higher

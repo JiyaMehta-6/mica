@@ -5,6 +5,7 @@ import json
 import numpy as np
 import pytest
 
+from mica.attestation import MerkleTree, audit_report, verify_proof
 from mica.deployment import (
     ABUpdater,
     build_package,
@@ -334,3 +335,114 @@ def test_rollback_result() -> None:
     assert rows["repeated_failed_updates"]["rollbacks_total"] == 5
     assert rows["failed_then_recovered"]["final_boot"] == "B"
     assert rows["failed_then_recovered"]["final_version"] == 3
+
+
+def test_merkle_tree_proofs_and_localisation() -> None:
+    blocks = [b"block-0!", b"block-1!", b"block-2!", b"block-3!"]
+    tree = MerkleTree.build(blocks)
+    assert tree.block_count == 4
+    assert tree.block_size == 8
+    assert tree.depth == 2
+    assert len(tree.root) == 64
+    assert tree.root == tree.levels[-1][0]
+
+    for index, block in enumerate(blocks):
+        proof = tree.proof(index)
+        assert proof["index"] == index
+        assert proof["root"] == tree.root
+        assert len(proof["siblings"]) == tree.depth
+        assert verify_proof(block, proof)
+        # A changed block fails verification against the unchanged root.
+        assert not verify_proof(block + b"x", proof)
+        assert not verify_proof(b"block-9!", proof)
+
+    tampered = list(blocks)
+    tampered[2] = b"block-X!"
+    assert tree.audit(tampered) == [2]
+    report = audit_report(tree, tampered)
+    assert report["changed_blocks"] == [2]
+    assert report["changed_count"] == 1
+    assert report["localised"] is True
+    assert report["matches_root"] is False
+    assert audit_report(tree, blocks)["matches_root"] is True
+
+    with pytest.raises(ValueError):
+        MerkleTree.build([])
+    with pytest.raises(ValueError):
+        MerkleTree.build([b"aa", b"bbb"])
+    with pytest.raises(ValueError):
+        MerkleTree.build([b"", b""])
+    with pytest.raises(IndexError):
+        tree.proof(4)
+    with pytest.raises(ValueError):
+        verify_proof(blocks[0], {"index": 0})
+    with pytest.raises(ValueError):
+        verify_proof(blocks[0], {**tree.proof(0), "directions": []})
+    with pytest.raises(ValueError):
+        tree.audit(blocks[:-1])
+
+
+def test_merkle_tree_odd_block_count() -> None:
+    blocks = [b"alpha---", b"beta----", b"gamma---"]
+    tree = MerkleTree.build(blocks)
+    assert tree.block_count == 3
+    assert tree.depth == 2
+    for index, block in enumerate(blocks):
+        proof = tree.proof(index)
+        assert verify_proof(block, proof), index
+    # The last leaf is paired with itself on an odd level.
+    assert tree.proof(2)["siblings"][0] == tree.leaf_hashes[2]
+
+
+def test_merkle_attestation_result() -> None:
+    result = load_result("merkle-attestation")
+    metrics = result["metrics"]
+    assert result["environment"]["kind"] == "desktop"
+    assert metrics["block_counts"]["value"] == 3
+    assert metrics["block_size_bytes"]["value"] == 256
+    assert metrics["largest_image_bytes"]["value"] == 65536
+    assert metrics["tamper_trials"]["value"] == 144
+    assert metrics["tamper_detected"]["value"] == 144
+    assert metrics["tamper_detection_rate"]["value"] == pytest.approx(1.0)
+    assert metrics["false_accepts"]["value"] == 0
+    assert metrics["localised_trials"]["value"] == 144
+    assert metrics["localisation_rate"]["value"] == pytest.approx(1.0)
+    assert metrics["flat_digest_detected"]["value"] == 144
+    assert metrics["flat_digest_localised"]["value"] == 0
+    assert metrics["intact_block_accept_rate"]["value"] == pytest.approx(1.0)
+    assert metrics["middle_proof_siblings"]["value"] == 6
+    assert metrics["middle_proof_bytes"]["value"] == 192
+    assert metrics["largest_proof_fraction_of_image"]["value"] == pytest.approx(
+        256.0 / 65536.0
+    )
+
+    trees = {
+        row["block_count"]: row
+        for row in result["measurements"]
+        if row["record_type"] == "tree"
+    }
+    assert set(trees) == {16, 64, 256}
+    assert trees[16]["depth"] == 4 and trees[16]["proof_siblings"] == 4
+    assert trees[64]["depth"] == 6 and trees[64]["proof_bytes"] == 192
+    assert trees[256]["depth"] == 8 and trees[256]["proof_bytes"] == 256
+    assert trees[16]["intact_accepted"] == trees[16]["intact_total"] == 16
+    assert trees[64]["intact_accepted"] == trees[64]["intact_total"] == 64
+    assert trees[256]["intact_accepted"] == trees[256]["intact_total"] == 256
+    assert trees[256]["tamper_trials"] == 64
+    assert trees[256]["image_bytes"] == 256 * 256
+    for row in trees.values():
+        assert row["tamper_detected"] == row["tamper_trials"]
+        assert row["false_accepts"] == 0
+        assert row["localised"] == row["tamper_trials"]
+        assert row["flat_digest_detected"] == row["tamper_trials"]
+        assert row["verify_us"] > 0.0
+        assert row["prove_us"] > 0.0
+        assert row["build_us"] > row["verify_us"]
+
+    tamper_rows = [
+        row for row in result["measurements"] if row["record_type"] == "tamper"
+    ]
+    assert len(tamper_rows) == 144
+    assert all(row["proof_accepted"] == 0 for row in tamper_rows)
+    assert all(row["audit_localised"] == 1 for row in tamper_rows)
+    assert all(row["audit_changed_count"] == 1 for row in tamper_rows)

@@ -61,6 +61,26 @@ domain,experiment,kind,run_id,metric,value,unit,direction
 02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,cmsis_nn_kernels_lowering_nodes,4,nodes,lower
 02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,cmsis_nn_kernels_unsupported_nodes,0,nodes,lower
 02-model-graphs,operator-compatibility,desktop,20261203T114103Z-5c72941b,cmsis_nn_kernels_direct_ratio,0.42857142857142855,ratio,higher
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,calibration_sizes,3,settings,neutral
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,default_calibration_size,40,samples,neutral
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,fp32_accuracy,1.0,ratio,higher
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,min_accuracy,1.0,ratio,higher
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,best_method,minmax,,neutral
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,best_logit_mae,0.059224708212746516,abs (logit),lower
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,minmax_logit_mae,0.059224708212746516,abs (logit),lower
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,minmax_activation_mse,0.0003732959781793577,MSE,lower
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,minmax_max_clipping_fraction,0.0,fraction,lower
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,minmax_accuracy,1.0,ratio,higher
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,percentile_logit_mae,0.06638209422429403,abs (logit),lower
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,percentile_activation_mse,0.00038432577339722195,MSE,lower
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,percentile_max_clipping_fraction,0.0015625,fraction,lower
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,percentile_accuracy,1.0,ratio,higher
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,mse_logit_mae,0.08218463725513882,abs (logit),lower
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,mse_activation_mse,0.0003644519659962431,MSE,lower
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,mse_max_clipping_fraction,0.0005208333333333333,fraction,lower
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,mse_accuracy,1.0,ratio,higher
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,mse_vs_minmax_logit_reduction,-0.3876748359808854,ratio,higher
+03-quantization,activation-calibration,desktop,20261207T103038Z-ff3aa1cf,best_activation_mse,0.0003644519659962431,MSE,lower
 03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int8_symmetric_per_tensor_mae,0.0013813328745487738,abs,lower
 03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int8_symmetric_per_tensor_snr_db,36.33130045925375,dB,higher
 03-quantization,affine-quantization,desktop,20261203T110621Z-87c3765d,int8_asymmetric_per_tensor_mae,0.001008944007596811,abs,lower
@@ -820,6 +840,19 @@ domain,experiment,kind,run_id,metric,value,unit,direction
 16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,tolerance_pass,1,boolean,higher
 16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,tamper_detected,1,boolean,higher
 16-functional-testing,golden-known-answer,desktop,20261203T112458Z-2a577d88,smallest_detected_weight_delta,1e-06,weight units,lower
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,invariant_tests,10,tests,neutral
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,numeric_tests,12,tests,neutral
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,mutants,13,mutants,neutral
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,invariant_killed,8,mutants,higher
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,numeric_killed,13,mutants,higher
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,invariant_mutation_score,0.6153846153846154,ratio,higher
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,numeric_mutation_score,1.0,ratio,higher
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,score_improvement,0.3846153846153846,ratio,higher
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,extra_mutants_killed,5,mutants,higher
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,invariant_survivors,5,mutants,lower
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,numeric_survivors,0,mutants,lower
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,strongest_test_kills,7,mutants,higher
+16-functional-testing,mutation-testing,desktop,20261207T102828Z-331c9596,baseline_pass_rate,1.0,ratio,higher
 16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,baseline_accuracy,0.9583333333333334,ratio,higher
 16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,candidates_evaluated,7,count,neutral
 16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,candidates_passed,1,count,higher
@@ -847,6 +880,24 @@ domain,experiment,kind,run_id,metric,value,unit,direction
 16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,zero_conv2_accuracy,0.3333333333333333,ratio,higher
 16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,zero_conv2_max_abs_logit_diff,9.235456466674805,logit units,lower
 16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,zero_conv2_passed,0,boolean,higher
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,conditions,5,conditions,neutral
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,validation_samples,300,samples,neutral
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,test_samples,360,samples,neutral
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,clean_accuracy,1.0,ratio,higher
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,mean_shifted_accuracy,0.5270833333333333,ratio,higher
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,worst_shifted_accuracy,0.3333333333333333,ratio,higher
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,clean_ece_uncalibrated,1.763652835462537e-05,ECE,lower
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,clean_ece_after_clean_temperature,0.0,ECE,lower
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,mean_shifted_ece_uncalibrated,0.42814342464359734,ECE,lower
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,mean_shifted_ece_clean_temperature,0.4715628549456774,ECE,lower
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,mean_shifted_ece_condition_temperature,0.2543621172776874,ECE,lower
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,worst_shifted_ece_uncalibrated,0.6651377515977381,ECE,lower
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,worst_shifted_ece_clean_temperature,0.6666666666666667,ECE,lower
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,worst_shifted_ece_condition_temperature,0.3967576671332977,ECE,lower
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,clean_fitted_temperature,0.049999999999999996,scale,neutral
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,clean_fitted_nll,0.0,nats,lower
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,clean_temperature_ece_reduction,-0.043419430302080064,ECE,higher
+17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,condition_temperature_ece_reduction,0.1737813073659099,ECE,higher
 17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,model,image-tiny-cnn,,neutral
 17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,evaluation_samples,450,samples,neutral
 17-robustness-testing,missing-data,desktop,20261206T142948Z-9deed0f4,configurations,60,settings,neutral
@@ -1025,6 +1076,22 @@ domain,experiment,kind,run_id,metric,value,unit,direction
 19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,false_resets_at_20ms,23.5,per 1000,lower
 19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,detection_latency_at_10ms_ms,4.985420663112679,ms,lower
 19-fault-tolerance,watchdog-model,simulated-hardware,20261206T143508Z-358ddb04,detection_latency_at_20ms_ms,10.025223614420467,ms,lower
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,block_counts,3,settings,neutral
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,block_size_bytes,256,bytes,neutral
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,largest_image_bytes,65536,bytes,neutral
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,tamper_trials,144,trials,neutral
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,tamper_detected,144,trials,higher
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,tamper_detection_rate,1.0,ratio,higher
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,false_accepts,0,trials,lower
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,localised_trials,144,trials,higher
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,localisation_rate,1.0,ratio,higher
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,flat_digest_detected,144,trials,higher
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,flat_digest_localised,0,trials,neutral
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,middle_proof_siblings,6,hashes,lower
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,middle_proof_bytes,192,bytes,lower
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,middle_verify_us,18.700000000000003,microseconds,lower
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,largest_proof_fraction_of_image,0.00390625,ratio,lower
+20-deployment-portability-security,merkle-attestation,desktop,20261207T103148Z-0559c337,intact_block_accept_rate,1.0,ratio,higher
 20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,model,image-tiny-cnn,,neutral
 20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,package_version,3,version,neutral
 20-deployment-portability-security,model-packaging,desktop,20261206T144313Z-3c396aac,dtype,float32,,neutral

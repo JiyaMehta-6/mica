@@ -1,0 +1,9 @@
+{
+  "seed": 2026,
+  "validation_per_class": 100,
+  "test_per_class": 120,
+  "noise_sigma": 0.6,
+  "contrast_factor": 0.5,
+  "occlusion_size": 4,
+  "bins": 15
+}

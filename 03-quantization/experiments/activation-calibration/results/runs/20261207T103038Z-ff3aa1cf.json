@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261207T103038Z-ff3aa1cf",
+  "timestamp_utc": "2026-12-07T10:30:38+00:00",
+  "experiment": {
+    "domain": "03-quantization",
+    "name": "activation-calibration",
+    "title": "Activation-range calibration methods for INT8 post-training quantisation",
+    "description": "Compare min-max, percentile and MSE-optimal activation clipping at three calibration-set sizes, with identical per-channel weight quantisation.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "model": "image-tiny-cnn",
+    "n_per_class": 80,
+    "calibration_sizes": [
+      16,
+      40,
+      80
+    ],
+    "default_calibration_size": 40,
+    "percentile": 99.9,
+    "mse_fractions": 101,
+    "methods": [
+      "minmax",
+      "percentile",
+      "mse"
+    ],
+    "weight_scheme": "per-channel symmetric int8",
+    "activation_scheme": "symmetric per-tensor int8",
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
+    "weight_records": [
+      {
+        "layer_index": 0,
+        "layer": "conv1",
+        "shape": [
+          8,
+          1,
+          3,
+          3
+        ],
+        "per_channel": true,
+        "scale_count": 8,
+        "weight_mae": 0.001700834697759193,
+        "weight_rmse": 0.002195048694211753,
+        "weight_max_abs": 0.006501495838165283,
+        "weight_relative_rmse": 0.00370636767472649,
+        "weight_snr_db": 48.62103000972801
+      },
+      {
+        "layer_index": 2,
+        "layer": "conv2",
+        "shape": [
+          16,
+          8,
+          3,
+          3
+        ],
+        "per_channel": true,
+        "scale_count": 16,
+        "weight_mae": 0.0015469967753208242,
+        "weight_rmse": 0.0019528639128444188,
+        "weight_max_abs": 0.006636857986450195,
+        "weight_relative_rmse": 0.00621092088577646,
+        "weight_snr_db": 44.13688005443484
+      },
+      {
+        "layer_index": 5,
+        "layer": "classifier",
+        "shape": [
+          3,
+          16
+        ],
+        "per_channel": true,
+        "scale_count": 3,
+        "weight_mae": 0.001866619645928343,
+        "weight_rmse": 0.0023558354623156555,
+        "weight_max_abs": 0.005201399326324463,
+        "weight_relative_rmse": 0.004509489563641343,
+        "weight_snr_db": 46.91745227605317
+      }
+    ]
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-07T10:30:38+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "calibration_sizes": {
+      "value": 3,
+      "unit": "settings",
+      "direction": "neutral"
+    },
+    "default_calibration_size": {
+      "value": 40,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "fp32_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "min_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "best_method": {
+      "value": "minmax",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "best_logit_mae": {
+      "value": 0.059224708212746516,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "minmax_logit_mae": {
+      "value": 0.059224708212746516,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "minmax_activation_mse": {
+      "value": 0.0003732959781793577,
+      "unit": "MSE",
+      "direction": "lower"
+    },
+    "minmax_max_clipping_fraction": {
+      "value": 0.0,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "minmax_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "percentile_logit_mae": {
+      "value": 0.06638209422429403,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "percentile_activation_mse": {
+      "value": 0.00038432577339722195,
+      "unit": "MSE",
+      "direction": "lower"
+    },
+    "percentile_max_clipping_fraction": {
+      "value": 0.0015625,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "percentile_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "mse_logit_mae": {
+      "value": 0.08218463725513882,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "mse_activation_mse": {
+      "value": 0.0003644519659962431,
+      "unit": "MSE",
+      "direction": "lower"
+    },
+    "mse_max_clipping_fraction": {
+      "value": 0.0005208333333333333,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "mse_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "mse_vs_minmax_logit_reduction": {
+      "value": -0.3876748359808854,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "best_activation_mse": {
+      "value": 0.0003644519659962431,
+      "unit": "MSE",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "method": "minmax",
+      "calibration_samples": 16,
+      "accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.06003929509056939,
+      "logit_rmse": 0.07258673853270238,
+      "logit_cosine_similarity": 0.9999538945462713,
+      "mean_activation_mse": 0.000362697116858261,
+      "max_activation_mse": 0.0010152154560231059,
+      "mean_clipping_fraction": 0.0,
+      "max_clipping_fraction": 0.0,
+      "clipped_layers": 0,
+      "layers": 6
+    },
+    {
+      "method": "percentile",
+      "calibration_samples": 16,
+      "accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.06195925540394253,
+      "logit_rmse": 0.07778757918639492,
+      "logit_cosine_similarity": 0.9999507180112595,
+      "mean_activation_mse": 0.0003852264937799642,
+      "max_activation_mse": 0.0010820815078395273,
+      "mean_clipping_fraction": 0.001419632523148148,
+      "max_clipping_fraction": 0.00390625,
+      "clipped_layers": 5,
+      "layers": 6
+    },
+    {
+      "method": "mse",
+      "calibration_samples": 16,
+      "accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.0718941867351532,
+      "logit_rmse": 0.08905822329382952,
+      "logit_cosine_similarity": 0.9999371906988934,
+      "mean_activation_mse": 0.00035755467877834104,
+      "max_activation_mse": 0.0009990882532061158,
+      "mean_clipping_fraction": 0.0008861400462962963,
+      "max_clipping_fraction": 0.00390625,
+      "clipped_layers": 5,
+      "layers": 6
+    },
+    {
+      "method": "minmax",
+      "calibration_samples": 40,
+      "accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.059224708212746516,
+      "logit_rmse": 0.07370946170145225,
+      "logit_cosine_similarity": 0.9999516425104569,
+      "mean_activation_mse": 0.0003732959781793577,
+      "max_activation_mse": 0.0010380595903000862,
+      "mean_clipping_fraction": 0.0,
+      "max_clipping_fraction": 0.0,
+      "clipped_layers": 0,
+      "layers": 6
+    },
+    {
+      "method": "percentile",
+      "calibration_samples": 40,
+      "accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.06638209422429403,
+      "logit_rmse": 0.08320071425852002,
+      "logit_cosine_similarity": 0.9999424324649744,
+      "mean_activation_mse": 0.00038432577339722195,
+      "max_activation_mse": 0.0010209353687383343,
+      "mean_clipping_fraction": 0.0009657118055555556,
+      "max_clipping_fraction": 0.0015625,
+      "clipped_layers": 5,
+      "layers": 6
+    },
+    {
+      "method": "mse",
+      "calibration_samples": 40,
+      "accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.08218463725513882,
+      "logit_rmse": 0.1016891556780669,
+      "logit_cosine_similarity": 0.9999064568425662,
+      "mean_activation_mse": 0.0003644519659962431,
+      "max_activation_mse": 0.0010117219742065342,
+      "mean_clipping_fraction": 0.00019892939814814816,
+      "max_clipping_fraction": 0.0005208333333333333,
+      "clipped_layers": 4,
+      "layers": 6
+    },
+    {
+      "method": "minmax",
+      "calibration_samples": 80,
+      "accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.060117601686053804,
+      "logit_rmse": 0.07484569565961077,
+      "logit_cosine_similarity": 0.999950000501787,
+      "mean_activation_mse": 0.000374714181269449,
+      "max_activation_mse": 0.0010364325289925172,
+      "mean_clipping_fraction": 0.0,
+      "max_clipping_fraction": 0.0,
+      "clipped_layers": 0,
+      "layers": 6
+    },
+    {
+      "method": "percentile",
+      "calibration_samples": 80,
+      "accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.060423599349127874,
+      "logit_rmse": 0.07639091594402421,
+      "logit_cosine_similarity": 0.9999485357955614,
+      "mean_activation_mse": 0.00039275374226524257,
+      "max_activation_mse": 0.0010651450119773258,
+      "mean_clipping_fraction": 0.000949435763888889,
+      "max_clipping_fraction": 0.0015625,
+      "clipped_layers": 5,
+      "layers": 6
+    },
+    {
+      "method": "mse",
+      "calibration_samples": 80,
+      "accuracy": 1.0,
+      "accuracy_delta": 0.0,
+      "logit_mae": 0.07800011105007595,
+      "logit_rmse": 0.09959876804437265,
+      "logit_cosine_similarity": 0.9999123823209345,
+      "mean_activation_mse": 0.0003629592250770097,
+      "max_activation_mse": 0.0009993205607788703,
+      "mean_clipping_fraction": 0.0004991319444444444,
+      "max_clipping_fraction": 0.0015625,
+      "clipped_layers": 5,
+      "layers": 6
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/03-quantization/experiments/activation-calibration/results/figures/logit-mae-by-calibration-size.png",
+    "D:/projects/2026/mica/03-quantization/experiments/activation-calibration/results/figures/activation-mse-by-calibration-size.png"
+  ],
+  "notes": [
+    "Weights are per-channel symmetric INT8 in every row, so differences come only from activation clipping.",
+    "Quantisation is fake: values are quantised and dequantised before float arithmetic; no integer kernel speed is claimed.",
+    "Activation ranges are symmetric per-tensor with zero point zero, matching the module's deployment-oriented default.",
+    "MSE-optimal calibration searches 101 clipping fractions between 0.5x and 1.0x of the observed absolute maximum on the calibration set.",
+    "Calibration subsets are the first N training samples, not a shuffled sample; no test data is used for calibration.",
+    "Reference model: c8c0bfc2f6c48024... trained on synthetic 8x8 patterns.",
+    "Desktop numerical simulation only; not a latency, memory or energy measurement."
+  ]
+}

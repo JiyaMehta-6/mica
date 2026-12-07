@@ -353,6 +353,118 @@ def simulate_ptq(
     }
 
 
+def collect_layer_inputs(
+    model: Sequential,
+    x: np.ndarray,
+    *,
+    batch_size: int = 64,
+) -> list[np.ndarray]:
+    """Collect each layer's input activations over a calibration set.
+
+    The returned list has one entry per layer. Each entry stacks the layer
+    inputs for every supplied sample, which is small for the reference model but
+    can be large for real networks; callers should cap the calibration set.
+    """
+    if len(x) == 0:
+        raise ValueError("calibration set must not be empty")
+    if batch_size < 1:
+        raise ValueError("batch_size must be >= 1")
+    collected: list[list[np.ndarray]] = [[] for _ in model.layers]
+    for start in range(0, len(x), batch_size):
+        current = np.asarray(x[start : start + batch_size], dtype=np.float32)
+        for index, layer in enumerate(model.layers):
+            collected[index].append(np.asarray(current, dtype=np.float32))
+            current = layer.forward(current)
+    return [np.concatenate(parts, axis=0) for parts in collected]
+
+
+def _clip_threshold(samples: np.ndarray, method: str, percentile: float) -> float:
+    absolute = np.abs(np.asarray(samples, dtype=np.float64)).ravel()
+    if absolute.size == 0:
+        raise ValueError("activation samples must not be empty")
+    maximum = float(np.max(absolute))
+    if maximum == 0.0:
+        return 0.0
+    if method == "minmax":
+        return maximum
+    if method == "percentile":
+        if not 0.0 < percentile <= 100.0:
+            raise ValueError("percentile must lie in (0, 100]")
+        return float(np.percentile(absolute, percentile))
+    raise ValueError(f"unknown clipping method {method!r}")
+
+
+def _mse_optimal_threshold(
+    samples: np.ndarray,
+    maximum: float,
+    *,
+    fractions: int = 101,
+) -> tuple[float, float]:
+    values = np.asarray(samples, dtype=np.float64)
+    best_threshold = maximum
+    best_mse = float("inf")
+    for fraction in np.linspace(0.5, 1.0, int(fractions)):
+        threshold = max(maximum * float(fraction), 1e-12)
+        params = QuantParams(scale=threshold / 127.0, zero_point=0, symmetric=True)
+        rebuilt = params.dequantize(params.quantize(values))
+        mse = float(np.mean((rebuilt - values) ** 2))
+        if mse < best_mse:
+            best_mse = mse
+            best_threshold = threshold
+    return best_threshold, best_mse
+
+
+def activation_params(
+    samples: np.ndarray,
+    *,
+    method: str = "minmax",
+    percentile: float = 99.9,
+    mse_fractions: int = 101,
+) -> tuple[QuantParams, dict]:
+    """Choose a symmetric INT8 activation mapping from calibration samples.
+
+    Methods:
+
+    * ``minmax`` — scale to the largest absolute value;
+    * ``percentile`` — scale to an absolute percentile, clipping the tail;
+    * ``mse`` — search a clipping fraction that minimises reconstruction MSE.
+
+    All methods use a symmetric range with zero point zero, matching the
+    per-tensor activation choice used by the rest of the module.
+    """
+    values = np.asarray(samples, dtype=np.float64)
+    if values.size == 0:
+        raise ValueError("activation samples must not be empty")
+    maximum = float(np.max(np.abs(values)))
+    clipping = 0.0
+    mse = 0.0
+    if maximum == 0.0:
+        params = QuantParams(scale=1.0, zero_point=0, symmetric=True)
+        threshold = 0.0
+    elif method == "mse":
+        if mse_fractions < 3:
+            raise ValueError("mse_fractions must be >= 3")
+        threshold, mse = _mse_optimal_threshold(
+            values, maximum, fractions=mse_fractions
+        )
+        params = QuantParams(scale=threshold / 127.0, zero_point=0, symmetric=True)
+        clipping = float(np.mean(np.abs(values) > threshold))
+    else:
+        threshold = _clip_threshold(values, method, percentile)
+        params = QuantParams(scale=threshold / 127.0, zero_point=0, symmetric=True)
+        clipping = float(np.mean(np.abs(values) > threshold))
+        rebuilt = params.dequantize(params.quantize(values))
+        mse = float(np.mean((rebuilt - values) ** 2))
+    return params, {
+        "method": method,
+        "max_abs": maximum,
+        "threshold": float(threshold),
+        "scale": float(np.asarray(params.scale)),
+        "clipping_fraction": clipping,
+        "mse": mse,
+    }
+
+
 def integer_dense_forward(
     x: np.ndarray,
     weight: np.ndarray,

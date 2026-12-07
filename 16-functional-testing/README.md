@@ -18,6 +18,7 @@ and a recorded hardware environment; that part is still planned.
 - How does a golden dataset prevent silent model or kernel drift?
 - What should a regression report contain?
 - Which checks catch a change that accuracy does not?
+- How much does a passing test suite actually constrain the implementation?
 
 ## Experiments
 
@@ -26,6 +27,7 @@ and a recorded hardware environment; that part is still planned.
 | [`golden-known-answer`](experiments/golden-known-answer/) | Record deterministic inputs/outputs with provenance, reload and verify, and measure drift sensitivity | Desktop | Implemented |
 | [`boundary-tests`](experiments/boundary-tests/) | Execute 34 edge cases across quantisation, arenas, datasets and model/golden I/O | Desktop | Implemented |
 | [`regression-runner`](experiments/regression-runner/) | Score seven real candidates against a baseline with accuracy, agreement, logit and checksum gates; emit Markdown/CSV | Desktop | Implemented |
+| [`mutation-testing`](experiments/mutation-testing/) | Inject 13 runtime corruptions and measure which behavioural tests kill them | Desktop | Implemented |
 | `firmware-regression` | Serial-driven regression harness for a board build | Phase 3 hardware | Planned |
 
 ## Measured summary
@@ -51,6 +53,15 @@ gate; `weights-int8` and `input-4bit` exceed the logit tolerance while keeping
 accuracy; `zero-conv2` fails every gate. Accuracy alone caught only the
 deliberately broken candidate.
 
+**Mutation testing** (`20261207T102828Z-331c9596`): 13 runtime corruptions are
+injected one at a time into the CNN, quantiser and arena. A 10-test invariant
+suite kills only **8 / 13** (score **0.615**). Five mutants survive: leaky ReLU,
+temperature-2 softmax, a convolution that drops every second column, max
+pooling instead of mean, and a flipped classifier bias. Adding two exact golden
+comparisons (logits within `1e-5`, probabilities within `1e-6`) kills all
+**13 / 13** (score **1.000**). Label accuracy is weak protection: the five
+survivors all keep every one of 90 predictions correct.
+
 ## What a regression report should contain
 
 Based on the measurements above, a useful report includes:
@@ -75,6 +86,6 @@ Based on the measurements above, a useful report includes:
 
 ## Status
 
-**Implemented (desktop).** Three experiments with committed results, golden
+**Implemented (desktop).** Four experiments with committed results, golden
 files, reports, figures and regression tests. Board-driven firmware regression
 remains planned for the hardware phase.
