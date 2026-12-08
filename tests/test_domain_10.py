@@ -202,3 +202,50 @@ def test_missing_sample_result_contrasts_fill_policies() -> None:
     assert rows[("delay", 0.0, "zero", 50)]["median_latency_samples"] > 100
     assert rows[("delay", 0.0, "zero", 100)]["false_positive_windows"] > 0
     assert rows[("drop", 0.1, "hold", None)]["rmse_vs_clean"] > 0.0
+
+
+def test_end_to_end_budget_result() -> None:
+    result = load_result("end-to-end-budget")
+    metrics = result["metrics"]
+    assert result["environment"]["kind"] == "desktop"
+    assert metrics["desktop_clean_accuracy"]["value"] > 0.7
+    assert metrics["desktop_full_pipeline_p99_ms"]["value"] < 10.0
+    assert metrics["desktop_inference_share_of_p50"]["value"] > 0.6
+    assert metrics["stream_frames"]["value"] == 1350
+    assert metrics["fallback_fraction"]["value"] > 0.2
+    assert metrics["estimated_cycles_full"]["value"] > (
+        3.5 * metrics["estimated_cycles_single"]["value"]
+    )
+    assert metrics["estimated_cycles_adaptive"]["value"] < metrics["estimated_cycles_full"]["value"]
+    assert metrics["estimated_cycles_rule"]["value"] < 0.01 * metrics["estimated_cycles_single"]["value"]
+    assert metrics["estimated_min_period_full_ms"]["value"] > (
+        metrics["estimated_min_period_single_ms"]["value"]
+    )
+    # On the explicit 16 MHz model the full ensemble and the adaptive path miss
+    # a 100 ms deadline, while the single-frame path and the heuristic fit.
+    assert metrics["simulated_miss_rate_full_100ms"]["value"] == 1.0
+    assert metrics["simulated_miss_rate_adaptive_100ms"]["value"] == 1.0
+    assert metrics["simulated_miss_rate_single_100ms"]["value"] == 0.0
+    assert metrics["simulated_miss_rate_rule_100ms"]["value"] == 0.0
+    assert (
+        metrics["stream_accuracy_adaptive"]["value"]
+        >= metrics["stream_accuracy_full"]["value"] - 0.01
+    )
+    # The task-specific rule is both cheaper and stronger on this synthetic
+    # orientation task; that limitation is documented, not hidden.
+    assert metrics["stream_accuracy_rule"]["value"] > metrics["stream_accuracy_full"]["value"]
+    assert metrics["estimated_energy_full_mj"]["value"] > metrics["estimated_energy_single_mj"]["value"]
+    assert metrics["estimated_energy_single_mj"]["value"] > metrics["estimated_energy_rule_mj"]["value"]
+    assert (
+        metrics["estimated_battery_life_single_hours"]["value"]
+        > metrics["estimated_battery_life_full_hours"]["value"]
+    )
+
+    rows = result["measurements"]
+    assert len(rows) == 5 + 4 + 4 * 5 + 4
+    deadline = [row for row in rows if row["analysis"] == "simulated-deadline"]
+    assert len(deadline) == 20
+    assert {row["path"] for row in deadline} == {"full", "single", "adaptive", "rule"}
+    summaries = [row for row in rows if row["analysis"] == "path-summary"]
+    assert len(summaries) == 4
+    assert all(row["frames"] == 1350 for row in summaries)

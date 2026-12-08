@@ -1,0 +1,44 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,desktop_clean_accuracy,0.8088888888888889,ratio,higher
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,desktop_full_pipeline_p50_ms,0.8252999999999999,ms (desktop),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,desktop_full_pipeline_p99_ms,1.6277679999999999,ms (desktop),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,desktop_full_pipeline_p99_ci_low_ms,1.6049771499999999,ms (desktop),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,desktop_full_pipeline_p99_ci_high_ms,1.6579219999999995,ms (desktop),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,desktop_inference_share_of_p50,0.7988004362050164,ratio,lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,stream_frames,1350,frames,neutral
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,stream_drop_rate,0.2733333333333333,ratio,neutral
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,fallback_fraction,0.31333333333333335,ratio,lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,target_frequency_mhz,16.0,MHz,neutral
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,target_cycles_per_mac,30.0,cycles/MAC,neutral
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_inference_cycles_one_frame,660570.0,cycles,lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_cycles_full,2643492.0,cycles,lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_cycles_single,661782.0,cycles,lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_cycles_adaptive,2022556.2,cycles,lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_cycles_rule,1540.0,cycles,lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_min_period_full_ms,243.94505321009436,ms (estimated),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_min_period_single_ms,61.070147064368896,ms (estimated),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_min_period_adaptive_ms,186.64424928443373,ms (estimated),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_min_period_rule_ms,0.14211330389634066,ms (estimated),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,simulated_miss_rate_full_100ms,1.0,ratio,lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,simulated_miss_rate_adaptive_100ms,1.0,ratio,lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,simulated_miss_rate_single_100ms,0.0,ratio,lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,simulated_miss_rate_rule_100ms,0.0,ratio,lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_energy_full_mj,6.544938295499999,mJ (estimated),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_energy_single_mj,1.6483805992499996,mJ (estimated),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_energy_rule_mj,0.017005147499999998,mJ (estimated),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_battery_life_full_hours,161.3460589423826,h (estimated),higher
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,estimated_battery_life_single_hours,640.6287482881512,h (estimated),higher
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,operating_period_ms,200.0,ms,neutral
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,paths,4,policies,neutral
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,stream_accuracy_full,0.8177777777777778,ratio,higher
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,stream_coverage_full,0.6340740740740741,ratio,higher
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,desktop_e2e_p99_full_ms,1.6277679999999999,ms (desktop),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,stream_accuracy_single,0.8088888888888889,ratio,higher
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,stream_coverage_single,0.7251851851851852,ratio,higher
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,desktop_e2e_p99_single_ms,1.45473,ms (desktop),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,stream_accuracy_adaptive,0.8185185185185185,ratio,higher
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,stream_coverage_adaptive,0.6637037037037037,ratio,higher
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,desktop_e2e_p99_adaptive_ms,1.610502,ms (desktop),lower
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,stream_accuracy_rule,0.8896296296296297,ratio,higher
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,stream_coverage_rule,0.30074074074074075,ratio,higher
+20261207T111158Z-00e40cdd,2026-12-07T11:11:58+00:00,10-streaming-inference,end-to-end-budget,desktop,2026,desktop_e2e_p99_rule_ms,0.42700899999999997,ms (desktop),lower

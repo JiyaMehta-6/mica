@@ -8,9 +8,13 @@ stream with known ground truth, sample-loss corruption and a simple RMS
 detector. It measures the trade-off between window size, hop, detection latency,
 missed events and compute.
 
-All experiments are host simulations. Latency is **algorithmic** (stream samples
+Most experiments are host simulations. Latency is **algorithmic** (stream samples
 from event start to the detecting window end) unless explicitly labelled as
-wall-clock; the detector cost is a desktop Python/NumPy measurement.
+wall-clock; detector cost is a desktop Python/NumPy measurement. The capstone
+separates three labels in one experiment: measured `desktop` wall-clock, an
+explicit `estimated_*` cycle model for a stated 16 MHz target, and
+`simulated_*` deadline miss rates from a seeded Monte Carlo. None of the target
+numbers are silicon measurements.
 
 ## Questions
 
@@ -28,6 +32,7 @@ wall-clock; the detector cost is a desktop Python/NumPy measurement.
 | [`window-strategies`](experiments/window-strategies/) | Sliding hops versus tumbling; latency, misses and evaluations/s | Desktop | Implemented |
 | [`window-size-tradeoff`](experiments/window-size-tradeoff/) | 32–512 sample window sweep at fixed 25% hop | Desktop | Implemented |
 | [`missing-samples`](experiments/missing-samples/) | Drop/duplicate/delay corruption; hold-last versus zero-fill | Simulated hardware | Implemented |
+| [`end-to-end-budget`](experiments/end-to-end-budget/) | Full pipeline budget: measured desktop stages, estimated target cycles, simulated deadlines, energy and fallback paths | Desktop | Implemented |
 
 ## Measured summary
 
@@ -55,6 +60,18 @@ still detects 5/5 at the clean 76-sample latency (RMSE 0.0139); zero-fill detect
 4/5. A 50-sample delay still detects 5/5 but latency rises to 120 samples; a
 100-sample delay shows 7 false-positive windows because the burst no longer
 overlaps its truth interval.
+
+**End-to-end budget** (`20261207T111158Z-00e40cdd`, desktop): the four-frame
+pipeline has a host P50 of 0.8253 ms and P99 of 1.6278 ms (95% CI
+1.6050–1.6579 ms), with inference 79.9% of the median. On the stated 16 MHz
+target model one inference frame costs 660,570 cycles; the full four-frame path
+costs 2,643,492 cycles (243.95 ms P99), the single-frame path 661,782 (61.07 ms
+P99), and a variance rule 1,540. At a 100 ms period the full and adaptive paths
+miss every simulated deadline while single-frame misses 0%; at 200 ms the full
+path misses 1.76% and adaptive 0.16%. On a 27.3% realised drop stream the full,
+single, adaptive and rule paths reach 0.818, 0.809, 0.819 and 0.890 accuracy;
+the rule wins because the synthetic orientation task rewards its variance
+heuristic, which is documented as task-specific, not general.
 
 ## What the experiments establish
 
@@ -88,6 +105,7 @@ overlaps its truth interval.
 
 ## Status
 
-**Implemented (desktop / simulated hardware).** Four experiments with committed
+**Implemented (desktop / simulated hardware).** Five experiments with committed
 results, figures and regression tests. ISR-driven buffers, DMA, real-time
-scheduling and on-device streaming remain firmware-phase work.
+scheduling and on-device streaming remain firmware-phase work. The capstone's
+target cycles, deadlines and energy are explicit models, not hardware data.
