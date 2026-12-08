@@ -23,6 +23,7 @@ microcontroller latency, cycles or WCET.
 | [`steady-state`](experiments/steady-state/) | P50/P90/P99, spread, cold start, throughput and raw samples for three models | Desktop | Implemented |
 | [`cold-vs-warm`](experiments/cold-vs-warm/) | First-call versus steady-state latency over 20 independent trials | Desktop | Implemented |
 | [`layer-profile`](experiments/layer-profile/) | Per-layer latency attribution and comparison with MAC share on the reference CNN | Desktop | Implemented |
+| [`measurement-variance`](experiments/measurement-variance/) | Bootstrap P99 intervals versus sample count, session drift, MDE and seed noise | Desktop | Implemented |
 | `throughput` | Batch/streaming throughput and preprocessing effects | Desktop | Planned |
 | `deadline-analysis` | Periodic inference simulation with jitter and overrun statistics | Desktop (simulation) | Planned |
 
@@ -47,6 +48,17 @@ inherently slower.
 conv1 and conv2 have nearly equal median latency (0.0715 vs 0.0773 ms) despite
 conv2 carrying 86% of the MACs; im2col and memory movement dominate.
 
+`measurement-variance` (`20261207T110553Z-8acaf6b1`) shows how fragile small
+benchmarks are. The relative P99 bootstrap width is 0.106 at 25 samples, is still
+0.193 at 200, and only falls to **0.029** at 2,000 — a 0.272× reduction, but not
+monotonic along the way because one or two outliers represent the tail early on.
+Across 8 sessions the P50 CV is 1.54% and the P99 CV 6.16%, with P99 ranges of
+0.232 ms versus a within-session P50 interval of 0.010 ms. Two near-identical
+inputs have paired P50 and P99 differences of 0.0027 ms and 0.0356 ms whose 95%
+intervals both include zero; detecting a real 0.05 ms P50 effect would need 296
+samples per group. Six training seeds give accuracy std 0.0091, below the 0.0117
+binomial standard error of the 60-sample test set.
+
 ## Measurement notes
 
 - Raw per-iteration samples are committed under
@@ -60,7 +72,8 @@ conv2 carrying 86% of the MACs; im2col and memory movement dominate.
 
 ## Status
 
-**Implemented (desktop).** Three experiments with committed results, figures
-and regression tests. Streaming throughput and deadline/jitter simulation remain
-planned; hardware latency measurement is out of scope until a board result can
-be recorded as `hardware`.
+**Implemented (desktop).** Four experiments with committed results, figures and
+regression tests. Streaming throughput and deadline/jitter simulation remain
+planned; hardware latency measurement is out of scope until a board result can be
+recorded as `hardware`. The capstone in Domain 10 contains the first explicit
+deadline simulation, and it is labelled `simulated_*`.

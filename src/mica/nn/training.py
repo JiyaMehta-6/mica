@@ -40,7 +40,6 @@ def predict(model: Sequential, x: np.ndarray) -> np.ndarray:
 @dataclass
 class Adam:
     """Adam optimiser with bias correction."""
-
     learning_rate: float = 1e-2
     beta1: float = 0.9
     beta2: float = 0.999
@@ -69,6 +68,33 @@ class Adam:
             m_hat = self.first_moment[index] / correction1
             v_hat = self.second_moment[index] / correction2
             parameter -= self.learning_rate * m_hat / (np.sqrt(v_hat) + self.epsilon)
+
+
+@dataclass
+class SGD:
+    """Stochastic gradient descent with optional momentum.
+
+    Plain SGD updates in proportion to the gradient, so a saturated model with
+    tiny gradients does not drift. That makes it a useful fine-tuning optimiser
+    for quantisation-aware training, where Adam's normalised step can move
+    already-correct weights and inflate logits.
+    """
+
+    learning_rate: float = 1e-2
+    momentum: float = 0.9
+    weight_decay: float = 0.0
+    velocity: list[np.ndarray] = field(default_factory=list)
+
+    def update(self, parameters: list[np.ndarray], gradients: list[np.ndarray]) -> None:
+        if not self.velocity:
+            self.velocity = [np.zeros_like(parameter) for parameter in parameters]
+        for index, (parameter, gradient) in enumerate(zip(parameters, gradients, strict=True)):
+            if self.weight_decay:
+                gradient = gradient + self.weight_decay * parameter
+            self.velocity[index] = (
+                self.momentum * self.velocity[index] + gradient
+            )
+            parameter -= self.learning_rate * self.velocity[index]
 
 
 def train(

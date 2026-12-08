@@ -1,0 +1,577 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261207T110218Z-b76416eb",
+  "timestamp_utc": "2026-12-07T11:02:18+00:00",
+  "experiment": {
+    "domain": "03-quantization",
+    "name": "qat-finetuning",
+    "title": "Quantisation-aware fine-tuning versus post-training quantisation",
+    "description": "Fine-tune the reference CNN with fake quantisation and a straight-through estimator at 8 and 4 weight bits, compare three SGD schedules, and measure logit drift against PTQ.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "model": "image-tiny-cnn",
+    "n_per_class": 80,
+    "noise": 0.15,
+    "test_fraction": 0.25,
+    "calibration_size": 80,
+    "bits": [
+      4,
+      8
+    ],
+    "seeds": [
+      2026,
+      2027,
+      2028
+    ],
+    "batch_size": 16,
+    "schedules": {
+      "conservative": {
+        "learning_rate": 0.01,
+        "momentum": 0.9,
+        "epochs": 20
+      },
+      "moderate": {
+        "learning_rate": 0.02,
+        "momentum": 0.9,
+        "epochs": 40
+      },
+      "aggressive": {
+        "learning_rate": 0.05,
+        "momentum": 0.9,
+        "epochs": 40
+      }
+    },
+    "activation_bits": 8,
+    "weight_scheme": "per-channel symmetric",
+    "reference_model_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
+    "ptq": {
+      "8": {
+        "bits": 8,
+        "accuracy": 1.0,
+        "logit_mae": 0.060117601686053804,
+        "weight_mae": 0.0017048170396694535
+      },
+      "4": {
+        "bits": 4,
+        "accuracy": 1.0,
+        "logit_mae": 0.43709041981233493,
+        "weight_mae": 0.03119377382431678
+      }
+    },
+    "aggregates": {
+      "w8_conservative": {
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "logit_mae_mean": 0.05551065935028923,
+        "logit_mae_std": 6.392855334966037e-05,
+        "training_seconds_mean": 1.6273656329140067,
+        "runs": 3
+      },
+      "w8_moderate": {
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "logit_mae_mean": 0.0804210145164419,
+        "logit_mae_std": 0.001952055521995454,
+        "training_seconds_mean": 3.2158944001421332,
+        "runs": 3
+      },
+      "w8_aggressive": {
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "logit_mae_mean": 0.1327089766661326,
+        "logit_mae_std": 0.0014359510206533063,
+        "training_seconds_mean": 3.1504209665581584,
+        "runs": 3
+      },
+      "w4_conservative": {
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "logit_mae_mean": 0.4254663281694606,
+        "logit_mae_std": 0.000568661602572592,
+        "training_seconds_mean": 1.5289982665951054,
+        "runs": 3
+      },
+      "w4_moderate": {
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "logit_mae_mean": 0.3187834903045937,
+        "logit_mae_std": 0.00018792030329604955,
+        "training_seconds_mean": 3.1083421002452574,
+        "runs": 3
+      },
+      "w4_aggressive": {
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "logit_mae_mean": 0.3216739895167174,
+        "logit_mae_std": 0.0012692673285208717,
+        "training_seconds_mean": 3.0890995003283024,
+        "runs": 3
+      }
+    }
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-07T11:02:18+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "fp32_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "seeds": {
+      "value": 3,
+      "unit": "runs",
+      "direction": "neutral"
+    },
+    "schedules": {
+      "value": 3,
+      "unit": "configurations",
+      "direction": "neutral"
+    },
+    "ptq_w8_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "ptq_w8_logit_mae": {
+      "value": 0.060117601686053804,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w8_conservative_accuracy_mean": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "qat_w8_conservative_logit_mae_mean": {
+      "value": 0.05551065935028923,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w8_conservative_logit_mae_std": {
+      "value": 6.392855334966037e-05,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w8_moderate_accuracy_mean": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "qat_w8_moderate_logit_mae_mean": {
+      "value": 0.0804210145164419,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w8_moderate_logit_mae_std": {
+      "value": 0.001952055521995454,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w8_aggressive_accuracy_mean": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "qat_w8_aggressive_logit_mae_mean": {
+      "value": 0.1327089766661326,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w8_aggressive_logit_mae_std": {
+      "value": 0.0014359510206533063,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w8_best_schedule": {
+      "value": "conservative",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "qat_w8_best_logit_mae": {
+      "value": 0.05551065935028923,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w8_best_reduction_vs_ptq": {
+      "value": 0.07663217105404421,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "ptq_w4_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "ptq_w4_logit_mae": {
+      "value": 0.43709041981233493,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w4_conservative_accuracy_mean": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "qat_w4_conservative_logit_mae_mean": {
+      "value": 0.4254663281694606,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w4_conservative_logit_mae_std": {
+      "value": 0.000568661602572592,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w4_moderate_accuracy_mean": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "qat_w4_moderate_logit_mae_mean": {
+      "value": 0.3187834903045937,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w4_moderate_logit_mae_std": {
+      "value": 0.00018792030329604955,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w4_aggressive_accuracy_mean": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "qat_w4_aggressive_logit_mae_mean": {
+      "value": 0.3216739895167174,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w4_aggressive_logit_mae_std": {
+      "value": 0.0012692673285208717,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w4_best_schedule": {
+      "value": "moderate",
+      "unit": "",
+      "direction": "neutral"
+    },
+    "qat_w4_best_logit_mae": {
+      "value": 0.3187834903045937,
+      "unit": "abs (logit)",
+      "direction": "lower"
+    },
+    "qat_w4_best_reduction_vs_ptq": {
+      "value": 0.270669234888599,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "qat_w8_conservative_change_vs_ptq": {
+      "value": -0.07663217105404421,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "qat_w4_conservative_change_vs_ptq": {
+      "value": -0.026594249418381496,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "mean_training_seconds": {
+      "value": 2.6200201444638274,
+      "unit": "s (desktop)",
+      "direction": "lower"
+    }
+  },
+  "measurements": [
+    {
+      "method": "ptq",
+      "bits": 8,
+      "accuracy": 1.0,
+      "logit_mae": 0.060117601686053804,
+      "weight_mae": 0.0017048170396694535
+    },
+    {
+      "method": "ptq",
+      "bits": 4,
+      "accuracy": 1.0,
+      "logit_mae": 0.43709041981233493,
+      "weight_mae": 0.03119377382431678
+    },
+    {
+      "method": "qat",
+      "bits": 8,
+      "schedule": "conservative",
+      "seed": 2026,
+      "learning_rate": 0.01,
+      "epochs": 20,
+      "accuracy": 1.0,
+      "logit_mae": 0.0554699612988366,
+      "logit_rmse": 0.06804190964177444,
+      "final_train_loss": 1.274747499261745e-05,
+      "training_seconds": 1.630350699648261
+    },
+    {
+      "method": "qat",
+      "bits": 8,
+      "schedule": "conservative",
+      "seed": 2027,
+      "learning_rate": 0.01,
+      "epochs": 20,
+      "accuracy": 1.0,
+      "logit_mae": 0.0554776734775967,
+      "logit_rmse": 0.06804351724298066,
+      "final_train_loss": 1.1164136556847856e-05,
+      "training_seconds": 1.6353287994861603
+    },
+    {
+      "method": "qat",
+      "bits": 8,
+      "schedule": "conservative",
+      "seed": 2028,
+      "learning_rate": 0.01,
+      "epochs": 20,
+      "accuracy": 1.0,
+      "logit_mae": 0.05558434327443441,
+      "logit_rmse": 0.0683043813507878,
+      "final_train_loss": 1.1110120112789446e-05,
+      "training_seconds": 1.6164173996075988
+    },
+    {
+      "method": "qat",
+      "bits": 8,
+      "schedule": "moderate",
+      "seed": 2026,
+      "learning_rate": 0.02,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.08127222955226898,
+      "logit_rmse": 0.10021807782189349,
+      "final_train_loss": 1.2071938802667622e-05,
+      "training_seconds": 3.2601004000753164
+    },
+    {
+      "method": "qat",
+      "bits": 8,
+      "schedule": "moderate",
+      "seed": 2027,
+      "learning_rate": 0.02,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.07818789614571466,
+      "logit_rmse": 0.09690894433521285,
+      "final_train_loss": 1.3563225479629182e-05,
+      "training_seconds": 3.1629817001521587
+    },
+    {
+      "method": "qat",
+      "bits": 8,
+      "schedule": "moderate",
+      "seed": 2028,
+      "learning_rate": 0.02,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.0818029178513421,
+      "logit_rmse": 0.10045855229171857,
+      "final_train_loss": 1.0986551226703037e-05,
+      "training_seconds": 3.2246011001989245
+    },
+    {
+      "method": "qat",
+      "bits": 8,
+      "schedule": "aggressive",
+      "seed": 2026,
+      "learning_rate": 0.05,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.13423777951134575,
+      "logit_rmse": 0.1640752848242592,
+      "final_train_loss": 1.0840014018261476e-05,
+      "training_seconds": 3.2453232994303107
+    },
+    {
+      "method": "qat",
+      "bits": 8,
+      "schedule": "aggressive",
+      "seed": 2027,
+      "learning_rate": 0.05,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.13250047696961298,
+      "logit_rmse": 0.1625338050577122,
+      "final_train_loss": 1.1954961223636928e-05,
+      "training_seconds": 3.1625886997208
+    },
+    {
+      "method": "qat",
+      "bits": 8,
+      "schedule": "aggressive",
+      "seed": 2028,
+      "learning_rate": 0.05,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.1313886735174391,
+      "logit_rmse": 0.16094904142239178,
+      "final_train_loss": 1.0032798712700242e-05,
+      "training_seconds": 3.0433509005233645
+    },
+    {
+      "method": "qat",
+      "bits": 4,
+      "schedule": "conservative",
+      "seed": 2026,
+      "learning_rate": 0.01,
+      "epochs": 20,
+      "accuracy": 1.0,
+      "logit_mae": 0.4260147205657429,
+      "logit_rmse": 0.5659108517307001,
+      "final_train_loss": 2.553692286255682e-05,
+      "training_seconds": 1.5228843996301293
+    },
+    {
+      "method": "qat",
+      "bits": 4,
+      "schedule": "conservative",
+      "seed": 2027,
+      "learning_rate": 0.01,
+      "epochs": 20,
+      "accuracy": 1.0,
+      "logit_mae": 0.4248793615235223,
+      "logit_rmse": 0.5645279282568412,
+      "final_train_loss": 2.436774783139602e-05,
+      "training_seconds": 1.53750959970057
+    },
+    {
+      "method": "qat",
+      "bits": 4,
+      "schedule": "conservative",
+      "seed": 2028,
+      "learning_rate": 0.01,
+      "epochs": 20,
+      "accuracy": 1.0,
+      "logit_mae": 0.42550490241911676,
+      "logit_rmse": 0.5652115788169403,
+      "final_train_loss": 2.4535397490884254e-05,
+      "training_seconds": 1.5266008004546165
+    },
+    {
+      "method": "qat",
+      "bits": 4,
+      "schedule": "moderate",
+      "seed": 2026,
+      "learning_rate": 0.02,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.3189740929338667,
+      "logit_rmse": 0.42057480999862384,
+      "final_train_loss": 2.3468135092722758e-05,
+      "training_seconds": 3.1037061996757984
+    },
+    {
+      "method": "qat",
+      "bits": 4,
+      "schedule": "moderate",
+      "seed": 2027,
+      "learning_rate": 0.02,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.31859837240642974,
+      "logit_rmse": 0.4200838270947223,
+      "final_train_loss": 2.7737244276219524e-05,
+      "training_seconds": 3.1228279005736113
+    },
+    {
+      "method": "qat",
+      "bits": 4,
+      "schedule": "moderate",
+      "seed": 2028,
+      "learning_rate": 0.02,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.3187780055734846,
+      "logit_rmse": 0.42035328106714487,
+      "final_train_loss": 2.194942834421454e-05,
+      "training_seconds": 3.098492200486362
+    },
+    {
+      "method": "qat",
+      "bits": 4,
+      "schedule": "aggressive",
+      "seed": 2026,
+      "learning_rate": 0.05,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.3225057091977861,
+      "logit_rmse": 0.419045302321758,
+      "final_train_loss": 2.1787384866911452e-05,
+      "training_seconds": 3.063738500699401
+    },
+    {
+      "method": "qat",
+      "bits": 4,
+      "schedule": "aggressive",
+      "seed": 2027,
+      "learning_rate": 0.05,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.3223032236099243,
+      "logit_rmse": 0.4191438630020185,
+      "final_train_loss": 2.6112309626569186e-05,
+      "training_seconds": 3.1162690995261073
+    },
+    {
+      "method": "qat",
+      "bits": 4,
+      "schedule": "aggressive",
+      "seed": 2028,
+      "learning_rate": 0.05,
+      "epochs": 40,
+      "accuracy": 1.0,
+      "logit_mae": 0.3202130357424418,
+      "logit_rmse": 0.41687920155878205,
+      "final_train_loss": 2.0593542065701815e-05,
+      "training_seconds": 3.087290900759399
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/03-quantization/experiments/qat-finetuning/results/figures/logit-mae-w8.png",
+    "D:/projects/2026/mica/03-quantization/experiments/qat-finetuning/results/figures/logit-mae-w4.png",
+    "D:/projects/2026/mica/03-quantization/experiments/qat-finetuning/results/figures/logit-mae-vs-learning-rate.png"
+  ],
+  "notes": [
+    "Weights are per-channel symmetric; activations are symmetric per-tensor INT8 and fixed during QAT.",
+    "QAT uses fake quantisation and a straight-through estimator; no integer kernel is run.",
+    "SGD is used instead of Adam because Adam's normalised step moves already-saturated weights and inflates logits.",
+    "The task is saturated at 100% accuracy, so logit drift is the discriminating metric, not accuracy.",
+    "Hyperparameters are fixed configurations reported in full; no configuration was selected on the test split.",
+    "Training time is desktop wall-clock, not an embedded training cost.",
+    "Reference model: c8c0bfc2f6c48024... trained on synthetic 8x8 patterns.",
+    "Desktop numerical simulation only; no latency, memory or energy claim."
+  ]
+}

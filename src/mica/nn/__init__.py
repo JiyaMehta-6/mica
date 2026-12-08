@@ -27,7 +27,7 @@ from .layers import (
     ReLU,
 )
 from .model import Sequential
-from .training import accuracy, cross_entropy, predict, train
+from .training import SGD, Adam, accuracy, cross_entropy, predict, train
 
 __all__ = [
     "Conv2D",
@@ -37,6 +37,7 @@ __all__ = [
     "GlobalAveragePool",
     "Layer",
     "ReLU",
+    "SGD",
     "Sequential",
     "TinyCNN",
     "TinyDepthwiseCNN",

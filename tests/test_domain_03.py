@@ -145,3 +145,39 @@ def test_activation_calibration_result() -> None:
     assert all(row["accuracy"] == pytest.approx(1.0) for row in rows)
     minmax_rows = [row for row in rows if row["method"] == "minmax"]
     assert max(row["max_clipping_fraction"] for row in minmax_rows) == 0.0
+
+
+def test_qat_finetuning_result() -> None:
+    result = load_result("qat-finetuning")
+    metrics = result["metrics"]
+    assert result["environment"]["kind"] == "desktop"
+    assert metrics["fp32_accuracy"]["value"] == pytest.approx(1.0)
+    assert metrics["ptq_w8_logit_mae"]["value"] == pytest.approx(0.0601176, rel=1e-5)
+    assert metrics["ptq_w4_logit_mae"]["value"] == pytest.approx(0.43709, rel=1e-4)
+    assert (
+        metrics["qat_w8_conservative_logit_mae_mean"]["value"]
+        < metrics["ptq_w8_logit_mae"]["value"]
+    )
+    assert metrics["qat_w8_best_schedule"]["value"] == "conservative"
+    assert (
+        metrics["qat_w8_aggressive_logit_mae_mean"]["value"]
+        > metrics["ptq_w8_logit_mae"]["value"]
+    )
+    assert metrics["qat_w4_best_schedule"]["value"] == "moderate"
+    assert metrics["qat_w4_best_reduction_vs_ptq"]["value"] > 0.25
+    for name, metric in metrics.items():
+        if name.endswith("accuracy_mean"):
+            assert metric["value"] == pytest.approx(1.0)
+
+    rows = result["measurements"]
+    assert len(rows) == 2 + 2 * 3 * 3
+    ptq_rows = [row for row in rows if row["method"] == "ptq"]
+    assert {row["bits"] for row in ptq_rows} == {8, 4}
+    qat_rows = [row for row in rows if row["method"] == "qat"]
+    assert len(qat_rows) == 18
+    assert {row["schedule"] for row in qat_rows} == {
+        "conservative",
+        "moderate",
+        "aggressive",
+    }
+    assert all(row["accuracy"] == pytest.approx(1.0) for row in rows)

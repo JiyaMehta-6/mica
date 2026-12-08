@@ -1,0 +1,20 @@
+{
+  "seed": 2026,
+  "n_per_class": 80,
+  "noise": 0.6,
+  "test_fraction": 0.25,
+  "max_samples": 2000,
+  "sample_counts": [25, 50, 100, 200, 400, 800, 1600, 2000],
+  "bootstrap_resamples": 1000,
+  "warmup": 50,
+  "sessions": 8,
+  "samples_per_session": 500,
+  "session_warmup": 30,
+  "paired_iterations": 1000,
+  "paired_warmup": 50,
+  "training_seeds": [2026, 2027, 2028, 2029, 2030, 2031],
+  "epochs": 60,
+  "batch_size": 16,
+  "learning_rate": 0.01,
+  "target_effect_ms": 0.05
+}

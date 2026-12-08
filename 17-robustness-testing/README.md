@@ -10,9 +10,11 @@ modes on the committed reference CNN:
 - missing pixels, rows and blocks, with zero versus mean filling;
 - out-of-distribution detection using confidence, max logit and energy scores;
 - confidence calibration before and after controlled distribution shift, with
-  temperature scaling as the intervention.
+  temperature scaling as the intervention;
+- gradient-based adversarial perturbations and whether FGSM fine-tuning removes
+  the sensitivity or only masks the gradient.
 
-All four are `desktop` experiments on synthetic data. They establish behaviour
+All five are `desktop` experiments on synthetic data. They establish behaviour
 of this model and this data generator, not a hardware or field-robustness claim.
 
 ## Questions
@@ -25,6 +27,8 @@ of this model and this data generator, not a hardware or field-robustness claim.
   they fail?
 - When accuracy drops under shift, does confidence drop with it, and can a
   temperature fitted without knowledge of the shift help?
+- How much can an L∞ perturbation flip the prediction, and does adversarial
+  fine-tuning move the boundary or merely hide the gradient?
 
 ## Experiments
 
@@ -34,11 +38,14 @@ of this model and this data generator, not a hardware or field-robustness claim.
 | [`missing-data`](experiments/missing-data/) | Random pixels, whole rows and blocks; zero vs mean fill | Desktop | Implemented |
 | [`ood-detection`](experiments/ood-detection/) | AUROC and TPR-at-FPR for confidence, max logit and energy scores | Desktop | Implemented |
 | [`calibration-under-shift`](experiments/calibration-under-shift/) | ECE and NLL on clean, noisy, low-contrast, occluded and blurred inputs; clean-fitted vs condition-fitted temperature | Desktop | Implemented |
+| [`adversarial-attacks`](experiments/adversarial-attacks/) | FGSM, PGD and random-sign sweep; FGSM fine-tuning; transferred-attack gradient-masking check | Desktop | Implemented |
 
-Shared helpers live in [`src/mica/robustness.py`](../../src/mica/robustness.py):
+Shared helpers live in [`src/mica/robustness.py`](../src/mica/robustness.py):
 softmax, log-sum-exp, energy, entropy, AUROC with tie handling,
 TPR-at-fixed-FPR, deterministic missing masks and fill strategies, plus
 negative log-likelihood and a deterministic grid search for temperature scaling.
+Adversarial attacks, metrics and FGSM fine-tuning live in
+[`src/mica/adversarial.py`](../src/mica/adversarial.py).
 
 ## Measured summary
 
@@ -76,6 +83,17 @@ validation is saturated; applying it makes shifted ECE **worse** (0.472). A
 temperature fitted per condition helps but does not repair the predictions:
 mean ECE falls to **0.254**, and occlusion still needs the grid maximum T = 20
 and remains the worst condition at 0.397.
+
+**Adversarial attacks** (`20261207T111404Z-295d7ac8`): PGD at ε=0.20 drops the
+standard model from 1.000 to **0.533** accuracy. FGSM fine-tuning at that radius
+restores it to **0.994** (+0.461) with no observable clean cost, but the gain
+does not extrapolate: at ε=0.32 the robust model scores 0.172 against the
+standard model's 0.217 and has a higher attack success rate (0.828 vs 0.783).
+Transferred standard-model FGSM examples drop the robust model to **0.55**, so
+the robustness is not gradient masking. A random-sign perturbation of the same
+0.32 radius leaves the standard model at 0.967, confirming that direction, not
+magnitude, drives the attack. Wrong predictions remain confident (0.955 on the
+flipped class).
 
 ## What the experiments establish
 
@@ -125,6 +143,7 @@ and remains the worst condition at 0.397.
 
 ## Status
 
-**Implemented (desktop).** Four experiments with committed results, figures
-and regression tests. Sensor-noise robustness, real missing-data faults and
-field OOD monitoring remain hardware-phase work.
+**Implemented (desktop).** Five experiments with committed results, figures and
+regression tests. Sensor-noise robustness, real missing-data faults and field OOD
+monitoring remain hardware-phase work. Adversarial robustness is a small-scale
+fine-tuning demonstration, not a certified defence.

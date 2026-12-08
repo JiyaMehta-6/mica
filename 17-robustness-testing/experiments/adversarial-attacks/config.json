@@ -1,0 +1,15 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "n_per_class": 80,
+  "noise": 0.15,
+  "test_fraction": 0.25,
+  "epsilons": [0.0, 0.02, 0.04, 0.08, 0.12, 0.16, 0.20, 0.24, 0.32],
+  "pgd_steps": 10,
+  "finetune_epsilon": 0.20,
+  "finetune_epochs": 20,
+  "finetune_learning_rate": 0.005,
+  "finetune_seed_count": 3,
+  "seeds": [2026, 2027, 2028],
+  "batch_size": 16
+}

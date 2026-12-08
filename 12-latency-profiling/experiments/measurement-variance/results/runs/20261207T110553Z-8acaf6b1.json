@@ -1,0 +1,483 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261207T110553Z-8acaf6b1",
+  "timestamp_utc": "2026-12-07T11:05:53+00:00",
+  "experiment": {
+    "domain": "12-latency-profiling",
+    "name": "measurement-variance",
+    "title": "Measurement variance, sample size and detectable differences",
+    "description": "Bootstrap P99 intervals versus sample count, session-to-session latency drift, minimum detectable difference and seed-to-seed accuracy spread on a desktop host.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "n_per_class": 80,
+    "noise": 0.6,
+    "test_fraction": 0.25,
+    "max_samples": 2000,
+    "sample_counts": [
+      25,
+      50,
+      100,
+      200,
+      400,
+      800,
+      1600,
+      2000
+    ],
+    "bootstrap_resamples": 1000,
+    "warmup": 50,
+    "sessions": 8,
+    "samples_per_session": 500,
+    "session_warmup": 30,
+    "paired_iterations": 1000,
+    "paired_warmup": 50,
+    "training_seeds": [
+      2026,
+      2027,
+      2028,
+      2029,
+      2030,
+      2031
+    ],
+    "epochs": 60,
+    "batch_size": 16,
+    "learning_rate": 0.01,
+    "target_effect_ms": 0.05,
+    "test_samples": 60,
+    "session_p50_ms": [
+      0.6103,
+      0.6206,
+      0.6157999999999999,
+      0.64215,
+      0.6206,
+      0.61675,
+      0.6165,
+      0.6245
+    ],
+    "session_p99_ms": [
+      1.291629,
+      1.3382289999999992,
+      1.2675,
+      1.27546,
+      1.2692070000000002,
+      1.2767439999999999,
+      1.3852429999999996,
+      1.499726
+    ],
+    "reference_workload": {
+      "parameters": 1299,
+      "macs": 21619
+    }
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-07T11:05:53+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "max_samples": {
+      "value": 2000,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "relative_p99_ci_width_smallest_n": {
+      "value": 0.10625994548570765,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "relative_p99_ci_width_largest_n": {
+      "value": 0.028898454155622026,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "p99_ci_width_ratio_largest_to_smallest": {
+      "value": 0.27195999417775885,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "sessions": {
+      "value": 8,
+      "unit": "sessions",
+      "direction": "neutral"
+    },
+    "session_p50_cv": {
+      "value": 0.015395798543361403,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "session_p99_cv": {
+      "value": 0.06158783718773454,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "session_p50_range_ms": {
+      "value": 0.031850000000000045,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "session_p99_range_ms": {
+      "value": 0.23222599999999982,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "within_session_p50_ci_width_ms": {
+      "value": 0.0103,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "paired_p50_difference_ms": {
+      "value": 0.00265,
+      "unit": "ms (desktop)",
+      "direction": "neutral"
+    },
+    "paired_p50_excludes_zero": {
+      "value": 0,
+      "unit": "bool",
+      "direction": "neutral"
+    },
+    "paired_p99_difference_ms": {
+      "value": 0.035572,
+      "unit": "ms (desktop)",
+      "direction": "neutral"
+    },
+    "paired_p99_excludes_zero": {
+      "value": 0,
+      "unit": "bool",
+      "direction": "neutral"
+    },
+    "pooled_iteration_std_ms": {
+      "value": 0.21706163079151475,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "mde_p50_ms": {
+      "value": 0.027195803632273946,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "mde_p99_from_session_spread_ms": {
+      "value": 0.11435042845350854,
+      "unit": "ms (desktop)",
+      "direction": "lower"
+    },
+    "required_samples_for_target_effect": {
+      "value": 296,
+      "unit": "samples per group",
+      "direction": "lower"
+    },
+    "target_effect_ms": {
+      "value": 0.05,
+      "unit": "ms (desktop)",
+      "direction": "neutral"
+    },
+    "seed_accuracy_mean": {
+      "value": 0.9916666666666667,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "seed_accuracy_std": {
+      "value": 0.009128709291752798,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "seed_accuracy_range": {
+      "value": 0.01666666666666672,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "binomial_standard_error": {
+      "value": 0.011735905652376429,
+      "unit": "ratio",
+      "direction": "lower"
+    },
+    "test_samples": {
+      "value": 60,
+      "unit": "samples",
+      "direction": "neutral"
+    },
+    "training_seeds": {
+      "value": 6,
+      "unit": "runs",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "analysis": "bootstrap-vs-samples",
+      "samples": 25,
+      "p99_ms": 1.3046119999999997,
+      "ci_lower_ms": 1.193872,
+      "ci_upper_ms": 1.3325,
+      "relative_ci_width": 0.10625994548570765,
+      "relative_standard_error": 0.04028680570527283,
+      "resamples": 1000,
+      "seed": 2026
+    },
+    {
+      "analysis": "bootstrap-vs-samples",
+      "samples": 50,
+      "p99_ms": 1.2755619999999999,
+      "ci_lower_ms": 1.190197,
+      "ci_upper_ms": 1.3325,
+      "relative_ci_width": 0.1115610217300296,
+      "relative_standard_error": 0.0395250756329541,
+      "resamples": 1000,
+      "seed": 2026
+    },
+    {
+      "analysis": "bootstrap-vs-samples",
+      "samples": 100,
+      "p99_ms": 1.3335570000000005,
+      "ci_lower_ms": 1.209469,
+      "ci_upper_ms": 1.4382,
+      "relative_ci_width": 0.17151947760763125,
+      "relative_standard_error": 0.06159236445923921,
+      "resamples": 1000,
+      "seed": 2026
+    },
+    {
+      "analysis": "bootstrap-vs-samples",
+      "samples": 200,
+      "p99_ms": 1.2480529999999992,
+      "ci_lower_ms": 1.1975307249999998,
+      "ci_upper_ms": 1.4382,
+      "relative_ci_width": 0.1928357810125053,
+      "relative_standard_error": 0.05142956396914796,
+      "resamples": 1000,
+      "seed": 2026
+    },
+    {
+      "analysis": "bootstrap-vs-samples",
+      "samples": 400,
+      "p99_ms": 1.2166019999999997,
+      "ci_lower_ms": 1.186164,
+      "ci_upper_ms": 1.3325,
+      "relative_ci_width": 0.12028255748387724,
+      "relative_standard_error": 0.029018382853488418,
+      "resamples": 1000,
+      "seed": 2026
+    },
+    {
+      "analysis": "bootstrap-vs-samples",
+      "samples": 800,
+      "p99_ms": 1.216003,
+      "ci_lower_ms": 1.186904825,
+      "ci_upper_ms": 1.2473812999999998,
+      "relative_ci_width": 0.049733820558008374,
+      "relative_standard_error": 0.015010042350461598,
+      "resamples": 1000,
+      "seed": 2026
+    },
+    {
+      "analysis": "bootstrap-vs-samples",
+      "samples": 1600,
+      "p99_ms": 1.240939,
+      "ci_lower_ms": 1.216333,
+      "ci_upper_ms": 1.2647,
+      "relative_ci_width": 0.038976130172393646,
+      "relative_standard_error": 0.010188088928264989,
+      "resamples": 1000,
+      "seed": 2026
+    },
+    {
+      "analysis": "bootstrap-vs-samples",
+      "samples": 2000,
+      "p99_ms": 1.23363,
+      "ci_lower_ms": 1.2196,
+      "ci_upper_ms": 1.25525,
+      "relative_ci_width": 0.028898454155622026,
+      "relative_standard_error": 0.007458300952661405,
+      "resamples": 1000,
+      "seed": 2026
+    },
+    {
+      "analysis": "session-drift",
+      "session": 0,
+      "samples": 500,
+      "p50_ms": 0.6103,
+      "p90_ms": 1.0050200000000005,
+      "p99_ms": 1.291629,
+      "max_ms": 1.5308,
+      "cv": 0.27475551053109243,
+      "seed": 2026
+    },
+    {
+      "analysis": "session-drift",
+      "session": 1,
+      "samples": 500,
+      "p50_ms": 0.6206,
+      "p90_ms": 1.0986600000000002,
+      "p99_ms": 1.3382289999999992,
+      "max_ms": 2.248,
+      "cv": 0.31134506638426085,
+      "seed": 2026
+    },
+    {
+      "analysis": "session-drift",
+      "session": 2,
+      "samples": 500,
+      "p50_ms": 0.6157999999999999,
+      "p90_ms": 1.1152300000000002,
+      "p99_ms": 1.2675,
+      "max_ms": 1.3451,
+      "cv": 0.2864098014960828,
+      "seed": 2026
+    },
+    {
+      "analysis": "session-drift",
+      "session": 3,
+      "samples": 500,
+      "p50_ms": 0.64215,
+      "p90_ms": 1.1892200000000002,
+      "p99_ms": 1.27546,
+      "max_ms": 1.3239,
+      "cv": 0.30394867004819354,
+      "seed": 2026
+    },
+    {
+      "analysis": "session-drift",
+      "session": 4,
+      "samples": 500,
+      "p50_ms": 0.6206,
+      "p90_ms": 1.17722,
+      "p99_ms": 1.2692070000000002,
+      "max_ms": 1.4481,
+      "cv": 0.30169207387546376,
+      "seed": 2026
+    },
+    {
+      "analysis": "session-drift",
+      "session": 5,
+      "samples": 500,
+      "p50_ms": 0.61675,
+      "p90_ms": 1.15639,
+      "p99_ms": 1.2767439999999999,
+      "max_ms": 1.3349,
+      "cv": 0.29476278099039976,
+      "seed": 2026
+    },
+    {
+      "analysis": "session-drift",
+      "session": 6,
+      "samples": 500,
+      "p50_ms": 0.6165,
+      "p90_ms": 1.1545500000000002,
+      "p99_ms": 1.3852429999999996,
+      "max_ms": 1.5372,
+      "cv": 0.3047107095751312,
+      "seed": 2026
+    },
+    {
+      "analysis": "session-drift",
+      "session": 7,
+      "samples": 500,
+      "p50_ms": 0.6245,
+      "p90_ms": 1.10427,
+      "p99_ms": 1.499726,
+      "max_ms": 1.5882,
+      "cv": 0.307635474774575,
+      "seed": 2026
+    },
+    {
+      "analysis": "paired-difference",
+      "statistic": "p50",
+      "difference_ms": 0.00265,
+      "ci_lower_ms": -0.002,
+      "ci_upper_ms": 0.0075,
+      "relative_standard_error": 0.9249556754394741,
+      "excludes_zero": 0,
+      "samples": 1000,
+      "seed": 2026
+    },
+    {
+      "analysis": "paired-difference",
+      "statistic": "p99",
+      "difference_ms": 0.035572,
+      "ci_lower_ms": -0.010598299999999988,
+      "ci_upper_ms": 0.073801,
+      "relative_standard_error": 0.6498695746720973,
+      "excludes_zero": 0,
+      "samples": 1000,
+      "seed": 2026
+    },
+    {
+      "analysis": "seed-spread",
+      "training_seed": 2026,
+      "accuracy": 1.0,
+      "test_samples": 60,
+      "training_seconds": 2.2002646001055837
+    },
+    {
+      "analysis": "seed-spread",
+      "training_seed": 2027,
+      "accuracy": 0.9833333333333333,
+      "test_samples": 60,
+      "training_seconds": 2.17631690017879
+    },
+    {
+      "analysis": "seed-spread",
+      "training_seed": 2028,
+      "accuracy": 1.0,
+      "test_samples": 60,
+      "training_seconds": 2.198689599521458
+    },
+    {
+      "analysis": "seed-spread",
+      "training_seed": 2029,
+      "accuracy": 1.0,
+      "test_samples": 60,
+      "training_seconds": 2.2087790006771684
+    },
+    {
+      "analysis": "seed-spread",
+      "training_seed": 2030,
+      "accuracy": 0.9833333333333333,
+      "test_samples": 60,
+      "training_seconds": 2.1819676999002695
+    },
+    {
+      "analysis": "seed-spread",
+      "training_seed": 2031,
+      "accuracy": 0.9833333333333333,
+      "test_samples": 60,
+      "training_seconds": 2.2079103998839855
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/12-latency-profiling/experiments/measurement-variance/results/figures/p99-ci-width-vs-samples.png",
+    "D:/projects/2026/mica/12-latency-profiling/experiments/measurement-variance/results/figures/session-variation.png",
+    "D:/projects/2026/mica/12-latency-profiling/experiments/measurement-variance/results/figures/accuracy-by-seed.png"
+  ],
+  "notes": [
+    "All latency figures are desktop wall-clock from time.perf_counter_ns, not MCU timing or WCET.",
+    "Bootstrap uses the percentile method with a fixed seed; intervals are conditional on the collected session.",
+    "Prefixes of one long session are nested, so the width-versus-n curve is illustrative rather than independent.",
+    "Between-session variation includes CPU frequency, scheduling and thermal state that one session cannot see.",
+    "The paired comparison times two inputs of the same model in an interleaved loop; pairing removes slow drift, not order effects.",
+    "MDE is a normal-approximation planning estimate and assumes independent samples; heavy-tailed P99 violates that assumption.",
+    "Seed spread is measured on 60 held-out samples, so binomial sampling error is a large part of the observed difference.",
+    "Reference workload: 1299 parameters, 21619 MACs."
+  ]
+}

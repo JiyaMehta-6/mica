@@ -1,0 +1,61 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,clean_accuracy,1.0,ratio,higher
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_clean_accuracy,1.0,ratio,higher
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,clean_accuracy_cost,0.0,ratio,lower
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,finetune_epsilon,0.12,fraction of input range,neutral
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,max_epsilon,0.32,fraction of input range,neutral
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,standard_pgd_accuracy_at_finetune_epsilon,1.0,ratio,higher
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_accuracy_at_finetune_epsilon,1.0,ratio,higher
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,standard_pgd_accuracy_at_max_epsilon,0.21666666666666667,ratio,higher
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_accuracy_at_max_epsilon,0.24444444444444446,ratio,higher
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_gain_at_finetune_epsilon,0.0,ratio,higher
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_gain_at_max_epsilon,0.02777777777777779,ratio,higher
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,standard_pgd_asr_at_max_epsilon,0.7833333333333333,ratio,lower
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_asr_at_max_epsilon,0.7555555555555555,ratio,lower
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,random_sign_accuracy_at_max_epsilon,0.9666666666666667,ratio,higher
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,transferred_pgd_accuracy_at_max_epsilon,0.4277777777777778,ratio,higher
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,confidence_when_wrong_at_max_epsilon,0.9554534554481506,probability,lower
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,pgd_flip_confidence_at_max_epsilon,0.9554534554481506,probability,lower
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,fgsm_finetune_seconds,1.3037395334492128,s (desktop),lower
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,epsilons,9,points,neutral
+20261207T110342Z-a0edc2a8,2026-12-07T11:03:42+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,fine_tune_runs,3,runs,neutral
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,clean_accuracy,1.0,ratio,higher
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_clean_accuracy,1.0,ratio,higher
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,clean_accuracy_cost,0.0,ratio,lower
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,finetune_epsilon,0.2,fraction of input range,neutral
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,max_epsilon,0.32,fraction of input range,neutral
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,standard_pgd_accuracy_at_finetune_epsilon,0.5333333333333333,ratio,higher
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_accuracy_at_finetune_epsilon,0.9944444444444445,ratio,higher
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,standard_pgd_accuracy_at_max_epsilon,0.21666666666666667,ratio,higher
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_accuracy_at_max_epsilon,0.1722222222222222,ratio,higher
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_gain_at_finetune_epsilon,0.46111111111111114,ratio,higher
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_gain_at_max_epsilon,-0.04444444444444448,ratio,higher
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,standard_pgd_asr_at_max_epsilon,0.7833333333333333,ratio,lower
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_asr_at_max_epsilon,0.8277777777777778,ratio,lower
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,random_sign_accuracy_at_max_epsilon,0.9666666666666667,ratio,higher
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,transferred_pgd_accuracy_at_max_epsilon,0.55,ratio,higher
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,confidence_when_wrong_at_max_epsilon,0.9554534554481506,probability,lower
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,pgd_flip_confidence_at_max_epsilon,0.9554534554481506,probability,lower
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,fgsm_finetune_seconds,1.2790853998934228,s (desktop),lower
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,epsilons,9,points,neutral
+20261207T110435Z-f5dbe2de,2026-12-07T11:04:35+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,fine_tune_runs,3,runs,neutral
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,clean_accuracy,1.0,ratio,higher
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_clean_accuracy,1.0,ratio,higher
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,clean_accuracy_cost,0.0,ratio,lower
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,finetune_epsilon,0.2,fraction of input range,neutral
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,max_epsilon,0.32,fraction of input range,neutral
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,standard_pgd_accuracy_at_finetune_epsilon,0.5333333333333333,ratio,higher
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_accuracy_at_finetune_epsilon,0.9944444444444445,ratio,higher
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,standard_pgd_accuracy_at_max_epsilon,0.21666666666666667,ratio,higher
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_accuracy_at_max_epsilon,0.1722222222222222,ratio,higher
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_gain_at_finetune_epsilon,0.46111111111111114,ratio,higher
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_gain_at_max_epsilon,-0.04444444444444448,ratio,higher
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,standard_pgd_asr_at_max_epsilon,0.7833333333333333,ratio,lower
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,robust_pgd_asr_at_max_epsilon,0.8277777777777778,ratio,lower
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,random_sign_accuracy_at_max_epsilon,0.9666666666666667,ratio,higher
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,transferred_fgsm_accuracy_at_max_epsilon,0.55,ratio,higher
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,confidence_when_wrong_at_max_epsilon,0.9554534554481506,probability,lower
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,pgd_flip_confidence_at_max_epsilon,0.9554534554481506,probability,lower
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,fgsm_finetune_seconds,1.280412600375712,s (desktop),lower
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,epsilons,9,points,neutral
+20261207T111404Z-295d7ac8,2026-12-07T11:14:04+00:00,17-robustness-testing,adversarial-attacks,desktop,2026,fine_tune_runs,3,runs,neutral

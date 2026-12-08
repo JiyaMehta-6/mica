@@ -296,3 +296,38 @@ def test_calibration_under_shift_result() -> None:
     ]["value"]
     assert metrics["condition_temperature_ece_reduction"]["value"] > 0.0
     assert rows["occlusion-4x4"]["condition_temperature"] == pytest.approx(20.0)
+
+
+def test_adversarial_attacks_result() -> None:
+    result = load_result("adversarial-attacks")
+    metrics = result["metrics"]
+    assert result["environment"]["kind"] == "desktop"
+    assert metrics["clean_accuracy"]["value"] == pytest.approx(1.0)
+    assert metrics["robust_clean_accuracy"]["value"] == pytest.approx(1.0)
+    assert metrics["standard_pgd_accuracy_at_finetune_epsilon"]["value"] < 0.6
+    assert metrics["robust_pgd_accuracy_at_finetune_epsilon"]["value"] > 0.95
+    assert metrics["robust_pgd_gain_at_finetune_epsilon"]["value"] > 0.4
+    # Robustness is local to the training budget: beyond it the robust model
+    # gives up some accuracy relative to the standard model.
+    assert metrics["robust_pgd_gain_at_max_epsilon"]["value"] < 0.0
+    assert metrics["standard_pgd_asr_at_max_epsilon"]["value"] > 0.7
+    # A random-sign perturbation of the same radius is much weaker, so the
+    # gradient carries real attack power.
+    assert metrics["random_sign_accuracy_at_max_epsilon"]["value"] > 0.9
+    # Transferred perturbations are weaker than white-box PGD: no evidence of
+    # a broken gradient in the robust model.
+    assert metrics["transferred_fgsm_accuracy_at_max_epsilon"]["value"] > (
+        metrics["robust_pgd_accuracy_at_max_epsilon"]["value"]
+    )
+    assert metrics["confidence_when_wrong_at_max_epsilon"]["value"] > 0.9
+    assert metrics["fine_tune_runs"]["value"] == 3
+
+    rows = result["measurements"]
+    assert len(rows) == 99
+    standard = [row for row in rows if row["model"] == "standard"]
+    assert len(standard) == 27
+    robust = [row for row in rows if row["model"] == "robust"]
+    assert len(robust) == 63
+    transferred = [row for row in rows if row["model"] == "robust-transfer"]
+    assert len(transferred) == 9
+    assert all(row["epsilon"] <= 0.32 for row in rows)

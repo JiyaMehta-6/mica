@@ -1,0 +1,33 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,fp32_accuracy,1.0,ratio,higher
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,seeds,3,runs,neutral
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,schedules,3,configurations,neutral
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,ptq_w8_accuracy,1.0,ratio,higher
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,ptq_w8_logit_mae,0.060117601686053804,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_conservative_accuracy_mean,1.0,ratio,higher
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_conservative_logit_mae_mean,0.05551065935028923,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_conservative_logit_mae_std,6.392855334966037e-05,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_moderate_accuracy_mean,1.0,ratio,higher
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_moderate_logit_mae_mean,0.0804210145164419,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_moderate_logit_mae_std,0.001952055521995454,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_aggressive_accuracy_mean,1.0,ratio,higher
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_aggressive_logit_mae_mean,0.1327089766661326,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_aggressive_logit_mae_std,0.0014359510206533063,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_best_logit_mae,0.05551065935028923,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_best_reduction_vs_ptq,0.07663217105404421,ratio,higher
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,ptq_w4_accuracy,1.0,ratio,higher
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,ptq_w4_logit_mae,0.43709041981233493,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_conservative_accuracy_mean,1.0,ratio,higher
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_conservative_logit_mae_mean,0.4254663281694606,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_conservative_logit_mae_std,0.000568661602572592,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_moderate_accuracy_mean,1.0,ratio,higher
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_moderate_logit_mae_mean,0.3187834903045937,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_moderate_logit_mae_std,0.00018792030329604955,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_aggressive_accuracy_mean,1.0,ratio,higher
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_aggressive_logit_mae_mean,0.3216739895167174,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_aggressive_logit_mae_std,0.0012692673285208717,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_best_logit_mae,0.3187834903045937,abs (logit),lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_best_reduction_vs_ptq,0.270669234888599,ratio,higher
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w8_conservative_change_vs_ptq,-0.07663217105404421,ratio,lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,qat_w4_conservative_change_vs_ptq,-0.026594249418381496,ratio,lower
+20261207T110218Z-b76416eb,2026-12-07T11:02:18+00:00,03-quantization,qat-finetuning,desktop,2026,mean_training_seconds,2.6200201444638274,s (desktop),lower

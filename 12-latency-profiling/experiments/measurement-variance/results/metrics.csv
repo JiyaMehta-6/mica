@@ -1,0 +1,26 @@
+run_id,timestamp_utc,domain,experiment,kind,seed,metric,value,unit,direction
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,max_samples,2000,samples,neutral
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,relative_p99_ci_width_smallest_n,0.10625994548570765,ratio,lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,relative_p99_ci_width_largest_n,0.028898454155622026,ratio,lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,p99_ci_width_ratio_largest_to_smallest,0.27195999417775885,ratio,lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,sessions,8,sessions,neutral
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,session_p50_cv,0.015395798543361403,ratio,lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,session_p99_cv,0.06158783718773454,ratio,lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,session_p50_range_ms,0.031850000000000045,ms (desktop),lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,session_p99_range_ms,0.23222599999999982,ms (desktop),lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,within_session_p50_ci_width_ms,0.0103,ms (desktop),lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,paired_p50_difference_ms,0.00265,ms (desktop),neutral
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,paired_p50_excludes_zero,0,bool,neutral
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,paired_p99_difference_ms,0.035572,ms (desktop),neutral
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,paired_p99_excludes_zero,0,bool,neutral
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,pooled_iteration_std_ms,0.21706163079151475,ms (desktop),lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,mde_p50_ms,0.027195803632273946,ms (desktop),lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,mde_p99_from_session_spread_ms,0.11435042845350854,ms (desktop),lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,required_samples_for_target_effect,296,samples per group,lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,target_effect_ms,0.05,ms (desktop),neutral
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,seed_accuracy_mean,0.9916666666666667,ratio,higher
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,seed_accuracy_std,0.009128709291752798,ratio,lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,seed_accuracy_range,0.01666666666666672,ratio,lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,binomial_standard_error,0.011735905652376429,ratio,lower
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,test_samples,60,samples,neutral
+20261207T110553Z-8acaf6b1,2026-12-07T11:05:53+00:00,12-latency-profiling,measurement-variance,desktop,2026,training_seeds,6,runs,neutral

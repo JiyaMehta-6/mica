@@ -1,0 +1,16 @@
+{
+  "seed": 2026,
+  "model": "image-tiny-cnn",
+  "n_per_class": 80,
+  "noise": 0.15,
+  "test_fraction": 0.25,
+  "calibration_size": 80,
+  "bits": [8, 4],
+  "seeds": [2026, 2027, 2028],
+  "batch_size": 16,
+  "schedules": {
+    "conservative": {"learning_rate": 0.01, "momentum": 0.9, "epochs": 20},
+    "moderate": {"learning_rate": 0.02, "momentum": 0.9, "epochs": 40},
+    "aggressive": {"learning_rate": 0.05, "momentum": 0.9, "epochs": 40}
+  }
+}
