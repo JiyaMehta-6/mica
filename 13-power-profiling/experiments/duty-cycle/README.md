@@ -26,7 +26,7 @@ inference waits almost a full period.
 |---|---|
 | Supply | 3.3 V |
 | Active per inference | 18.2 ms (5 ms sensor + 1.2 ms compute + 12 ms radio) |
-| Active energy | 761.31 mJ |
+| Active energy | 0.76131 mJ |
 | Sleep current | 5 µA |
 | Cell | 200 mAh, 0.85 derating |
 | Periods | 200 ms … 300 s |
@@ -47,7 +47,7 @@ and two figures.
 
 ## Results
 
-Measured 2026-12-06, run `20261206T141700Z-e68f42e8`, simulated hardware,
+Measured 2026-12-07, run `20261207T110915Z-f280b3ae`, simulated hardware,
 Python 3.14.7, NumPy 2.5.5.
 
 | Period | Duty | Mean current | Battery life | Latency |
@@ -73,7 +73,7 @@ Observations:
 - **Diminishing returns set in.** 1 s → 10 s gives 8.4×, but 10 s → 60 s gives
   only 3.2× more, and 300 s adds just 1.5× over 60 s because the mean current is
   already close to the 5 µA sleep floor.
-- **Energy per inference rises with period** (761 → 5,711 mJ) because sleep
+- **Energy per inference rises with period** (0.761 → 5.711 mJ) because sleep
   charge accumulates. That is not a contradiction: total energy per cycle grows
   while energy per second falls.
 - **The always-on baseline is not competitive.** 1.2 mA idle costs 240× the

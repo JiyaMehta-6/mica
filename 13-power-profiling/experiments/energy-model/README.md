@@ -50,16 +50,16 @@ and three figures under `results/figures/`.
 
 ## Results
 
-Measured 2026-12-06, run `20261206T141659Z-bd47fe0b`, simulated hardware,
+Measured 2026-12-07, run `20261207T110911Z-d4cff95d`, simulated hardware,
 Python 3.14.7, NumPy 2.5.5.
 
 | State | Current | Duration | Energy | Share |
 |---|---:|---:|---:|---:|
-| Deep sleep | 5 µA | 981.8 ms | 16.20 mJ | 2.08% |
-| Sensor | 0.9 mA | 5 ms | 14.85 mJ | 1.91% |
-| Compute | 8.5 mA | 1.2 ms | 33.66 mJ | 4.33% |
-| Radio | 18 mA | 12 ms | 712.80 mJ | 91.68% |
-| **Total** | | **1,000 ms** | **777.51 mJ** | **100%** |
+| Deep sleep | 5 µA | 981.8 ms | 0.01620 mJ | 2.08% |
+| Sensor | 0.9 mA | 5 ms | 0.01485 mJ | 1.91% |
+| Compute | 8.5 mA | 1.2 ms | 0.03366 mJ | 4.33% |
+| Radio | 18 mA | 12 ms | 0.71280 mJ | 91.68% |
+| **Total** | | **1,000 ms** | **0.77751 mJ** | **100%** |
 
 Mean current is **0.2356 mA**, giving **721.5 h (30.1 days)** on a 200 mAh cell
 derated to 0.85. Removing the radio and extending sleep by its 12 ms raises the
@@ -69,11 +69,11 @@ Sensitivity is exactly linear because every term is constant:
 
 | Compute current or duration × | Energy | Mean current | Battery life | Δ energy |
 |---:|---:|---:|---:|---:|
-| 0.50 | 760.68 mJ | 0.2305 mA | 737.5 h | −2.16% |
-| 0.75 | 769.09 mJ | 0.2331 mA | 729.4 h | −1.08% |
-| 1.00 | 777.51 mJ | 0.2356 mA | 721.5 h | 0.00% |
-| 1.25 | 785.92 mJ | 0.2382 mA | 713.8 h | +1.08% |
-| 1.50 | 794.34 mJ | 0.2407 mA | 706.2 h | +2.16% |
+| 0.50 | 0.76068 mJ | 0.2305 mA | 737.5 h | −2.16% |
+| 0.75 | 0.76909 mJ | 0.2331 mA | 729.4 h | −1.08% |
+| 1.00 | 0.77751 mJ | 0.2356 mA | 721.5 h | 0.00% |
+| 1.25 | 0.78592 mJ | 0.2382 mA | 713.8 h | +1.08% |
+| 1.50 | 0.79434 mJ | 0.2407 mA | 706.2 h | +2.16% |
 
 Observations:
 
@@ -83,7 +83,7 @@ Observations:
 - **Compute is small but not irrelevant.** It is the second largest state at
   4.3%; the sensor and sleep each contribute about 2%.
 - **Sleep current is cheap only because the duty cycle is short.** 5 µA for
-  982 ms costs 16.2 mJ; at 1 mA it would cost 3.24 J, more than four cycles.
+  982 ms costs 0.0162 mJ; at 1 mA it would cost 3.24 mJ, more than four cycles.
 - **Battery life is dominated by the radio too.** Removing it multiplies life
   by 12×, which is why the transmission schedule is a first-class design
   decision, not an afterthought.

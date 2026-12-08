@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "run_id": "20261206T141659Z-bd47fe0b",
-  "timestamp_utc": "2026-12-06T14:16:59+00:00",
+  "run_id": "20261207T110911Z-d4cff95d",
+  "timestamp_utc": "2026-12-07T11:09:11+00:00",
   "experiment": {
     "domain": "13-power-profiling",
     "name": "energy-model",
@@ -63,7 +63,7 @@
   },
   "environment": {
     "kind": "simulated-hardware",
-    "captured_at_utc": "2026-12-06T14:16:59+00:00",
+    "captured_at_utc": "2026-12-07T11:09:11+00:00",
     "platform": "Windows-11-10.0.26200-SP0",
     "system": "Windows",
     "release": "11",
@@ -98,7 +98,7 @@
       "direction": "neutral"
     },
     "energy_per_inference_mj": {
-      "value": 777.5097,
+      "value": 0.7775097,
       "unit": "mJ",
       "direction": "lower"
     },
@@ -162,15 +162,15 @@
     {
       "kind": "current_scale",
       "scale": 0.5,
-      "energy_per_inference_mj": 760.6796999999999,
+      "energy_per_inference_mj": 0.7606797,
       "average_current_ma": 0.23050899999999996,
       "battery_life_hours": 737.4983189376554,
-      "delta_energy_fraction": -0.021646032197411902
+      "delta_energy_fraction": -0.02164603219741179
     },
     {
       "kind": "current_scale",
       "scale": 0.75,
-      "energy_per_inference_mj": 769.0947,
+      "energy_per_inference_mj": 0.7690947,
       "average_current_ma": 0.233059,
       "battery_life_hours": 729.429028700887,
       "delta_energy_fraction": -0.01082301609870584
@@ -178,7 +178,7 @@
     {
       "kind": "current_scale",
       "scale": 1.0,
-      "energy_per_inference_mj": 777.5097,
+      "energy_per_inference_mj": 0.7775097,
       "average_current_ma": 0.23560899999999999,
       "battery_life_hours": 721.5344065803938,
       "delta_energy_fraction": 0.0
@@ -186,15 +186,15 @@
     {
       "kind": "current_scale",
       "scale": 1.25,
-      "energy_per_inference_mj": 785.9246999999999,
-      "average_current_ma": 0.23815899999999998,
-      "battery_life_hours": 713.8088419921146,
+      "energy_per_inference_mj": 0.7859247,
+      "average_current_ma": 0.238159,
+      "battery_life_hours": 713.8088419921145,
       "delta_energy_fraction": 0.010823016098705951
     },
     {
       "kind": "current_scale",
       "scale": 1.5,
-      "energy_per_inference_mj": 794.3397,
+      "energy_per_inference_mj": 0.7943397,
       "average_current_ma": 0.240709,
       "battery_life_hours": 706.2469620994644,
       "delta_energy_fraction": 0.021646032197411902
@@ -202,15 +202,15 @@
     {
       "kind": "duration_scale",
       "scale": 0.5,
-      "energy_per_inference_mj": 760.6796999999999,
+      "energy_per_inference_mj": 0.7606797,
       "average_current_ma": 0.23050899999999996,
       "battery_life_hours": 737.4983189376554,
-      "delta_energy_fraction": -0.021646032197411902
+      "delta_energy_fraction": -0.02164603219741179
     },
     {
       "kind": "duration_scale",
       "scale": 0.75,
-      "energy_per_inference_mj": 769.0947,
+      "energy_per_inference_mj": 0.7690947,
       "average_current_ma": 0.233059,
       "battery_life_hours": 729.429028700887,
       "delta_energy_fraction": -0.01082301609870584
@@ -218,7 +218,7 @@
     {
       "kind": "duration_scale",
       "scale": 1.0,
-      "energy_per_inference_mj": 777.5097,
+      "energy_per_inference_mj": 0.7775097,
       "average_current_ma": 0.23560899999999999,
       "battery_life_hours": 721.5344065803938,
       "delta_energy_fraction": 0.0
@@ -226,15 +226,15 @@
     {
       "kind": "duration_scale",
       "scale": 1.25,
-      "energy_per_inference_mj": 785.9246999999999,
-      "average_current_ma": 0.23815899999999998,
-      "battery_life_hours": 713.8088419921146,
+      "energy_per_inference_mj": 0.7859247,
+      "average_current_ma": 0.238159,
+      "battery_life_hours": 713.8088419921145,
       "delta_energy_fraction": 0.010823016098705951
     },
     {
       "kind": "duration_scale",
       "scale": 1.5,
-      "energy_per_inference_mj": 794.3397,
+      "energy_per_inference_mj": 0.7943397,
       "average_current_ma": 0.240709,
       "battery_life_hours": 706.2469620994644,
       "delta_energy_fraction": 0.021646032197411902

@@ -1,0 +1,258 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261207T110911Z-d4cff95d",
+  "timestamp_utc": "2026-12-07T11:09:11+00:00",
+  "experiment": {
+    "domain": "13-power-profiling",
+    "name": "energy-model",
+    "title": "Energy per inference from a documented state model",
+    "description": "Sum sleep, sensor, compute and radio energy over one inference cycle; report state shares, battery life and current/duration sensitivity.",
+    "kind": "simulated-hardware"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "voltage_v": 3.3,
+    "cycle_ms": 1000.0,
+    "states": {
+      "deep_sleep": {
+        "current_ma": 0.005,
+        "duration_ms": 981.8
+      },
+      "sensor": {
+        "current_ma": 0.9,
+        "duration_ms": 5.0
+      },
+      "compute": {
+        "current_ma": 8.5,
+        "duration_ms": 1.2
+      },
+      "radio": {
+        "current_ma": 18.0,
+        "duration_ms": 12.0
+      }
+    },
+    "battery_capacity_mah": 200.0,
+    "battery_derating": 0.85,
+    "current_scale_sweep": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5
+    ],
+    "duration_scale_sweep": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5
+    ],
+    "state_durations_ms": {
+      "deep_sleep": 981.8,
+      "sensor": 5.0,
+      "compute": 1.2,
+      "radio": 12.0
+    },
+    "state_currents_ma": {
+      "deep_sleep": 0.005,
+      "sensor": 0.9,
+      "compute": 8.5,
+      "radio": 18.0
+    }
+  },
+  "environment": {
+    "kind": "simulated-hardware",
+    "captured_at_utc": "2026-12-07T11:09:11+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Simulated hardware measurement. The model of the target is documented in the experiment; results are not silicon data."
+  },
+  "metrics": {
+    "cycle_ms": {
+      "value": 1000.0,
+      "unit": "ms",
+      "direction": "neutral"
+    },
+    "voltage_v": {
+      "value": 3.3,
+      "unit": "V",
+      "direction": "neutral"
+    },
+    "energy_per_inference_mj": {
+      "value": 0.7775097,
+      "unit": "mJ",
+      "direction": "lower"
+    },
+    "average_current_ma": {
+      "value": 0.23560899999999999,
+      "unit": "mA",
+      "direction": "lower"
+    },
+    "compute_share": {
+      "value": 0.04329206439482362,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "sensor_share": {
+      "value": 0.019099440174186893,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "radio_share": {
+      "value": 0.9167731283609709,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "sleep_share": {
+      "value": 0.02083536707001855,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "battery_capacity_mah": {
+      "value": 200.0,
+      "unit": "mAh",
+      "direction": "neutral"
+    },
+    "battery_life_hours": {
+      "value": 721.5344065803938,
+      "unit": "h",
+      "direction": "higher"
+    },
+    "battery_life_without_radio_hours": {
+      "value": 8643.042350907519,
+      "unit": "h",
+      "direction": "higher"
+    },
+    "compute_current_plus_50pct_delta": {
+      "value": 0.021646032197411902,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "compute_duration_plus_50pct_delta": {
+      "value": 0.021646032197411902,
+      "unit": "fraction",
+      "direction": "lower"
+    },
+    "settings": {
+      "value": 10,
+      "unit": "settings",
+      "direction": "neutral"
+    }
+  },
+  "measurements": [
+    {
+      "kind": "current_scale",
+      "scale": 0.5,
+      "energy_per_inference_mj": 0.7606797,
+      "average_current_ma": 0.23050899999999996,
+      "battery_life_hours": 737.4983189376554,
+      "delta_energy_fraction": -0.02164603219741179
+    },
+    {
+      "kind": "current_scale",
+      "scale": 0.75,
+      "energy_per_inference_mj": 0.7690947,
+      "average_current_ma": 0.233059,
+      "battery_life_hours": 729.429028700887,
+      "delta_energy_fraction": -0.01082301609870584
+    },
+    {
+      "kind": "current_scale",
+      "scale": 1.0,
+      "energy_per_inference_mj": 0.7775097,
+      "average_current_ma": 0.23560899999999999,
+      "battery_life_hours": 721.5344065803938,
+      "delta_energy_fraction": 0.0
+    },
+    {
+      "kind": "current_scale",
+      "scale": 1.25,
+      "energy_per_inference_mj": 0.7859247,
+      "average_current_ma": 0.238159,
+      "battery_life_hours": 713.8088419921145,
+      "delta_energy_fraction": 0.010823016098705951
+    },
+    {
+      "kind": "current_scale",
+      "scale": 1.5,
+      "energy_per_inference_mj": 0.7943397,
+      "average_current_ma": 0.240709,
+      "battery_life_hours": 706.2469620994644,
+      "delta_energy_fraction": 0.021646032197411902
+    },
+    {
+      "kind": "duration_scale",
+      "scale": 0.5,
+      "energy_per_inference_mj": 0.7606797,
+      "average_current_ma": 0.23050899999999996,
+      "battery_life_hours": 737.4983189376554,
+      "delta_energy_fraction": -0.02164603219741179
+    },
+    {
+      "kind": "duration_scale",
+      "scale": 0.75,
+      "energy_per_inference_mj": 0.7690947,
+      "average_current_ma": 0.233059,
+      "battery_life_hours": 729.429028700887,
+      "delta_energy_fraction": -0.01082301609870584
+    },
+    {
+      "kind": "duration_scale",
+      "scale": 1.0,
+      "energy_per_inference_mj": 0.7775097,
+      "average_current_ma": 0.23560899999999999,
+      "battery_life_hours": 721.5344065803938,
+      "delta_energy_fraction": 0.0
+    },
+    {
+      "kind": "duration_scale",
+      "scale": 1.25,
+      "energy_per_inference_mj": 0.7859247,
+      "average_current_ma": 0.238159,
+      "battery_life_hours": 713.8088419921145,
+      "delta_energy_fraction": 0.010823016098705951
+    },
+    {
+      "kind": "duration_scale",
+      "scale": 1.5,
+      "energy_per_inference_mj": 0.7943397,
+      "average_current_ma": 0.240709,
+      "battery_life_hours": 706.2469620994644,
+      "delta_energy_fraction": 0.021646032197411902
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/13-power-profiling/experiments/energy-model/results/figures/state-energy-share.png",
+    "D:/projects/2026/mica/13-power-profiling/experiments/energy-model/results/figures/compute-current-sensitivity.png",
+    "D:/projects/2026/mica/13-power-profiling/experiments/energy-model/results/figures/duration-sensitivity.png"
+  ],
+  "notes": [
+    "All currents, durations and the 3.3 V rail are assumed constants from config.json; no board was measured.",
+    "The cycle is 1 s long and contains exactly one 5 ms sensor acquisition, one 1.2 ms compute burst and one 12 ms radio transmission.",
+    "Deep sleep is the residual 981.8 ms; durations must sum to the 1000 ms cycle.",
+    "Battery life uses a 200 mAh cell with a 0.85 derating for temperature, age and converter losses; no cutoff or self-discharge is modelled.",
+    "The radio dominates this cycle; removing it raises battery life by the reported factor, but a real deployment may not be able to.",
+    "Sensitivity scales the compute current or duration alone while holding everything else fixed; the response is exactly proportional.",
+    "Power is assumed constant within each state. Real MCU current varies with instruction mix and radio power ramps.",
+    "This is a model for reasoning about budgets, not a measurement of energy or battery life."
+  ]
+}

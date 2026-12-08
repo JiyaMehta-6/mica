@@ -31,10 +31,10 @@ def load_result(slug: str) -> dict:
 
 def test_power_and_energy_units() -> None:
     assert power_mw(3.3, 10.0) == pytest.approx(33.0)
-    assert energy_mj(3.3, 10.0, 1000.0) == pytest.approx(33000.0)
+    assert energy_mj(3.3, 10.0, 1000.0) == pytest.approx(33.0)
     state = PowerState("compute", 8.5, 3.3)
     assert state.power_mw == pytest.approx(28.05)
-    assert state.energy_mj(1.2) == pytest.approx(3.3 * 8.5 * 1.2)
+    assert state.energy_mj(1.2) == pytest.approx(3.3 * 8.5 * 1.2 / 1000.0)
     assert total_energy_mj([(state, 1.2), (state, 0.8)]) == pytest.approx(
         state.energy_mj(2.0)
     )
@@ -157,7 +157,7 @@ def test_energy_model_result() -> None:
     result = load_result("energy-model")
     metrics = result["metrics"]
     assert result["environment"]["kind"] == "simulated-hardware"
-    assert metrics["energy_per_inference_mj"]["value"] == pytest.approx(777.5097)
+    assert metrics["energy_per_inference_mj"]["value"] == pytest.approx(0.7775097)
     assert metrics["radio_share"]["value"] > 0.9
     assert metrics["compute_share"]["value"] < 0.05
     assert metrics["sleep_share"]["value"] < 0.03

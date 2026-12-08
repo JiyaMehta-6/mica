@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from mica.experiment import ExperimentSpec, RunOutput, main
 from mica.plotting import plot_series
-from mica.power import PowerState, battery_life_hours
+from mica.power import PowerState, battery_life_hours, energy_mj
 
 SPEC = ExperimentSpec(
     domain="13-power-profiling",
@@ -57,27 +57,27 @@ def run(context):
         *,
         strategy: str,
     ) -> dict[str, float]:
-        sensor_energy = sensor_current * voltage * sensor_ms
-        compute_energy = compute_current * voltage * compute_ms
+        sensor_energy = energy_mj(voltage, sensor_current, sensor_ms)
+        compute_energy = energy_mj(voltage, compute_current, compute_ms)
         if strategy == "always_idle":
             # The MCU idles for all non-compute time; wake cost is not modelled.
             idle_ms = period_ms - sensor_ms - compute_ms
             if idle_ms < 0.0:
                 raise ValueError("period is shorter than the active window")
-            base_energy = idle_current * voltage * idle_ms
+            base_energy = energy_mj(voltage, idle_current, idle_ms)
             wake_energy = 0.0
         elif strategy == "deep_sleep":
-            wake_energy = wake_extra_current * voltage * wake_ms
+            wake_energy = energy_mj(voltage, wake_extra_current, wake_ms)
             sleep_ms = period_ms - sensor_ms - compute_ms - wake_ms
             if sleep_ms < 0.0:
                 raise ValueError("period is shorter than the active window")
-            base_energy = sleep_current * voltage * sleep_ms
+            base_energy = energy_mj(voltage, sleep_current, sleep_ms)
         elif strategy == "ideal_sleep":
             wake_energy = 0.0
             sleep_ms = period_ms - sensor_ms - compute_ms
             if sleep_ms < 0.0:
                 raise ValueError("period is shorter than the active window")
-            base_energy = sleep_current * voltage * sleep_ms
+            base_energy = energy_mj(voltage, sleep_current, sleep_ms)
         else:
             raise ValueError(f"unknown strategy {strategy!r}")
 

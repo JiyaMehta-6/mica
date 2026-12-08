@@ -158,9 +158,9 @@ def test_power_report_is_explicit() -> None:
     assert document["active_power_mw"] == pytest.approx(82.5)
     assert document["average_current_ma"] == pytest.approx(0.5196)
     assert document["active_fraction"] == pytest.approx(0.02)
-    assert document["active_energy_mj"] == pytest.approx(1650.0)
-    assert document["sleep_energy_mj"] == pytest.approx(64.68)
-    assert document["cycle_energy_mj"] == pytest.approx(1714.68)
+    assert document["active_energy_mj"] == pytest.approx(1.65)
+    assert document["sleep_energy_mj"] == pytest.approx(0.06468)
+    assert document["cycle_energy_mj"] == pytest.approx(1.71468)
     assert document["battery_life_h"] == pytest.approx(327.17475, rel=1e-6)
     assert document["battery_life_days"] == pytest.approx(
         document["battery_life_h"] / 24.0

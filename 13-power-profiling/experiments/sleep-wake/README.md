@@ -46,30 +46,30 @@ and two figures.
 
 ## Results
 
-Measured 2026-12-06, run `20261206T141701Z-bdbaa422`, simulated hardware,
+Measured 2026-12-07, run `20261207T110919Z-cfa21340`, simulated hardware,
 Python 3.14.7, NumPy 2.5.5.
 
 ### Compute sweep at a fixed 5 ms wake
 
 | Compute | Deep sleep + wake | Ideal sleep | Always idle | Wake share of active | Overhead vs ideal |
 |---:|---:|---:|---:|---:|---:|
-| 0.5 ms | 94.70 mJ | 45.28 mJ | 3,967 mJ | 63.2% | +109.1% |
-| 1 ms | 108.72 mJ | 59.30 mJ | 3,979 mJ | 53.6% | +83.3% |
-| 2 ms | 136.75 mJ | 87.33 mJ | 4,003 mJ | 41.1% | +56.6% |
-| 5 ms | 220.85 mJ | 171.44 mJ | 4,075 mJ | 24.2% | +28.8% |
-| 10 ms | 361.02 mJ | 311.60 mJ | 4,196 mJ | 14.4% | +15.9% |
-| 20 ms | 641.36 mJ | 591.94 mJ | 4,437 mJ | 7.9% | +8.3% |
-| 50 ms | 1,482.36 mJ | 1,432.94 mJ | 5,160 mJ | 3.4% | +3.4% |
-| 100 ms | 2,884.04 mJ | 2,834.62 mJ | 6,364 mJ | 1.7% | +1.7% |
+| 0.5 ms | 0.09470 mJ | 0.04528 mJ | 3.967 mJ | 63.2% | +109.1% |
+| 1 ms | 0.10872 mJ | 0.05930 mJ | 3.979 mJ | 53.6% | +83.3% |
+| 2 ms | 0.13675 mJ | 0.08733 mJ | 4.003 mJ | 41.1% | +56.6% |
+| 5 ms | 0.22085 mJ | 0.17144 mJ | 4.076 mJ | 24.2% | +28.8% |
+| 10 ms | 0.36102 mJ | 0.31160 mJ | 4.196 mJ | 14.4% | +15.9% |
+| 20 ms | 0.64136 mJ | 0.59194 mJ | 4.437 mJ | 7.9% | +8.3% |
+| 50 ms | 1.48236 mJ | 1.43294 mJ | 5.160 mJ | 3.4% | +3.4% |
+| 100 ms | 2.88404 mJ | 2.83462 mJ | 6.364 mJ | 1.7% | +1.7% |
 
 ### Wake-time sweep at 2 ms compute
 
 | Wake | Wake energy | Overhead vs ideal |
 |---:|---:|---:|
-| 1 ms | 9.90 mJ | +11.3% |
-| 2 ms | 19.80 mJ | +22.6% |
-| 5 ms | 49.50 mJ | +56.6% |
-| 10 ms | 99.00 mJ | +113.2% |
+| 1 ms | 0.00990 mJ | +11.3% |
+| 2 ms | 0.01980 mJ | +22.6% |
+| 5 ms | 0.04950 mJ | +56.6% |
+| 10 ms | 0.09900 mJ | +113.2% |
 
 Observations:
 

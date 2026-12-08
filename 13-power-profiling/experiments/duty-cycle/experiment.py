@@ -62,7 +62,7 @@ def run(context):
             )
         sleep_ms = period - active_ms
         cycle_energy = active_energy + sleep.energy_mj(sleep_ms)
-        mean_current = cycle_energy / (voltage * period)
+        mean_current = cycle_energy * 1000.0 / (voltage * period)
         life = battery_life_hours(
             capacity_mah, mean_current, derating=derating
         )

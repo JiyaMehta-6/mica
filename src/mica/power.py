@@ -29,12 +29,15 @@ def power_mw(voltage_v: float, current_ma: float) -> float:
 def energy_mj(voltage_v: float, current_ma: float, duration_ms: float) -> float:
     """Energy in millijoules for a constant draw over a duration.
 
-    ``E = V * I * t`` with ``I`` in mA and ``t`` in ms gives ``V * I * t`` in
-    millijoules directly, because the two ``1e-3`` factors cancel.
+    ``E = V * I * t``. With ``I`` in milliamps and ``t`` in milliseconds,
+    ``V * I * t`` is in microjoules, so the result is divided by 1000 to give
+    millijoules:
+
+        E_mJ = V * I_mA * t_ms / 1000
     """
     if duration_ms < 0.0 or not np.isfinite(duration_ms):
         raise ValueError("duration_ms must be finite and non-negative")
-    return float(voltage_v * current_ma * duration_ms)
+    return float(voltage_v * current_ma * duration_ms / 1000.0)
 
 
 @dataclass(frozen=True)

@@ -30,21 +30,21 @@ measured; all constants are stated and all results are labelled as models.
 
 ## Measured summary
 
-Run on 2026-12-06, Python 3.14.7, NumPy 2.5.5. All values are model output.
+Run on 2026-12-07, Python 3.14.7, NumPy 2.5.5. All values are model output.
 
-**Energy per inference** (`20261206T141659Z-bd47fe0b`): a 1 s cycle with 5 µA
+**Energy per inference** (`20261207T110911Z-d4cff95d`): a 1 s cycle with 5 µA
 deep sleep, 0.9 mA × 5 ms sensing, 8.5 mA × 1.2 ms compute and 18 mA × 12 ms
-radio costs **777.51 mJ**. The radio is **91.68%** of it and compute 4.33%. Mean
+radio costs **0.77751 mJ**. The radio is **91.68%** of it and compute 4.33%. Mean
 current is 0.2356 mA, giving **721.5 h (30.1 days)** on a 200 mAh cell derated
 to 0.85; removing the radio raises this to 8,643 h. A 50% change in compute
 current or duration changes total energy by 2.16%.
 
-**Duty cycle** (`20261206T141700Z-e68f42e8`): life is 146.8 h at a 200 ms
+**Duty cycle** (`20261207T110915Z-f280b3ae`): life is 146.8 h at a 200 ms
 period, 721.5 h at 1 s, 6,058 h at 10 s and **19,223 h at 60 s**. The 1 s → 60 s
 gain is 26.6× for a 60 s worst-case latency. An always-on 1.2 mA idle baseline
 lasts only 17.5 h.
 
-**Sleep and wake** (`20261206T141701Z-bdbaa422`): with a 3.0 mA × 5 ms wake
+**Sleep and wake** (`20261207T110919Z-cfa21340`): with a 3.0 mA × 5 ms wake
 ramp, wake energy equals compute energy at **1.76 ms** of compute. At 1 ms
 compute the wake transient is 53.6% of active energy and adds 83.3% over ideal
 sleep; at 20 ms it is 7.9% and adds 8.3%. A 10 ms wake at 2 ms compute adds

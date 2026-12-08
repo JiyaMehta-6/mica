@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from mica.experiment import ExperimentSpec, RunOutput, main
 from mica.plotting import plot_bars, plot_series
-from mica.power import PowerState, battery_life_hours
+from mica.power import PowerState, battery_life_hours, energy_mj
 
 SPEC = ExperimentSpec(
     domain="13-power-profiling",
@@ -30,8 +30,11 @@ SPEC = ExperimentSpec(
 
 
 def _mean_current_ma(total_energy_mj: float, voltage_v: float, cycle_ms: float) -> float:
-    """Mean current over a cycle from total energy and cycle time."""
-    return float(total_energy_mj / (voltage_v * cycle_ms))
+    """Mean current over a cycle from total energy and cycle time.
+
+    ``I_mA = E_mJ * 1000 / (V * t_ms)`` because 1 mJ = 1 V * 1 mA * 1 s.
+    """
+    return float(total_energy_mj * 1000.0 / (voltage_v * cycle_ms))
 
 
 def run(context):
@@ -76,7 +79,7 @@ def run(context):
                 duration *= compute_duration_scale
             if name == "radio" and not include_radio:
                 continue
-            energies[name] = float(voltage * current * duration)
+            energies[name] = energy_mj(voltage, current, duration)
         total = float(sum(energies.values()))
         mean_current = _mean_current_ma(total, voltage, cycle_ms)
         life = battery_life_hours(capacity_mah, mean_current, derating=derating)
@@ -128,7 +131,7 @@ def run(context):
     sleep_state = states["deep_sleep"]
     no_radio_total = (
         without_radio["total_mj"]
-        + sleep_state.current_ma * voltage * durations_ms["radio"]
+        + sleep_state.energy_mj(durations_ms["radio"])
     )
     no_radio_current = _mean_current_ma(no_radio_total, voltage, cycle_ms)
     no_radio_life = battery_life_hours(
