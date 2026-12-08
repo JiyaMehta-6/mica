@@ -41,11 +41,11 @@ work.
 | [`rollback`](experiments/rollback/) | A/B slot rollback under power loss, failed self-tests and repeated bad updates | Desktop | Implemented |
 
 Shared helpers live in
-[`src/mica/deployment.py`](../../src/mica/deployment.py): deterministic array
+[`src/mica/deployment.py`](../src/mica/deployment.py): deterministic array
 encoding, canonical manifests, SHA-256, HMAC-SHA256 with constant-time
 comparison, device budget checks, an ordered update-verification gate and the
 `ABUpdater` state machine. Merkle-tree construction, proofs and audits live in
-[`src/mica/attestation.py`](../../src/mica/attestation.py).
+[`src/mica/attestation.py`](../src/mica/attestation.py).
 
 ## Measured summary
 

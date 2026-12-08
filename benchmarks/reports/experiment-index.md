@@ -3,28 +3,28 @@
 Generated from committed `results/latest.json` files. Do not edit by hand;
 regenerate with `python -m mica report`.
 
-Generated: 2026-12-07T10:36:04+00:00
-Experiments: 66
+Generated: 2026-12-08T13:44:24+00:00
+Experiments: 70
 
 | Domain | Experiments | Kinds |
 |---|---:|---|
 | [01-model-architecture](../01-model-architecture/) | 2 | desktop |
 | [02-model-graphs](../02-model-graphs/) | 3 | desktop |
-| [03-quantization](../03-quantization/) | 3 | desktop |
+| [03-quantization](../03-quantization/) | 4 | desktop |
 | [04-model-compression](../04-model-compression/) | 3 | desktop |
 | [05-kernel-optimization](../05-kernel-optimization/) | 3 | desktop |
 | [06-memory-management](../06-memory-management/) | 2 | desktop |
 | [07-inference-runtime](../07-inference-runtime/) | 2 | desktop, simulated-hardware |
 | [08-input-preprocessing](../08-input-preprocessing/) | 4 | desktop |
 | [09-sensor-acquisition](../09-sensor-acquisition/) | 4 | simulated-hardware |
-| [10-streaming-inference](../10-streaming-inference/) | 4 | desktop, simulated-hardware |
+| [10-streaming-inference](../10-streaming-inference/) | 5 | desktop, simulated-hardware |
 | [11-sensor-fusion](../11-sensor-fusion/) | 4 | desktop, simulated-hardware |
-| [12-latency-profiling](../12-latency-profiling/) | 3 | desktop |
+| [12-latency-profiling](../12-latency-profiling/) | 4 | desktop |
 | [13-power-profiling](../13-power-profiling/) | 4 | simulated-hardware |
 | [14-thermal-characterization](../14-thermal-characterization/) | 3 | simulated-hardware |
 | [15-numerical-correctness](../15-numerical-correctness/) | 3 | desktop |
 | [16-functional-testing](../16-functional-testing/) | 4 | desktop |
-| [17-robustness-testing](../17-robustness-testing/) | 4 | desktop |
+| [17-robustness-testing](../17-robustness-testing/) | 5 | desktop |
 | [18-stress-fuzz-endurance](../18-stress-fuzz-endurance/) | 4 | desktop |
 | [19-fault-tolerance](../19-fault-tolerance/) | 3 | desktop, simulated-hardware |
 | [20-deployment-portability-security](../20-deployment-portability-security/) | 4 | desktop |
@@ -51,6 +51,7 @@ Experiments: 66
 | `activation-calibration` | desktop | `20261207T103038Z-ff3aa1cf` | `fp32_accuracy=1 ratio`, `min_accuracy=1 ratio`, `best_logit_mae=0.05922 abs (logit)`, `minmax_logit_mae=0.05922 abs (logit)`, `minmax_activation_mse=0.0003733 MSE` |
 | `affine-quantization` | desktop | `20261203T110621Z-87c3765d` | `int8_symmetric_per_tensor_mae=0.001381 abs`, `int8_symmetric_per_tensor_snr_db=36.33 dB`, `int8_asymmetric_per_tensor_mae=0.001009 abs`, `int8_asymmetric_per_tensor_snr_db=39.13 dB`, `int8_symmetric_per_channel_mae=0.000299 abs` |
 | `int8-ptq` | desktop | `20261203T110724Z-241ebf90` | `fp32_accuracy=1 ratio`, `fp32_logit_mae=0 abs (logit)`, `fp32_logit_cosine=1 ratio`, `int8_weights_per_tensor_accuracy=1 ratio`, `int8_weights_per_tensor_logit_mae=0.07213 abs (logit)` |
+| `qat-finetuning` | desktop | `20261207T110218Z-b76416eb` | `fp32_accuracy=1 ratio`, `ptq_w8_accuracy=1 ratio`, `ptq_w8_logit_mae=0.06012 abs (logit)`, `qat_w8_conservative_accuracy_mean=1 ratio`, `qat_w8_conservative_logit_mae_mean=0.05551 abs (logit)` |
 
 ## 04-model-compression
 
@@ -105,6 +106,7 @@ Experiments: 66
 | Experiment | Kind | Run | Key metrics |
 |---|---|---|---|
 | `circular-buffer` | desktop | `20261204T111504Z-a7db87bf` | `total_mismatches=0 samples`, `buffer_bytes=1024 bytes`, `p50_push_ns=826.1 ns (desktop)`, `p99_push_ns=2571 ns (desktop)`, `pushes_per_second=1.211e+06 pushes/s (desktop)` |
+| `end-to-end-budget` | desktop | `20261207T111158Z-00e40cdd` | `desktop_clean_accuracy=0.8089 ratio`, `desktop_full_pipeline_p50_ms=0.8253 ms (desktop)`, `desktop_full_pipeline_p99_ms=1.628 ms (desktop)`, `desktop_full_pipeline_p99_ci_low_ms=1.605 ms (desktop)`, `desktop_full_pipeline_p99_ci_high_ms=1.658 ms (desktop)` |
 | `missing-samples` | simulated-hardware | `20261204T111716Z-e850f773` | `clean_detected=5 events`, `clean_latency_samples=76 samples`, `drop_10_hold_detected=5 events`, `drop_10_hold_latency_samples=76 samples`, `drop_10_hold_rmse=0.01393 sensor units` |
 | `window-size-tradeoff` | desktop | `20261204T111633Z-ffce7d8e` | `best_detected=5 events`, `window_32_detected=5 events`, `window_64_detected=5 events`, `window_128_detected=5 events`, `window_512_detected=0 events` |
 | `window-strategies` | desktop | `20261204T111559Z-968aa813` | `hop_16_detected=5 events`, `hop_16_latency_samples=64 samples`, `hop_64_detected=5 events`, `hop_64_latency_samples=96 samples`, `tumbling_detected=3 events` |
@@ -124,16 +126,17 @@ Experiments: 66
 |---|---|---|---|
 | `cold-vs-warm` | desktop | `20261203T112047Z-7d1f9e9c` | `cold_start_median_ms=0.2552 ms (desktop)`, `cold_start_max_ms=0.5336 ms (desktop)`, `warm_p50_median_ms=0.1918 ms (desktop)`, `cold_over_warm_median=1.326 ratio`, `cold_over_warm_max=2.776 ratio` |
 | `layer-profile` | desktop | `20261203T112111Z-7b40bfdd` | `total_p50_ms=0.1928 ms (desktop)`, `sum_layer_p50_ms=0.1652 ms (desktop)`, `sum_over_total_ratio=0.8567 ratio`, `conv1_p50_ms=0.0715 ms (desktop)`, `conv2_p50_ms=0.0773 ms (desktop)` |
+| `measurement-variance` | desktop | `20261207T110553Z-8acaf6b1` | `relative_p99_ci_width_smallest_n=0.1063 ratio`, `relative_p99_ci_width_largest_n=0.0289 ratio`, `p99_ci_width_ratio_largest_to_smallest=0.272 ratio`, `session_p50_cv=0.0154 ratio`, `session_p99_cv=0.06159 ratio` |
 | `steady-state` | desktop | `20261203T112042Z-348a9d88` | `mlp_cold_start_ms=0.058 ms (desktop)`, `mlp_mean_ms=0.0103 ms (desktop)`, `mlp_p50_ms=0.00964 ms (desktop)`, `mlp_p90_ms=0.0104 ms (desktop)`, `mlp_p99_ms=0.02284 ms (desktop)` |
 
 ## 13-power-profiling
 
 | Experiment | Kind | Run | Key metrics |
 |---|---|---|---|
-| `duty-cycle` | simulated-hardware | `20261206T141700Z-e68f42e8` | `active_ms_per_inference=18.2 ms`, `energy_per_inference_mj=761.3 mJ`, `battery_life_1s_hours=721.5 h`, `battery_life_60s_hours=1.922e+04 h`, `average_current_1s_ma=0.2356 mA` |
-| `energy-model` | simulated-hardware | `20261206T141659Z-bd47fe0b` | `energy_per_inference_mj=777.5 mJ`, `average_current_ma=0.2356 mA`, `compute_share=0.04329 fraction`, `sensor_share=0.0191 fraction`, `radio_share=0.9168 fraction` |
+| `duty-cycle` | simulated-hardware | `20261207T110915Z-f280b3ae` | `active_ms_per_inference=18.2 ms`, `energy_per_inference_mj=0.7613 mJ`, `battery_life_1s_hours=721.5 h`, `battery_life_60s_hours=1.922e+04 h`, `average_current_1s_ma=0.2356 mA` |
+| `energy-model` | simulated-hardware | `20261207T110911Z-d4cff95d` | `energy_per_inference_mj=0.7775 mJ`, `average_current_ma=0.2356 mA`, `compute_share=0.04329 fraction`, `sensor_share=0.0191 fraction`, `radio_share=0.9168 fraction` |
 | `measurement-budget` | simulated-hardware | `20261206T141703Z-23d2741d` | `quantization_12bit_a=2.326e-05 A`, `relative_uncertainty_12bit_1sample=0.007147 fraction`, `relative_uncertainty_12bit_64samples=0.006866 fraction`, `averaging_gain_1_to_64=1.041 factor`, `best_relative_uncertainty=0.006458 fraction` |
-| `sleep-wake` | simulated-hardware | `20261206T141701Z-bdbaa422` | `break_even_compute_ms=1.765 ms`, `wake_share_at_1ms=0.5357 fraction`, `wake_share_at_20ms=0.07916 fraction`, `wake_overhead_at_1ms=0.8333 fraction`, `wake_overhead_at_20ms=0.08348 fraction` |
+| `sleep-wake` | simulated-hardware | `20261207T110919Z-cfa21340` | `break_even_compute_ms=1.765 ms`, `wake_share_at_1ms=0.5357 fraction`, `wake_share_at_20ms=0.07916 fraction`, `wake_overhead_at_1ms=0.8333 fraction`, `wake_overhead_at_20ms=0.08348 fraction` |
 
 ## 14-thermal-characterization
 
@@ -164,6 +167,7 @@ Experiments: 66
 
 | Experiment | Kind | Run | Key metrics |
 |---|---|---|---|
+| `adversarial-attacks` | desktop | `20261207T111404Z-295d7ac8` | `clean_accuracy=1 ratio`, `robust_clean_accuracy=1 ratio`, `clean_accuracy_cost=0 ratio`, `standard_pgd_accuracy_at_finetune_epsilon=0.5333 ratio`, `robust_pgd_accuracy_at_finetune_epsilon=0.9944 ratio` |
 | `calibration-under-shift` | desktop | `20261207T102931Z-b1b529f8` | `clean_accuracy=1 ratio`, `mean_shifted_accuracy=0.5271 ratio`, `worst_shifted_accuracy=0.3333 ratio`, `clean_ece_uncalibrated=1.764e-05 ECE`, `clean_ece_after_clean_temperature=0 ECE` |
 | `missing-data` | desktop | `20261206T142948Z-9deed0f4` | `clean_accuracy=1 fraction`, `pixels_zero_10=0.9533 fraction`, `pixels_mean_10=0.9978 fraction`, `pixels_zero_50=0.38 fraction`, `pixels_mean_50=0.7711 fraction` |
 | `noise-sweep` | desktop | `20261206T142946Z-5d87c13e` | `clean_accuracy=1 fraction`, `sigma_for_90pct_accuracy=0.75 noise std`, `sigma_for_50pct_accuracy=1.25 noise std`, `accuracy_at_0.5=0.9015 fraction`, `accuracy_at_1.0=0.5593 fraction` |

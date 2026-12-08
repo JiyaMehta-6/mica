@@ -116,6 +116,40 @@ domain,experiment,kind,run_id,metric,value,unit,direction
 03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,fp32_reference_accuracy,1.0,ratio,higher
 03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_per_channel_weight_improvement,0.44514348524160624,ratio,higher
 03-quantization,int8-ptq,desktop,20261203T110724Z-241ebf90,int8_full_accuracy_delta,0.0,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,fp32_accuracy,1.0,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,seeds,3,runs,neutral
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,schedules,3,configurations,neutral
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,ptq_w8_accuracy,1.0,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,ptq_w8_logit_mae,0.060117601686053804,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_conservative_accuracy_mean,1.0,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_conservative_logit_mae_mean,0.05551065935028923,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_conservative_logit_mae_std,6.392855334966037e-05,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_moderate_accuracy_mean,1.0,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_moderate_logit_mae_mean,0.0804210145164419,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_moderate_logit_mae_std,0.001952055521995454,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_aggressive_accuracy_mean,1.0,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_aggressive_logit_mae_mean,0.1327089766661326,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_aggressive_logit_mae_std,0.0014359510206533063,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_best_schedule,conservative,,neutral
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_best_logit_mae,0.05551065935028923,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_best_reduction_vs_ptq,0.07663217105404421,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,ptq_w4_accuracy,1.0,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,ptq_w4_logit_mae,0.43709041981233493,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_conservative_accuracy_mean,1.0,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_conservative_logit_mae_mean,0.4254663281694606,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_conservative_logit_mae_std,0.000568661602572592,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_moderate_accuracy_mean,1.0,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_moderate_logit_mae_mean,0.3187834903045937,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_moderate_logit_mae_std,0.00018792030329604955,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_aggressive_accuracy_mean,1.0,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_aggressive_logit_mae_mean,0.3216739895167174,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_aggressive_logit_mae_std,0.0012692673285208717,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_best_schedule,moderate,,neutral
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_best_logit_mae,0.3187834903045937,abs (logit),lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_best_reduction_vs_ptq,0.270669234888599,ratio,higher
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_conservative_change_vs_ptq,-0.07663217105404421,ratio,lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_conservative_change_vs_ptq,-0.026594249418381496,ratio,lower
+03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,mean_training_seconds,2.6200201444638274,s (desktop),lower
 04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,baseline_accuracy,1.0,ratio,higher
 04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_max_surviving_sparsity,0.89937106918239,fraction,higher
 04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_max_surviving_sparsity,0.6988993710691824,fraction,higher
@@ -508,6 +542,49 @@ domain,experiment,kind,run_id,metric,value,unit,direction
 10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,underrun_returns_available,5,samples,neutral
 10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,overwrite_head_value,3.0,sample value,neutral
 10-streaming-inference,circular-buffer,desktop,20261204T111504Z-a7db87bf,overwrite_tail_value,10.0,sample value,neutral
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,desktop_clean_accuracy,0.8088888888888889,ratio,higher
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,desktop_full_pipeline_p50_ms,0.8252999999999999,ms (desktop),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,desktop_full_pipeline_p99_ms,1.6277679999999999,ms (desktop),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,desktop_full_pipeline_p99_ci_low_ms,1.6049771499999999,ms (desktop),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,desktop_full_pipeline_p99_ci_high_ms,1.6579219999999995,ms (desktop),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,desktop_inference_share_of_p50,0.7988004362050164,ratio,lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,stream_frames,1350,frames,neutral
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,stream_drop_rate,0.2733333333333333,ratio,neutral
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,fallback_fraction,0.31333333333333335,ratio,lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,target_frequency_mhz,16.0,MHz,neutral
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,target_cycles_per_mac,30.0,cycles/MAC,neutral
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_inference_cycles_one_frame,660570.0,cycles,lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_cycles_full,2643492.0,cycles,lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_cycles_single,661782.0,cycles,lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_cycles_adaptive,2022556.2,cycles,lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_cycles_rule,1540.0,cycles,lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_min_period_full_ms,243.94505321009436,ms (estimated),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_min_period_single_ms,61.070147064368896,ms (estimated),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_min_period_adaptive_ms,186.64424928443373,ms (estimated),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_min_period_rule_ms,0.14211330389634066,ms (estimated),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,simulated_miss_rate_full_100ms,1.0,ratio,lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,simulated_miss_rate_adaptive_100ms,1.0,ratio,lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,simulated_miss_rate_single_100ms,0.0,ratio,lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,simulated_miss_rate_rule_100ms,0.0,ratio,lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_energy_full_mj,6.544938295499999,mJ (estimated),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_energy_single_mj,1.6483805992499996,mJ (estimated),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_energy_rule_mj,0.017005147499999998,mJ (estimated),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_battery_life_full_hours,161.3460589423826,h (estimated),higher
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,estimated_battery_life_single_hours,640.6287482881512,h (estimated),higher
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,operating_period_ms,200.0,ms,neutral
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,paths,4,policies,neutral
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,stream_accuracy_full,0.8177777777777778,ratio,higher
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,stream_coverage_full,0.6340740740740741,ratio,higher
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,desktop_e2e_p99_full_ms,1.6277679999999999,ms (desktop),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,stream_accuracy_single,0.8088888888888889,ratio,higher
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,stream_coverage_single,0.7251851851851852,ratio,higher
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,desktop_e2e_p99_single_ms,1.45473,ms (desktop),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,stream_accuracy_adaptive,0.8185185185185185,ratio,higher
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,stream_coverage_adaptive,0.6637037037037037,ratio,higher
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,desktop_e2e_p99_adaptive_ms,1.610502,ms (desktop),lower
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,stream_accuracy_rule,0.8896296296296297,ratio,higher
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,stream_coverage_rule,0.30074074074074075,ratio,higher
+10-streaming-inference,end-to-end-budget,desktop,20261207T111158Z-00e40cdd,desktop_e2e_p99_rule_ms,0.42700899999999997,ms (desktop),lower
 10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,events,5,events,neutral
 10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,clean_detected,5,events,higher
 10-streaming-inference,missing-samples,simulated-hardware,20261204T111716Z-e850f773,clean_latency_samples,76.0,samples,lower
@@ -642,6 +719,31 @@ domain,experiment,kind,run_id,metric,value,unit,direction
 12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,global_average_pool_p50_ms,0.0064,ms (desktop),lower
 12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,global_average_pool_mac_share,0.0,ratio,neutral
 12-latency-profiling,layer-profile,desktop,20261203T112111Z-7b40bfdd,classifier_mac_share,0.002359036033119016,ratio,neutral
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,max_samples,2000,samples,neutral
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,relative_p99_ci_width_smallest_n,0.10625994548570765,ratio,lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,relative_p99_ci_width_largest_n,0.028898454155622026,ratio,lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,p99_ci_width_ratio_largest_to_smallest,0.27195999417775885,ratio,lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,sessions,8,sessions,neutral
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,session_p50_cv,0.015395798543361403,ratio,lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,session_p99_cv,0.06158783718773454,ratio,lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,session_p50_range_ms,0.031850000000000045,ms (desktop),lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,session_p99_range_ms,0.23222599999999982,ms (desktop),lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,within_session_p50_ci_width_ms,0.0103,ms (desktop),lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,paired_p50_difference_ms,0.00265,ms (desktop),neutral
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,paired_p50_excludes_zero,0,bool,neutral
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,paired_p99_difference_ms,0.035572,ms (desktop),neutral
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,paired_p99_excludes_zero,0,bool,neutral
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,pooled_iteration_std_ms,0.21706163079151475,ms (desktop),lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,mde_p50_ms,0.027195803632273946,ms (desktop),lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,mde_p99_from_session_spread_ms,0.11435042845350854,ms (desktop),lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,required_samples_for_target_effect,296,samples per group,lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,target_effect_ms,0.05,ms (desktop),neutral
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,seed_accuracy_mean,0.9916666666666667,ratio,higher
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,seed_accuracy_std,0.009128709291752798,ratio,lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,seed_accuracy_range,0.01666666666666672,ratio,lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,binomial_standard_error,0.011735905652376429,ratio,lower
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,test_samples,60,samples,neutral
+12-latency-profiling,measurement-variance,desktop,20261207T110553Z-8acaf6b1,training_seeds,6,runs,neutral
 12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_cold_start_ms,0.058,ms (desktop),lower
 12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_mean_ms,0.010296449999999999,ms (desktop),lower
 12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,mlp_p50_ms,0.00964,ms (desktop),lower
@@ -670,33 +772,33 @@ domain,experiment,kind,run_id,metric,value,unit,direction
 12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,depthwise-cnn_p99_over_p50,1.2026455465633716,ratio,lower
 12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,depthwise-cnn_throughput,1144.1565123729656,inferences/s (desktop),higher
 12-latency-profiling,steady-state,desktop,20261203T112042Z-348a9d88,timer_overhead_p50,0.0002,ms,lower
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,battery_capacity_mah,200.0,mAh,neutral
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,active_ms_per_inference,18.2,ms,lower
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,energy_per_inference_mj,761.31,mJ,lower
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,periods,9,settings,neutral
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,battery_life_1s_hours,721.5344065803938,h,higher
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,battery_life_60s_hours,19223.194480304704,h,higher
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,average_current_1s_ma,0.23560899999999999,mA,lower
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,average_current_60s_ma,0.008843483333333334,mA,lower
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,duty_fraction_1s,0.0182,fraction,lower
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,life_gain_1s_to_60s,26.64210369594183,factor,higher
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,always_on_idle_life_hours,17.52577319587629,h,higher
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,latency_1s_ms,1000.0,ms,lower
-13-power-profiling,duty-cycle,simulated-hardware,20261206T141700Z-e68f42e8,latency_60s_ms,60000.0,ms,lower
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,cycle_ms,1000.0,ms,neutral
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,voltage_v,3.3,V,neutral
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,energy_per_inference_mj,777.5097,mJ,lower
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,average_current_ma,0.23560899999999999,mA,lower
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,compute_share,0.04329206439482362,fraction,lower
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,sensor_share,0.019099440174186893,fraction,lower
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,radio_share,0.9167731283609709,fraction,lower
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,sleep_share,0.02083536707001855,fraction,lower
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,battery_capacity_mah,200.0,mAh,neutral
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,battery_life_hours,721.5344065803938,h,higher
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,battery_life_without_radio_hours,8643.042350907519,h,higher
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,compute_current_plus_50pct_delta,0.021646032197411902,fraction,lower
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,compute_duration_plus_50pct_delta,0.021646032197411902,fraction,lower
-13-power-profiling,energy-model,simulated-hardware,20261206T141659Z-bd47fe0b,settings,10,settings,neutral
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,battery_capacity_mah,200.0,mAh,neutral
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,active_ms_per_inference,18.2,ms,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,energy_per_inference_mj,0.7613099999999999,mJ,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,periods,9,settings,neutral
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,battery_life_1s_hours,721.5344065803938,h,higher
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,battery_life_60s_hours,19223.194480304704,h,higher
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,average_current_1s_ma,0.23560899999999999,mA,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,average_current_60s_ma,0.008843483333333334,mA,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,duty_fraction_1s,0.0182,fraction,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,life_gain_1s_to_60s,26.64210369594183,factor,higher
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,always_on_idle_life_hours,17.52577319587629,h,higher
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,latency_1s_ms,1000.0,ms,lower
+13-power-profiling,duty-cycle,simulated-hardware,20261207T110915Z-f280b3ae,latency_60s_ms,60000.0,ms,lower
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,cycle_ms,1000.0,ms,neutral
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,voltage_v,3.3,V,neutral
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,energy_per_inference_mj,0.7775097,mJ,lower
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,average_current_ma,0.23560899999999999,mA,lower
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,compute_share,0.04329206439482362,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,sensor_share,0.019099440174186893,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,radio_share,0.9167731283609709,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,sleep_share,0.02083536707001855,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,battery_capacity_mah,200.0,mAh,neutral
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,battery_life_hours,721.5344065803938,h,higher
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,battery_life_without_radio_hours,8643.042350907519,h,higher
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,compute_current_plus_50pct_delta,0.021646032197411902,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,compute_duration_plus_50pct_delta,0.021646032197411902,fraction,lower
+13-power-profiling,energy-model,simulated-hardware,20261207T110911Z-d4cff95d,settings,10,settings,neutral
 13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,true_current_ma,10.0,mA,neutral
 13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,resistance_ohm,0.1,ohm,neutral
 13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,gain,100.0,V/V,neutral
@@ -714,16 +816,16 @@ domain,experiment,kind,run_id,metric,value,unit,direction
 13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,gain_error_contribution_a,5.7735026918962585e-05,A,lower
 13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,offset_contribution_a,2.886751345948129e-05,A,lower
 13-power-profiling,measurement-budget,simulated-hardware,20261206T141703Z-23d2741d,noise_contribution_a,1.9999999999999998e-05,A,lower
-13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,period_ms,1000.0,ms,neutral
-13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,compute_settings,8,settings,neutral
-13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,wake_settings,4,settings,neutral
-13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,break_even_compute_ms,1.7647058823529411,ms,lower
-13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,wake_share_at_1ms,0.5357142857142857,fraction,lower
-13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,wake_share_at_20ms,0.07915567282321899,fraction,lower
-13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,wake_overhead_at_1ms,0.833333333333333,fraction,lower
-13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,wake_overhead_at_20ms,0.08348432055749133,fraction,lower
-13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,deep_vs_always_at_1ms,-0.9726778901973794,fraction,lower
-13-power-profiling,sleep-wake,simulated-hardware,20261206T141701Z-bdbaa422,deep_vs_always_at_20ms,-0.8554481219784307,fraction,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261207T110919Z-cfa21340,period_ms,1000.0,ms,neutral
+13-power-profiling,sleep-wake,simulated-hardware,20261207T110919Z-cfa21340,compute_settings,8,settings,neutral
+13-power-profiling,sleep-wake,simulated-hardware,20261207T110919Z-cfa21340,wake_settings,4,settings,neutral
+13-power-profiling,sleep-wake,simulated-hardware,20261207T110919Z-cfa21340,break_even_compute_ms,1.7647058823529411,ms,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261207T110919Z-cfa21340,wake_share_at_1ms,0.5357142857142858,fraction,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261207T110919Z-cfa21340,wake_share_at_20ms,0.07915567282321898,fraction,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261207T110919Z-cfa21340,wake_overhead_at_1ms,0.8333333333333333,fraction,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261207T110919Z-cfa21340,wake_overhead_at_20ms,0.08348432055749133,fraction,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261207T110919Z-cfa21340,deep_vs_always_at_1ms,-0.9726778901973794,fraction,lower
+13-power-profiling,sleep-wake,simulated-hardware,20261207T110919Z-cfa21340,deep_vs_always_at_20ms,-0.8554481219784307,fraction,lower
 14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,reference_frequency_hz,64000000.0,Hz,neutral
 14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,base_latency_ms,10.0,ms,neutral
 14-thermal-characterization,frequency-scaling,simulated-hardware,20261206T142036Z-218f605b,settings,35,settings,neutral
@@ -880,6 +982,26 @@ domain,experiment,kind,run_id,metric,value,unit,direction
 16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,zero_conv2_accuracy,0.3333333333333333,ratio,higher
 16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,zero_conv2_max_abs_logit_diff,9.235456466674805,logit units,lower
 16-functional-testing,regression-runner,desktop,20261203T112653Z-18ed02c8,zero_conv2_passed,0,boolean,higher
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,clean_accuracy,1.0,ratio,higher
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,robust_clean_accuracy,1.0,ratio,higher
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,clean_accuracy_cost,0.0,ratio,lower
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,finetune_epsilon,0.2,fraction of input range,neutral
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,max_epsilon,0.32,fraction of input range,neutral
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,standard_pgd_accuracy_at_finetune_epsilon,0.5333333333333333,ratio,higher
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,robust_pgd_accuracy_at_finetune_epsilon,0.9944444444444445,ratio,higher
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,standard_pgd_accuracy_at_max_epsilon,0.21666666666666667,ratio,higher
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,robust_pgd_accuracy_at_max_epsilon,0.1722222222222222,ratio,higher
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,robust_pgd_gain_at_finetune_epsilon,0.46111111111111114,ratio,higher
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,robust_pgd_gain_at_max_epsilon,-0.04444444444444448,ratio,higher
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,standard_pgd_asr_at_max_epsilon,0.7833333333333333,ratio,lower
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,robust_pgd_asr_at_max_epsilon,0.8277777777777778,ratio,lower
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,random_sign_accuracy_at_max_epsilon,0.9666666666666667,ratio,higher
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,transferred_fgsm_accuracy_at_max_epsilon,0.55,ratio,higher
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,confidence_when_wrong_at_max_epsilon,0.9554534554481506,probability,lower
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,pgd_flip_confidence_at_max_epsilon,0.9554534554481506,probability,lower
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,fgsm_finetune_seconds,1.280412600375712,s (desktop),lower
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,epsilons,9,points,neutral
+17-robustness-testing,adversarial-attacks,desktop,20261207T111404Z-295d7ac8,fine_tune_runs,3,runs,neutral
 17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,conditions,5,conditions,neutral
 17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,validation_samples,300,samples,neutral
 17-robustness-testing,calibration-under-shift,desktop,20261207T102931Z-b1b529f8,test_samples,360,samples,neutral

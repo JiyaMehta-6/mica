@@ -35,7 +35,7 @@ or memory cell.
 | [`fault-injection`](experiments/fault-injection/) | NaN, stuck pixels, bit flips in inputs/activations/parameters; detection vs silent corruption | Desktop | Implemented |
 | [`recovery-time`](experiments/recovery-time/) | Cold boot, cached restart and standby; P50/P99 and missed inference slots | Simulated hardware | Implemented |
 
-Shared helpers live in [`src/mica/faults.py`](../../src/mica/faults.py):
+Shared helpers live in [`src/mica/faults.py`](../src/mica/faults.py):
 lognormal heartbeat gaps, watchdog statistics, detection latency, float32 bit
 flips, deterministic per-sample injection, CRC-32 parameter checksums, staged
 recovery-time sampling and percentile summaries.
