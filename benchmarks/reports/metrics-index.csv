@@ -150,6 +150,27 @@ domain,experiment,kind,run_id,metric,value,unit,direction
 03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w8_conservative_change_vs_ptq,-0.07663217105404421,ratio,lower
 03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,qat_w4_conservative_change_vs_ptq,-0.026594249418381496,ratio,lower
 03-quantization,qat-finetuning,desktop,20261207T110218Z-b76416eb,mean_training_seconds,2.6200201444638274,s (desktop),lower
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,teacher_accuracy,1.0,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,teacher_parameters,1299,count,lower
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,teacher_macs,21619,MACs/inference,lower
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden8_parameters,547,count,lower
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden8_macs,547,MACs/inference,lower
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden8_parameter_reduction_vs_teacher,0.5789068514241724,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden8_mac_reduction_vs_teacher,0.9746981821545863,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden8_hard_label_accuracy,0.9333333333333333,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden8_distilled_t1_accuracy,0.9333333333333333,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden8_distilled_t2_accuracy,0.9333333333333333,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden8_distilled_t4_accuracy,0.9333333333333333,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden8_best_distilled_delta_vs_hard,0.0,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden4_parameters,275,count,lower
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden4_macs,275,MACs/inference,lower
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden4_parameter_reduction_vs_teacher,0.7882986913010008,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden4_mac_reduction_vs_teacher,0.9872797076645543,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden4_hard_label_accuracy,0.8,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden4_distilled_t1_accuracy,0.8,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden4_distilled_t2_accuracy,0.8833333333333333,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden4_distilled_t4_accuracy,0.8333333333333334,ratio,higher
+04-model-compression,distillation,desktop,20261214T151109Z-2a2a4aed,hidden4_best_distilled_delta_vs_hard,0.08333333333333326,ratio,higher
 04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,baseline_accuracy,1.0,ratio,higher
 04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,global_max_surviving_sparsity,0.89937106918239,fraction,higher
 04-model-compression,magnitude-pruning,desktop,20261203T111054Z-7ebc9f22,layer_max_surviving_sparsity,0.6988993710691824,fraction,higher

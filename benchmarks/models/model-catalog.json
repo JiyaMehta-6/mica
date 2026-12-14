@@ -3,6 +3,32 @@
   "generator": "python -m mica catalog",
   "note": "Metadata from committed reference-model files; no downloads.",
   "models": {
+    "audio-mfcc-mlp": {
+      "file": "audio-mfcc-mlp.npz",
+      "source": "shared/reference-models",
+      "input_shape": [
+        1,
+        25,
+        20
+      ],
+      "output_shape": [
+        1,
+        3
+      ],
+      "parameters": 8067,
+      "macs": 8067,
+      "fp32_payload_bytes": 32365,
+      "int8_weight_bytes": 8067,
+      "operators": [
+        "FLATTEN",
+        "FULLY_CONNECTED",
+        "RELU"
+      ],
+      "source_sha256": "91e277fd99993b41bdd42f67f032a1d75f7aa5c3b99cd095b2769e29dd29c177",
+      "canonical_sha256": "fb1e29d10305c91bf5786bd4bb4efd7261acdad15dd002a52c89ee2010086e6d",
+      "test_accuracy": 1.0,
+      "kind": "desktop-synthetic"
+    },
     "image-tiny-cnn": {
       "file": "image-tiny-cnn.npz",
       "source": "shared/reference-models",
@@ -29,6 +55,30 @@
       "source_sha256": "c8c0bfc2f6c48024969f4454b86570859936ddc232511720f0d92de43f4b86ff",
       "canonical_sha256": "01002f47e8792da0cf7fc46e93dc634a126448ada3b2559a0744a38cf66c74b8",
       "test_accuracy": 1.0,
+      "kind": "desktop-synthetic"
+    },
+    "sensor-mlp": {
+      "file": "sensor-mlp.npz",
+      "source": "shared/reference-models",
+      "input_shape": [
+        1,
+        18
+      ],
+      "output_shape": [
+        1,
+        2
+      ],
+      "parameters": 338,
+      "macs": 338,
+      "fp32_payload_bytes": 1449,
+      "int8_weight_bytes": 338,
+      "operators": [
+        "FULLY_CONNECTED",
+        "RELU"
+      ],
+      "source_sha256": "67a62926555956e59c8f4191295969b88fff8bb13241b79b275ec9e45bd9c3f2",
+      "canonical_sha256": "cbcabc677c0ab435fc499913206a20ba400258b9be9d5e847a83204a2889a96b",
+      "test_accuracy": 0.995,
       "kind": "desktop-synthetic"
     }
   }

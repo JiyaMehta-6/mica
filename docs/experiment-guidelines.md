@@ -151,6 +151,9 @@ long-running tests with `@pytest.mark.slow`.
 - [ ] No absolute paths or machine-specific usernames in committed results.
 - [ ] Results include measurement class and environment.
 - [ ] README matches the code and the committed result.
+- [ ] `python -m mica verify` passes (required files, immutable run copy,
+      measurement kind, hardware provenance where applicable).
+- [ ] `python tools/check_links.py` reports no broken relative links.
 
 ## Review rubric
 

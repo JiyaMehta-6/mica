@@ -3,31 +3,31 @@
 Generated from committed `results/latest.json` files. Do not edit by hand;
 regenerate with `python -m mica report`.
 
-Generated: 2026-12-08T13:44:24+00:00
-Experiments: 70
+Generated: 2026-12-14T15:39:01+00:00
+Experiments: 71
 
 | Domain | Experiments | Kinds |
 |---|---:|---|
-| [01-model-architecture](../01-model-architecture/) | 2 | desktop |
-| [02-model-graphs](../02-model-graphs/) | 3 | desktop |
-| [03-quantization](../03-quantization/) | 4 | desktop |
-| [04-model-compression](../04-model-compression/) | 3 | desktop |
-| [05-kernel-optimization](../05-kernel-optimization/) | 3 | desktop |
-| [06-memory-management](../06-memory-management/) | 2 | desktop |
-| [07-inference-runtime](../07-inference-runtime/) | 2 | desktop, simulated-hardware |
-| [08-input-preprocessing](../08-input-preprocessing/) | 4 | desktop |
-| [09-sensor-acquisition](../09-sensor-acquisition/) | 4 | simulated-hardware |
-| [10-streaming-inference](../10-streaming-inference/) | 5 | desktop, simulated-hardware |
-| [11-sensor-fusion](../11-sensor-fusion/) | 4 | desktop, simulated-hardware |
-| [12-latency-profiling](../12-latency-profiling/) | 4 | desktop |
-| [13-power-profiling](../13-power-profiling/) | 4 | simulated-hardware |
-| [14-thermal-characterization](../14-thermal-characterization/) | 3 | simulated-hardware |
-| [15-numerical-correctness](../15-numerical-correctness/) | 3 | desktop |
-| [16-functional-testing](../16-functional-testing/) | 4 | desktop |
-| [17-robustness-testing](../17-robustness-testing/) | 5 | desktop |
-| [18-stress-fuzz-endurance](../18-stress-fuzz-endurance/) | 4 | desktop |
-| [19-fault-tolerance](../19-fault-tolerance/) | 3 | desktop, simulated-hardware |
-| [20-deployment-portability-security](../20-deployment-portability-security/) | 4 | desktop |
+| [01-model-architecture](../../01-model-architecture/) | 2 | desktop |
+| [02-model-graphs](../../02-model-graphs/) | 3 | desktop |
+| [03-quantization](../../03-quantization/) | 4 | desktop |
+| [04-model-compression](../../04-model-compression/) | 4 | desktop |
+| [05-kernel-optimization](../../05-kernel-optimization/) | 3 | desktop |
+| [06-memory-management](../../06-memory-management/) | 2 | desktop |
+| [07-inference-runtime](../../07-inference-runtime/) | 2 | desktop, simulated-hardware |
+| [08-input-preprocessing](../../08-input-preprocessing/) | 4 | desktop |
+| [09-sensor-acquisition](../../09-sensor-acquisition/) | 4 | simulated-hardware |
+| [10-streaming-inference](../../10-streaming-inference/) | 5 | desktop, simulated-hardware |
+| [11-sensor-fusion](../../11-sensor-fusion/) | 4 | desktop, simulated-hardware |
+| [12-latency-profiling](../../12-latency-profiling/) | 4 | desktop |
+| [13-power-profiling](../../13-power-profiling/) | 4 | simulated-hardware |
+| [14-thermal-characterization](../../14-thermal-characterization/) | 3 | simulated-hardware |
+| [15-numerical-correctness](../../15-numerical-correctness/) | 3 | desktop |
+| [16-functional-testing](../../16-functional-testing/) | 4 | desktop |
+| [17-robustness-testing](../../17-robustness-testing/) | 5 | desktop |
+| [18-stress-fuzz-endurance](../../18-stress-fuzz-endurance/) | 4 | desktop |
+| [19-fault-tolerance](../../19-fault-tolerance/) | 3 | desktop, simulated-hardware |
+| [20-deployment-portability-security](../../20-deployment-portability-security/) | 4 | desktop |
 
 ## 01-model-architecture
 
@@ -57,6 +57,7 @@ Experiments: 70
 
 | Experiment | Kind | Run | Key metrics |
 |---|---|---|---|
+| `distillation` | desktop | `20261214T151109Z-2a2a4aed` | `teacher_accuracy=1 ratio`, `teacher_parameters=1299 count`, `teacher_macs=21619 MACs/inference`, `hidden8_parameters=547 count`, `hidden8_macs=547 MACs/inference` |
 | `magnitude-pruning` | desktop | `20261203T111054Z-7ebc9f22` | `baseline_accuracy=1 ratio`, `global_max_surviving_sparsity=0.8994 fraction`, `layer_max_surviving_sparsity=0.6989 fraction`, `global_0pct_zero_shot_accuracy=1 ratio`, `global_0pct_fine_tuned_accuracy=1 ratio` |
 | `structured-pruning` | desktop | `20261203T111125Z-00ede5e5` | `baseline_accuracy=0.9833 ratio`, `baseline_parameters=4355 count`, `baseline_macs=4355 MACs/inference`, `largest_reduction_within_2pct=0.8744 ratio`, `keep_100pct_parameters=4355 count` |
 | `weight-sharing` | desktop | `20261203T111406Z-cd6601a6` | `baseline_accuracy=1 ratio`, `per_layer_min_clusters_within_2pct=2 clusters`, `global_min_clusters_within_2pct=2 clusters`, `low_rank_max_break_even_rank=12 rank`, `per_layer_2_clusters_accuracy=1 ratio` |

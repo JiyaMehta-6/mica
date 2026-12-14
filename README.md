@@ -2,14 +2,29 @@
 
 **Microcontroller Intelligence, Computation & Analysis**
 
-Understanding, optimizing, testing and deploying machine learning on constrained hardware.
+[![CI](https://github.com/JiyaMehta-6/mica/actions/workflows/ci.yml/badge.svg)](https://github.com/JiyaMehta-6/mica/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](pyproject.toml)
+[![tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)](tests/)
 
----
+Understanding, optimizing, testing and deploying machine learning on constrained hardware.
 
 MICA is an open-source embedded ML engineering reference: a collection of
 runnable experiments, measured results, reusable tooling and firmware-level
 implementations covering the full lifecycle of machine learning on
 microcontrollers and other resource-constrained devices.
+
+**Who it is for:** engineers who have to justify an embedded ML decision —
+which architecture, which precision, how much memory, how much latency — with a
+number they can reproduce rather than one they read somewhere.
+
+**In numbers:** 20 domains · 72 experiments · every result committed with its
+config, seed, environment and immutable run id · MIT · no hardware, no
+downloads, no network access required to use it.
+
+![Accuracy after magnitude pruning](04-model-compression/experiments/magnitude-pruning/results/figures/accuracy-vs-sparsity.png)
+*Example result: unstructured magnitude pruning of the shared reference CNN,
+measured on desktop (`04-model-compression/experiments/magnitude-pruning`).*
 
 It is built around a simple rule: **every claim should be reproducible, and
 every number should say where it came from.**
@@ -18,6 +33,19 @@ every number should say where it came from.**
 - Not a model zoo.
 - Not a leaderboard.
 - Not a substitute for measuring your own target.
+
+**Start here**
+
+| I want to | Go to |
+|---|---|
+| See what was actually measured | [`RESULTS.md`](RESULTS.md) — 12 headline findings with run ids |
+| Run my first experiment | [`docs/getting-started.md`](docs/getting-started.md) |
+| Find the experiment for a question | [`docs/cheat-sheet.md`](docs/cheat-sheet.md) |
+| Check the repository is internally consistent | `python -m mica verify` |
+| Understand the measurement rules | [Measurement policy](#measurement-policy) |
+| Browse every experiment and run id | [`benchmarks/reports/experiment-index.md`](benchmarks/reports/experiment-index.md) |
+
+---
 
 ## What MICA covers
 
@@ -97,6 +125,7 @@ installed globally.
 # Windows PowerShell
 .\.venv\Scripts\python.exe -m mica doctor
 .\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m mica verify
 .\.venv\Scripts\python.exe -m mica list
 ```
 
@@ -104,6 +133,7 @@ installed globally.
 # POSIX
 .venv/bin/python -m mica doctor
 .venv/bin/python -m pytest
+.venv/bin/python -m mica verify
 .venv/bin/python -m mica list
 ```
 
@@ -180,6 +210,7 @@ safety notes: [`docs/hardware-setup.md`](docs/hardware-setup.md).
 | Document | Contents |
 |---|---|
 | [Getting started](docs/getting-started.md) | Environment, first experiment, troubleshooting |
+| [Cheat sheet](docs/cheat-sheet.md) | "I want to know X" → the experiment that answers it |
 | [Architecture](docs/architecture.md) | Package layout, experiment lifecycle, result schema |
 | [Software setup](docs/software-setup.md) | Pinned dependencies, optional toolchains, licenses |
 | [Hardware setup](docs/hardware-setup.md) | Boards, wiring, serial capture, current measurement |
@@ -187,6 +218,8 @@ safety notes: [`docs/hardware-setup.md`](docs/hardware-setup.md).
 | [Benchmark methodology](docs/benchmark-methodology.md) | Timing, memory, power and reporting rules |
 | [Glossary](docs/glossary.md) | Embedded ML terminology |
 | [References](docs/references.md) | Papers, specifications and tool documentation |
+| [Headline results](RESULTS.md) | Twelve measured findings with run ids and measurement classes |
+| [Experiment index](benchmarks/reports/experiment-index.md) | Every experiment, run id and key metric (generated) |
 
 ## Shared tools
 
@@ -210,7 +243,19 @@ python -m mica power --active-current 25 --sleep-current 0.02 \
 # Regenerate benchmarks/reports/ and benchmarks/models/model-catalog.json
 python -m mica report
 python -m mica catalog
+
+# Verify every committed result: required files, run copies, measurement
+# kind, and hardware provenance where a hardware result exists
+python -m mica verify
+
+# One table of all experiments: domain, kind, run id and metric count
+python -m mica benchmark
+python -m mica benchmark --domain quantization --json
 ```
+
+Continuous integration runs the test suite, `mica verify` and
+[`tools/check_links.py`](tools/check_links.py) (an offline relative-link
+check over every Markdown file) on every push.
 
 Thin scripts with the same behaviour live in [`tools/`](tools/). Runnable
 end-to-end examples live in [`examples/`](examples/): image classification with

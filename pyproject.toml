@@ -1,6 +1,6 @@
 [project]
 name = "mica"
-version = "0.1.0"
+version = "0.2.0"
 description = "Microcontroller Intelligence, Computation & Analysis — a reproducible embedded ML engineering reference."
 readme = "README.md"
 requires-python = ">=3.14"

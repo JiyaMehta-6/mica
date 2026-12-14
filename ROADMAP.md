@@ -67,25 +67,26 @@ Priority domains, implemented as measured desktop experiments with tests.
 
 | Tool | Status |
 |---|---|
-| MICA CLI (`list`, `info`, `run`, `doctor`, `inspect`, `estimate`, `analyze`, `power`, `report`, `catalog`) | Implemented |
+| MICA CLI (`list`, `info`, `run`, `doctor`, `inspect`, `estimate`, `analyze`, `power`, `report`, `catalog`, `verify`, `benchmark`) | Implemented |
 | Model inspector (MICA `.npz` and ONNX) | Implemented |
 | Memory estimator | Implemented |
 | Latency analyzer | Implemented |
 | Power analyzer | Implemented |
 | Report generator and model catalogue | Implemented |
 | End-to-end examples (image, audio, sensor) | Implemented |
+| Offline Markdown link check (`tools/check_links.py`) | Implemented |
 | Serial log parser | Planned |
-| Benchmark aggregation and `mica benchmark` | Planned |
+| Benchmark aggregation and `mica benchmark` | Implemented |
 
 ## Phase 6 — Validation
 
 | Item | Status |
 |---|---|
-| Full test suite | In progress (foundation complete) |
-| Reproduce every documented experiment | In progress |
-| Dependency license audit | In progress |
-| Link and documentation check | Planned |
-| Hardware result review and provenance audit | Planned |
+| Full test suite | Implemented (runs in CI on every push) |
+| Reproduce every documented experiment | In progress (spot re-runs committed; `mica verify` checks completeness) |
+| Dependency license audit | Implemented ([`docs/license-audit.md`](docs/license-audit.md)) |
+| Link and documentation check | Implemented (`tools/check_links.py`, runs in CI) |
+| Hardware result review and provenance audit | Implemented (provenance enforced by `mica verify`; no hardware results published) |
 
 ## Explicit non-goals
 
