@@ -19,6 +19,8 @@ Shared tools added in Phase 5::
     mica power ... [--json]
     mica report [--output DIR]
     mica catalog [--output PATH]
+    mica verify
+    mica benchmark [--domain SLUG] [--json]
 """
 
 from __future__ import annotations
@@ -365,6 +367,142 @@ def cmd_catalog(args: argparse.Namespace) -> int:
     return 0
 
 
+VALID_KINDS = ("desktop", "simulated-hardware", "hardware")
+
+
+def _iter_experiments():
+    for domain in DOMAINS:
+        for experiment_dir in _experiment_dirs(domain.directory):
+            yield domain, experiment_dir
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    """Check that every committed experiment is complete and self-consistent."""
+    total = 0
+    with_results = 0
+    problems: list[str] = []
+
+    for domain, experiment_dir in _iter_experiments():
+        total += 1
+        where = relative_to_root(experiment_dir)
+        for required in ("README.md", "experiment.py", "config.json"):
+            if not (experiment_dir / required).exists():
+                problems.append(f"{where}: missing {required}")
+
+        results = experiment_dir / "results"
+        latest = results / "latest.json"
+        if not latest.exists():
+            problems.append(f"{where}: missing results/latest.json")
+            continue
+        try:
+            document = json.loads(latest.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            problems.append(f"{where}: results/latest.json is not valid JSON ({error})")
+            continue
+        with_results += 1
+
+        run_id = document.get("run_id")
+        if not isinstance(run_id, str) or not run_id:
+            problems.append(f"{where}: result has no run_id")
+        environment = document.get("environment") or {}
+        kind = environment.get("kind")
+        if kind not in VALID_KINDS:
+            problems.append(f"{where}: environment.kind {kind!r} not in {VALID_KINDS}")
+        if kind == "hardware":
+            missing = [
+                key for key in ("board", "clock_hz", "measurement_method")
+                if not environment.get(key)
+            ]
+            if missing:
+                problems.append(f"{where}: hardware result lacks provenance: {', '.join(missing)}")
+        if not isinstance(document.get("metrics"), dict) or not document.get("metrics"):
+            problems.append(f"{where}: result has no metrics")
+        if not (results / "metrics.csv").exists():
+            problems.append(f"{where}: missing results/metrics.csv")
+
+        if isinstance(run_id, str) and run_id:
+            run_copy = results / "runs" / f"{run_id}.json"
+            if not run_copy.exists():
+                problems.append(f"{where}: missing immutable copy for run {run_id}")
+            else:
+                try:
+                    archived = json.loads(run_copy.read_text(encoding="utf-8"))
+                except json.JSONDecodeError as error:
+                    problems.append(f"{where}: run copy for {run_id} is invalid JSON ({error})")
+                else:
+                    if archived != document:
+                        problems.append(
+                            f"{where}: results/latest.json differs from run copy {run_id}"
+                        )
+
+    print(f"verified {total} experiments, {with_results} with committed results")
+    if problems:
+        print(f"{len(problems)} problem(s):")
+        for problem in problems:
+            print(f"  - {problem}")
+        return 1
+    print("all committed results are complete and self-consistent")
+    return 0
+
+
+def cmd_benchmark(args: argparse.Namespace) -> int:
+    """Aggregate the committed results into one table."""
+    target = find_domain(args.domain) if args.domain else None
+    if args.domain and target is None:
+        print(f"error: unknown domain {args.domain!r}", file=sys.stderr)
+        return 2
+
+    rows: list[dict] = []
+    missing: list[str] = []
+    for domain, experiment_dir in _iter_experiments():
+        if target is not None and domain.number != target.number:
+            continue
+        document = _latest(experiment_dir)
+        if document is None:
+            missing.append(relative_to_root(experiment_dir))
+            continue
+        metrics = document.get("metrics") or {}
+        rows.append(
+            {
+                "domain": domain.slug,
+                "experiment": experiment_dir.name,
+                "kind": (document.get("environment") or {}).get("kind"),
+                "run_id": document.get("run_id"),
+                "metrics": len(metrics),
+            }
+        )
+
+    kinds: dict[str, int] = {}
+    for row in rows:
+        kinds[row["kind"] or "unknown"] = kinds.get(row["kind"] or "unknown", 0) + 1
+
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "experiments": rows,
+                    "counts_by_kind": kinds,
+                    "without_results": missing,
+                },
+                indent=2,
+            )
+        )
+        return 0
+
+    print(f"{'domain':<30} {'experiment':<24} {'kind':<20} {'metrics':>7}  run")
+    print("-" * 110)
+    for row in rows:
+        print(
+            f"{row['domain']:<30} {row['experiment']:<24} {row['kind'] or '?':<20} "
+            f"{row['metrics']:>7}  {row['run_id']}"
+        )
+    summary = ", ".join(f"{count} {kind}" for kind, count in sorted(kinds.items()))
+    print(f"\n{len(rows)} experiments with results ({summary})")
+    if missing:
+        print(f"{len(missing)} without results: " + ", ".join(missing))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mica",
@@ -448,12 +586,48 @@ def build_parser() -> argparse.ArgumentParser:
     )
     catalog_parser.add_argument("--output", type=Path, default=None)
     catalog_parser.set_defaults(func=cmd_catalog)
+
+    verify_parser = subparsers.add_parser(
+        "verify", help="check committed results for completeness and consistency"
+    )
+    verify_parser.set_defaults(func=cmd_verify)
+
+    benchmark_parser = subparsers.add_parser(
+        "benchmark", help="aggregate the committed results into one table"
+    )
+    benchmark_parser.add_argument("--domain", default=None, help="limit to one domain")
+    benchmark_parser.add_argument("--json", action="store_true", help="machine-readable output")
+    benchmark_parser.set_defaults(func=cmd_benchmark)
     return parser
 
 
+def _normalize_run_argv(argv: list[str]) -> list[str]:
+    """Accept ``mica run DOMAIN --experiment SLUG`` as documented.
+
+    The run parser ends with an ``argparse.REMAINDER`` positional, which
+    starts consuming at the first non-option token. When the domain is
+    written first - the order used by every experiment README - the
+    remainder swallows ``--experiment`` and parsing fails. Moving a leading
+    domain behind the options keeps both orders working; everything after
+    ``--`` is forwarded untouched.
+    """
+    if len(argv) < 2 or argv[0] != "run":
+        return argv
+    head = argv[1:]
+    try:
+        separator = head.index("--")
+    except ValueError:
+        separator = len(head)
+    prefix, tail = head[:separator], head[separator:]
+    if not prefix or prefix[0].startswith("-"):
+        return argv
+    return ["run", *prefix[1:], prefix[0], *tail]
+
+
 def main(argv: list[str] | None = None) -> int:
+    arguments = list(sys.argv[1:] if argv is None else argv)
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(_normalize_run_argv(arguments))
     return int(args.func(args))
 
 

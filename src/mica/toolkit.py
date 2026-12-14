@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -293,8 +294,14 @@ def collect_results(root: str | Path | None = None) -> list[dict]:
     return rows
 
 
-def build_report(rows: list[dict], *, generated_at: str) -> str:
-    """Render a compact Markdown index from collected results."""
+def build_report(
+    rows: list[dict], *, generated_at: str, link_prefix: str = "../"
+) -> str:
+    """Render a compact Markdown index from collected results.
+
+    ``link_prefix`` is the path from the report's own directory to the
+    repository root, so relative links resolve wherever the report is written.
+    """
     lines = [
         "# MICA experiment index",
         "",
@@ -313,7 +320,7 @@ def build_report(rows: list[dict], *, generated_at: str) -> str:
     for domain in sorted(domains):
         entries = domains[domain]
         kinds = sorted({entry["kind"] for entry in entries})
-        lines.append(f"| [{domain}](../{domain}/) | {len(entries)} | {', '.join(kinds)} |")
+        lines.append(f"| [{domain}]({link_prefix}{domain}/) | {len(entries)} | {', '.join(kinds)} |")
 
     for domain in sorted(domains):
         lines.extend(["", f"## {domain}", ""])
@@ -359,6 +366,8 @@ def write_report(
     output = Path(output_dir) if output_dir is not None else REPO_ROOT / "benchmarks" / "reports"
     output.mkdir(parents=True, exist_ok=True)
     rows = collect_results(root)
+    base = Path(root) if root is not None else REPO_ROOT
+    link_prefix = Path(os.path.relpath(base, output)).as_posix().rstrip("/") + "/"
     timestamp = generated_at or utc_now()
 
     index_path = output / "experiment-index.json"
@@ -410,7 +419,8 @@ def write_report(
 
     markdown_path = output / "experiment-index.md"
     markdown_path.write_text(
-        build_report(rows, generated_at=timestamp), encoding="utf-8"
+        build_report(rows, generated_at=timestamp, link_prefix=link_prefix),
+        encoding="utf-8",
     )
     return {
         "experiments": len(rows),
