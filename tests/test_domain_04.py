@@ -47,6 +47,47 @@ def test_structured_pruning_reduces_shapes_and_keeps_accuracy() -> None:
     assert rows[0.5]["parameters"] < rows[1.0]["parameters"]
 
 
+def test_distillation_trains_smaller_students_from_a_trained_teacher() -> None:
+    result = load_result("distillation")
+    metrics = result["metrics"]
+    assert result["environment"]["kind"] == "desktop"
+    # The teacher is trained to convergence before any student is distilled.
+    assert metrics["teacher_accuracy"]["value"] >= 0.99
+    # Both students are genuinely smaller than the teacher in parameters and MACs.
+    assert metrics["hidden8_parameters"]["value"] == 547
+    assert metrics["hidden4_parameters"]["value"] == 275
+    assert metrics["hidden8_parameters"]["value"] < metrics["teacher_parameters"]["value"]
+    assert metrics["hidden4_parameters"]["value"] < metrics["hidden8_parameters"]["value"]
+    assert metrics["hidden8_macs"]["value"] < metrics["teacher_macs"]["value"]
+    assert metrics["hidden4_macs"]["value"] < metrics["hidden8_macs"]["value"]
+    assert metrics["hidden8_parameter_reduction_vs_teacher"]["value"] > 0.55
+    assert metrics["hidden4_parameter_reduction_vs_teacher"]["value"] > 0.75
+    assert metrics["hidden8_mac_reduction_vs_teacher"]["value"] > 0.95
+    assert metrics["hidden4_mac_reduction_vs_teacher"]["value"] > 0.98
+    # No student beats the teacher on this task.
+    rows = {(row["hidden_units"], row["variant"]): row for row in result["measurements"]}
+    assert all(
+        metrics["teacher_accuracy"]["value"] >= row["accuracy"]
+        for row in result["measurements"]
+    )
+    # Measured capacity story: at 8 units every variant ties (distillation is
+    # not free accuracy), while at the tighter 4-unit point T=2 beats hard
+    # labels by 5 of the 60 test samples.
+    assert metrics["hidden8_hard_label_accuracy"]["value"] >= 0.9
+    assert metrics["hidden8_best_distilled_delta_vs_hard"]["value"] == 0.0
+    assert rows[(8, "distilled-T2")]["accuracy"] == rows[(8, "hard-label")]["accuracy"]
+    assert abs(metrics["hidden4_hard_label_accuracy"]["value"] - 0.8) < 1e-9
+    assert (
+        metrics["hidden4_distilled_t2_accuracy"]["value"]
+        > metrics["hidden4_hard_label_accuracy"]["value"]
+    )
+    assert metrics["hidden4_best_distilled_delta_vs_hard"]["value"] > 0.08
+    assert rows[(4, "distilled-T4")]["accuracy"] > rows[(4, "distilled-T1")]["accuracy"]
+    # Higher temperature changes the training loss but not the reported ties.
+    assert rows[(8, "distilled-T4")]["final_train_loss"] > rows[(8, "hard-label")]["final_train_loss"]
+    assert any("gradient wrt z" in note for note in result["notes"])
+
+
 def test_weight_sharing_reports_storage_and_low_rank_tradeoff() -> None:
     result = load_result("weight-sharing")
     metrics = result["metrics"]
