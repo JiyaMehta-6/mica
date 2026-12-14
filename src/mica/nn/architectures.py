@@ -82,6 +82,54 @@ def TinyDepthwiseCNNNoPad(*, classes: int = NUM_CLASSES, seed: int = 42) -> Sequ
     )
 
 
+def SensorMLP(
+    *,
+    n_features: int = 18,
+    hidden: int = 16,
+    classes: int = 2,
+    seed: int = 42,
+) -> Sequential:
+    """Sensor-window classifier over per-channel statistics.
+
+    The input is the 18 statistics produced by
+    ``mica.preprocessing.sensor_window_features`` for a 64x3 window: six
+    values per axis (max, min, mean, standard deviation, peak-to-peak and
+    largest sample-to-sample change). Statistics are used instead of the raw
+    window because a dense layer cannot learn a position-invariant detector
+    from raw samples, which is documented in the reference-model README.
+    """
+    rng = np.random.default_rng(seed)
+    return Sequential(
+        [
+            Dense(n_features, hidden, rng=rng, name="hidden"),
+            ReLU(),
+            Dense(hidden, classes, rng=rng, name="classifier"),
+        ],
+        input_shape=(1, n_features),
+    )
+
+
+def AudioMFCCMLP(
+    *,
+    n_frames: int = 25,
+    n_coeffs: int = 20,
+    hidden: int = 16,
+    classes: int = 3,
+    seed: int = 42,
+) -> Sequential:
+    """Flattened MFCC-clip baseline: frames*coefficients -> hidden -> classes."""
+    rng = np.random.default_rng(seed)
+    return Sequential(
+        [
+            Flatten(),
+            Dense(n_frames * n_coeffs, hidden, rng=rng, name="hidden"),
+            ReLU(),
+            Dense(hidden, classes, rng=rng, name="classifier"),
+        ],
+        input_shape=(1, n_frames, n_coeffs),
+    )
+
+
 def build_image_models(seed: int = 42) -> dict[str, Sequential]:
     """Return fresh models keyed by a stable comparison name."""
     return {

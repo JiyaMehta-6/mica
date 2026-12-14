@@ -1,7 +1,7 @@
 {
   "manifest_version": "1.0",
   "generator": "shared/reference-models/train_reference_models.py",
-  "note": "Trained on deterministic synthetic 8x8 images. Accuracy is a controlled-task result, not a general vision benchmark.",
+  "note": "Trained on deterministic synthetic data: 8x8 images, sensor windows and tone clips. Accuracy is a controlled-task result, not a general benchmark.",
   "seed": 2026,
   "dataset": {
     "generator": "mica.datasets.make_synthetic_images",
@@ -24,12 +24,76 @@
         8
       ],
       "parameters": 1299,
-      "macs": 21099,
+      "macs": 21619,
       "model_bytes": 7222,
       "test_accuracy": 1.0,
       "macro_f1": 1.0,
       "final_train_loss": 1.1802489837009489e-05,
-      "kind": "desktop-synthetic"
+      "kind": "desktop-synthetic",
+      "dataset": {
+        "generator": "mica.datasets.make_synthetic_images",
+        "n_per_class": 80,
+        "image_shape": [
+          8,
+          8
+        ],
+        "classes": 3,
+        "split": "75/25 deterministic"
+      }
+    },
+    "sensor-mlp": {
+      "file": "sensor-mlp.npz",
+      "sha256": "67a62926555956e59c8f4191295969b88fff8bb13241b79b275ec9e45bd9c3f2",
+      "input_shape": [
+        1,
+        18
+      ],
+      "parameters": 338,
+      "macs": 338,
+      "model_bytes": 3283,
+      "test_accuracy": 0.995,
+      "macro_f1": 0.9949938674876724,
+      "final_train_loss": 0.0006524452087911701,
+      "kind": "desktop-synthetic",
+      "dataset": {
+        "generator": "mica.datasets.make_sensor_windows",
+        "features": "mica.preprocessing.sensor_window_features",
+        "n_normal": 400,
+        "n_anomaly": 400,
+        "window_size": 64,
+        "n_channels": 3,
+        "feature_vector": 18,
+        "classes": 2,
+        "split": "75/25 deterministic"
+      }
+    },
+    "audio-mfcc-mlp": {
+      "file": "audio-mfcc-mlp.npz",
+      "sha256": "91e277fd99993b41bdd42f67f032a1d75f7aa5c3b99cd095b2769e29dd29c177",
+      "input_shape": [
+        1,
+        25,
+        20
+      ],
+      "parameters": 8067,
+      "macs": 8067,
+      "model_bytes": 31846,
+      "test_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "final_train_loss": 0.0,
+      "kind": "desktop-synthetic",
+      "dataset": {
+        "generator": "mica.datasets.make_tone_clips",
+        "features": "mica.preprocessing.mfcc",
+        "n_per_class": 60,
+        "duration_s": 1.0,
+        "sample_rate_hz": 4000,
+        "frame_length": 160,
+        "hop_length": 160,
+        "n_mfcc": 20,
+        "classes": 3,
+        "split": "75/25 deterministic"
+      }
     }
   }
 }

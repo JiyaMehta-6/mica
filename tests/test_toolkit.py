@@ -250,9 +250,11 @@ def test_model_catalog_matches_reference_model(tmp_path: Path) -> None:
 
     output = tmp_path / "catalog.json"
     summary = write_model_catalog(output)
-    assert summary["models"] == 1
+    assert summary["models"] == 3
     written = json.loads(output.read_text(encoding="utf-8"))
     assert written["models"]["image-tiny-cnn"]["parameters"] == 1299
+    assert written["models"]["sensor-mlp"]["parameters"] == 338
+    assert written["models"]["audio-mfcc-mlp"]["parameters"] == 8067
 
 
 def test_cli_tool_subcommands(capsys) -> None:

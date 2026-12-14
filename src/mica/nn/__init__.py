@@ -12,6 +12,8 @@ kernels.
 """
 
 from .architectures import (
+    AudioMFCCMLP,
+    SensorMLP,
     TinyCNN,
     TinyDepthwiseCNN,
     TinyMLP,
@@ -30,6 +32,7 @@ from .model import Sequential
 from .training import SGD, Adam, accuracy, cross_entropy, predict, train
 
 __all__ = [
+    "AudioMFCCMLP",
     "Conv2D",
     "Dense",
     "DepthwiseConv2D",
@@ -38,6 +41,7 @@ __all__ = [
     "Layer",
     "ReLU",
     "SGD",
+    "SensorMLP",
     "Sequential",
     "TinyCNN",
     "TinyDepthwiseCNN",

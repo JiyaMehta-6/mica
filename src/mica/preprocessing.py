@@ -447,3 +447,37 @@ def stream_mfcc(
     if not pieces:
         return np.empty((0, config.n_mfcc), dtype=np.float64)
     return np.concatenate(pieces, axis=0)
+
+
+def sensor_window_features(window: np.ndarray) -> np.ndarray:
+    """Reduce a sensor window to per-channel summary statistics.
+
+    ``window`` has shape ``(samples, channels)``. Six statistics are computed
+    per channel in a fixed order: maximum, minimum, mean, standard deviation,
+    peak-to-peak range and the largest absolute sample-to-sample change. The
+    result is a flat ``(6 * channels,)`` float32 vector, which is the input
+    expected by the shared ``sensor-mlp`` reference model.
+
+    The statistics are deliberately simple: a deployment can compute them with
+    a few additions and comparisons per sample and no transcendentals, and
+    they stay meaningful under the integer pipelines of Domain 15.
+    """
+    array = np.asarray(window, dtype=np.float64)
+    if array.ndim != 2 or array.shape[0] < 2 or array.shape[1] < 1:
+        raise ValueError(
+            f"window must have shape (samples >= 2, channels >= 1), got {array.shape}"
+        )
+    features: list[float] = []
+    for channel in range(array.shape[1]):
+        data = array[:, channel]
+        features.extend(
+            [
+                float(data.max()),
+                float(data.min()),
+                float(data.mean()),
+                float(data.std()),
+                float(data.max() - data.min()),
+                float(np.abs(np.diff(data)).max()),
+            ]
+        )
+    return np.asarray(features, dtype=np.float32)

@@ -7,7 +7,14 @@ from pathlib import Path
 
 import numpy as np
 
-from .nn import Sequential, TinyCNN, TinyDepthwiseCNN, TinyMLP
+from .nn import (
+    AudioMFCCMLP,
+    Sequential,
+    SensorMLP,
+    TinyCNN,
+    TinyDepthwiseCNN,
+    TinyMLP,
+)
 from .paths import SHARED_DIR
 
 REFERENCE_MODEL_DIR = SHARED_DIR / "reference-models"
@@ -16,6 +23,8 @@ _BUILDERS = {
     "TinyCNN": TinyCNN,
     "TinyDepthwiseCNN": TinyDepthwiseCNN,
     "TinyMLP": TinyMLP,
+    "SensorMLP": SensorMLP,
+    "AudioMFCCMLP": AudioMFCCMLP,
 }
 
 
