@@ -122,6 +122,9 @@ numbers labelled as estimates are not measurements. See
 
 ## 7. Reproduce and compare
 
+- Check the whole repository is consistent first:
+  `python -m mica verify` (required files, run copies, measurement kinds) and
+  `python -m mica benchmark` for one table of every experiment.
 - Use the committed `config.json` and seed.
 - Run the same experiment at least three times before comparing small latency
   differences.
