@@ -1,0 +1,28 @@
+{
+  "seed": 2026,
+  "n_per_class": 80,
+  "test_fraction": 0.25,
+  "teacher": {
+    "epochs": 60,
+    "batch_size": 16,
+    "learning_rate": 0.01
+  },
+  "students": [
+    {
+      "hidden": 8,
+      "epochs": 60,
+      "batch_size": 16,
+      "learning_rate": 0.01
+    },
+    {
+      "hidden": 4,
+      "epochs": 60,
+      "batch_size": 16,
+      "learning_rate": 0.01
+    }
+  ],
+  "distill": {
+    "alpha": 0.7,
+    "temperatures": [1.0, 2.0, 4.0]
+  }
+}

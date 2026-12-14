@@ -25,7 +25,7 @@ producing zeros.
 | [`magnitude-pruning`](experiments/magnitude-pruning/) | Global and per-layer unstructured pruning sweep, zero-shot and masked fine-tuning, sparse-storage estimate | Desktop | Implemented |
 | [`structured-pruning`](experiments/structured-pruning/) | Hidden-unit importance pruning of an MLP with real tensor-shape reduction | Desktop | Implemented |
 | [`weight-sharing`](experiments/weight-sharing/) | K-means codebook weight sharing (per-layer and global) and low-rank SVD of a convolution matrix | Desktop | Implemented |
-| `distillation` | Train a compact student from a larger teacher on synthetic data | Desktop | Planned |
+| [`distillation`](experiments/distillation/) | Train a compact student from a larger teacher: hard labels vs. distilled soft targets at T ∈ {1, 2, 4} | Desktop | Implemented (desktop) |
 
 ## Measured summary
 
@@ -45,13 +45,23 @@ units fall to 0.700. From `weight-sharing`: a 16-entry per-layer codebook stores
 SVD of the conv2 matrix uses 91.7% of the original parameters and still has
 19.6% relative weight error.
 
+From `distillation`: a TinyCNN teacher (1,299 parameters, 21,619 MACs, 1.000
+accuracy) distils MLP students of 8 hidden units (547 parameters, 97.5% fewer
+MACs) and 4 hidden units (275 parameters, 98.7% fewer MACs). At 8 units all
+variants tie with hard labels at 0.933; at the tighter 4-unit point, T = 2
+distillation lifts accuracy from 0.800 to 0.883.
+
 ## Measurement notes
 
 - Sparsity is reported separately from realised storage. A sparse format must
   pay for indices; with an 8-bit value and 32-bit index, dense int8 is smaller
   until roughly 80% sparsity.
-- Structured pruning is the only technique here that actually reduces dense
-  parameter and MAC counts without a specialised kernel.
+- Structured pruning and distillation both reduce dense parameter and MAC
+  counts without a specialised kernel: pruning by removing units,
+  distillation by fitting a smaller architecture from the start.
+- Distillation changes training only: the teacher is needed while fitting the
+  student, not at inference. On this task it helped only where the student was
+  capacity-limited (4 hidden units), and changed nothing at 8 hidden units.
 - Weight-sharing accuracy is non-monotonic in codebook size on this task;
   reconstruction RMSE is not a reliable proxy for task damage.
 - All results are desktop numerical experiments. No latency, energy or MCU
@@ -59,6 +69,6 @@ SVD of the conv2 matrix uses 91.7% of the original parameters and still has
 
 ## Status
 
-**Implemented (desktop).** Three experiments with committed results, figures and
-regression tests. Distillation, iterative pruning and channel pruning remain
-planned. Quantisation of the pruned survivors is covered in Domain 03.
+**Implemented (desktop).** Four experiments with committed results, figures and
+regression tests. Iterative pruning and channel pruning remain planned.
+Quantisation of the pruned survivors is covered in Domain 03.

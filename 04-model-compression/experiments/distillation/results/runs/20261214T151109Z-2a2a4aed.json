@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261214T151109Z-2a2a4aed",
+  "timestamp_utc": "2026-12-14T15:11:09+00:00",
+  "experiment": {
+    "domain": "04-model-compression",
+    "name": "distillation",
+    "title": "Knowledge distillation into a compact student",
+    "description": "Train a TinyCNN teacher on the synthetic 8x8 task, then train much smaller MLP students with hard labels and with distilled soft targets at several temperatures, comparing accuracy, parameters and MACs.",
+    "kind": "desktop"
+  },
+  "seed": 2026,
+  "config": {
+    "seed": 2026,
+    "n_per_class": 80,
+    "test_fraction": 0.25,
+    "teacher": {
+      "architecture": "tiny-cnn",
+      "epochs": 60,
+      "batch_size": 16,
+      "learning_rate": 0.01,
+      "final_loss": 2.1649999553119414e-05,
+      "accuracy": 1.0
+    },
+    "students": [
+      {
+        "architecture": "tiny-mlp",
+        "hidden": 8,
+        "epochs": 60,
+        "batch_size": 16,
+        "learning_rate": 0.01
+      },
+      {
+        "architecture": "tiny-mlp",
+        "hidden": 4,
+        "epochs": 60,
+        "batch_size": 16,
+        "learning_rate": 0.01
+      }
+    ],
+    "distill": {
+      "alpha": 0.7,
+      "temperatures": [
+        1.0,
+        2.0,
+        4.0
+      ]
+    }
+  },
+  "environment": {
+    "kind": "desktop",
+    "captured_at_utc": "2026-12-14T15:11:09+00:00",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+    "python_version": "3.14.7",
+    "python_implementation": "CPython",
+    "python_executable": "D:\\projects\\2026\\mica\\.venv\\Scripts\\python.exe",
+    "cpu_count": 12,
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tensorflow": null,
+      "torch": null
+    },
+    "interpretation": "Desktop measurement. Not representative of microcontroller latency, memory or energy."
+  },
+  "metrics": {
+    "teacher_accuracy": {
+      "value": 1.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "teacher_parameters": {
+      "value": 1299,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "teacher_macs": {
+      "value": 21619,
+      "unit": "MACs/inference",
+      "direction": "lower"
+    },
+    "hidden8_parameters": {
+      "value": 547,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "hidden8_macs": {
+      "value": 547,
+      "unit": "MACs/inference",
+      "direction": "lower"
+    },
+    "hidden8_parameter_reduction_vs_teacher": {
+      "value": 0.5789068514241724,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden8_mac_reduction_vs_teacher": {
+      "value": 0.9746981821545863,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden8_hard_label_accuracy": {
+      "value": 0.9333333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden8_distilled_t1_accuracy": {
+      "value": 0.9333333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden8_distilled_t2_accuracy": {
+      "value": 0.9333333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden8_distilled_t4_accuracy": {
+      "value": 0.9333333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden8_best_distilled_delta_vs_hard": {
+      "value": 0.0,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden4_parameters": {
+      "value": 275,
+      "unit": "count",
+      "direction": "lower"
+    },
+    "hidden4_macs": {
+      "value": 275,
+      "unit": "MACs/inference",
+      "direction": "lower"
+    },
+    "hidden4_parameter_reduction_vs_teacher": {
+      "value": 0.7882986913010008,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden4_mac_reduction_vs_teacher": {
+      "value": 0.9872797076645543,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden4_hard_label_accuracy": {
+      "value": 0.8,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden4_distilled_t1_accuracy": {
+      "value": 0.8,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden4_distilled_t2_accuracy": {
+      "value": 0.8833333333333333,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden4_distilled_t4_accuracy": {
+      "value": 0.8333333333333334,
+      "unit": "ratio",
+      "direction": "higher"
+    },
+    "hidden4_best_distilled_delta_vs_hard": {
+      "value": 0.08333333333333326,
+      "unit": "ratio",
+      "direction": "higher"
+    }
+  },
+  "measurements": [
+    {
+      "technique": "knowledge-distillation",
+      "hidden_units": 8,
+      "variant": "hard-label",
+      "temperature": null,
+      "alpha": 0.0,
+      "accuracy": 0.9333333333333333,
+      "parameters": 547,
+      "macs": 547,
+      "final_train_loss": 0.02342670645157341,
+      "delta_vs_hard_label": 0.0
+    },
+    {
+      "technique": "knowledge-distillation",
+      "hidden_units": 8,
+      "variant": "distilled-T1",
+      "temperature": 1.0,
+      "alpha": 0.7,
+      "accuracy": 0.9333333333333333,
+      "parameters": 547,
+      "macs": 547,
+      "final_train_loss": 0.023507647537674838,
+      "delta_vs_hard_label": 0.0
+    },
+    {
+      "technique": "knowledge-distillation",
+      "hidden_units": 8,
+      "variant": "distilled-T2",
+      "temperature": 2.0,
+      "alpha": 0.7,
+      "accuracy": 0.9333333333333333,
+      "parameters": 547,
+      "macs": 547,
+      "final_train_loss": 0.16850240972838337,
+      "delta_vs_hard_label": 0.0
+    },
+    {
+      "technique": "knowledge-distillation",
+      "hidden_units": 8,
+      "variant": "distilled-T4",
+      "temperature": 4.0,
+      "alpha": 0.7,
+      "accuracy": 0.9333333333333333,
+      "parameters": 547,
+      "macs": 547,
+      "final_train_loss": 3.534275818075169,
+      "delta_vs_hard_label": 0.0
+    },
+    {
+      "technique": "knowledge-distillation",
+      "hidden_units": 4,
+      "variant": "hard-label",
+      "temperature": null,
+      "alpha": 0.0,
+      "accuracy": 0.8,
+      "parameters": 275,
+      "macs": 275,
+      "final_train_loss": 0.5128076573212942,
+      "delta_vs_hard_label": 0.0
+    },
+    {
+      "technique": "knowledge-distillation",
+      "hidden_units": 4,
+      "variant": "distilled-T1",
+      "temperature": 1.0,
+      "alpha": 0.7,
+      "accuracy": 0.8,
+      "parameters": 275,
+      "macs": 275,
+      "final_train_loss": 0.5130033788581689,
+      "delta_vs_hard_label": 0.0
+    },
+    {
+      "technique": "knowledge-distillation",
+      "hidden_units": 4,
+      "variant": "distilled-T2",
+      "temperature": 2.0,
+      "alpha": 0.7,
+      "accuracy": 0.8833333333333333,
+      "parameters": 275,
+      "macs": 275,
+      "final_train_loss": 0.9264627791320285,
+      "delta_vs_hard_label": 0.08333333333333326
+    },
+    {
+      "technique": "knowledge-distillation",
+      "hidden_units": 4,
+      "variant": "distilled-T4",
+      "temperature": 4.0,
+      "alpha": 0.7,
+      "accuracy": 0.8333333333333334,
+      "parameters": 275,
+      "macs": 275,
+      "final_train_loss": 5.0875055968674125,
+      "delta_vs_hard_label": 0.033333333333333326
+    }
+  ],
+  "artifacts": [
+    "D:/projects/2026/mica/04-model-compression/experiments/distillation/results/figures/accuracy-vs-temperature.png"
+  ],
+  "notes": [
+    "Loss: L = (1 - alpha) * CE(y, softmax(z)) + alpha * T^2 * mean(-sum q log p), q = softmax(z_teacher / T); gradient wrt z = (1 - alpha) * (p_hard - y) / n + alpha * T * (p - q) / n.",
+    "The teacher is trained from scratch first and then frozen; every student variant starts from identical initial weights (same seed) and differs only in the loss.",
+    "With alpha = 0 the local mini-batch loop is equivalent to mica.nn.train's hard-label loop for the same seed, batch size and learning rate.",
+    "Final train losses are not comparable across variants because the loss definitions differ (hard CE vs. mixed hard + soft) and across temperatures because of the T^2 scale factor.",
+    "Distillation needs teacher logits only at training time; inference cost is the student's alone.",
+    "The test split has 60 samples, so one sample is 1.67 percentage points; small accuracy differences are not significant on this split.",
+    "The task is the saturated synthetic 8x8 classification problem; accuracy is not a general vision claim.",
+    "Teacher training final loss: 0.000022; teacher train accuracy: 1.000."
+  ]
+}
