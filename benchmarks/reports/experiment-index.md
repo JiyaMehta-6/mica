@@ -3,8 +3,8 @@
 Generated from committed `results/latest.json` files. Do not edit by hand;
 regenerate with `python -m mica report`.
 
-Generated: 2026-12-14T15:39:01+00:00
-Experiments: 71
+Generated: 2026-12-14T15:50:08+00:00
+Experiments: 72
 
 | Domain | Experiments | Kinds |
 |---|---:|---|
@@ -13,7 +13,7 @@ Experiments: 71
 | [03-quantization](../../03-quantization/) | 4 | desktop |
 | [04-model-compression](../../04-model-compression/) | 4 | desktop |
 | [05-kernel-optimization](../../05-kernel-optimization/) | 3 | desktop |
-| [06-memory-management](../../06-memory-management/) | 2 | desktop |
+| [06-memory-management](../../06-memory-management/) | 3 | desktop |
 | [07-inference-runtime](../../07-inference-runtime/) | 2 | desktop, simulated-hardware |
 | [08-input-preprocessing](../../08-input-preprocessing/) | 4 | desktop |
 | [09-sensor-acquisition](../../09-sensor-acquisition/) | 4 | simulated-hardware |
@@ -75,6 +75,7 @@ Experiments: 71
 | Experiment | Kind | Run | Key metrics |
 |---|---|---|---|
 | `fragmentation` | desktop | `20261203T111652Z-f802e0df` | `trace_peak_live_bytes=1816 bytes`, `first_fit_min_capacity_zero_failures=2304 bytes`, `best_fit_min_capacity_zero_failures=2304 bytes`, `adversarial_first_fit_failures=1 count`, `adversarial_best_fit_failures=0 count` |
+| `oom-handling` | desktop | `20261214T154812Z-89fa25ef` | `init_failure_threshold_bytes=5472 bytes`, `inference_failure_threshold_bytes=7776 bytes`, `fallback_init_threshold_bytes=2464 bytes`, `fallback_inference_threshold_bytes=2752 bytes`, `failed_inferences_before_fallback=2 count` |
 | `peak-activation` | desktop | `20261203T111723Z-7d8d62a7` | `mlp_fp32_peak_activation_bytes=512 bytes (estimate)`, `mlp_fp32_naive_activation_sum_bytes=528 bytes (estimate)`, `mlp_fp32_reuse_saving=0.0303 ratio`, `mlp_int8_parameter_bytes=2179 bytes (estimate)`, `mlp_int8_total_bytes=2307 bytes (estimate)` |
 
 ## 07-inference-runtime

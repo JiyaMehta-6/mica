@@ -21,7 +21,7 @@ reuse, alignment, fragmentation and predictable out-of-memory behaviour.
 |---|---|---|---|
 | [`peak-activation`](experiments/peak-activation/) | Per-layer activation sizes, sequential-liveness peak, arena high-water and weight bytes for three models at FP32/FP16/INT8 | Desktop (estimate) | Implemented |
 | [`fragmentation`](experiments/fragmentation/) | First-fit/best-fit simulation on a deterministic trace plus an adversarial case where policy decides success | Desktop (simulation) | Implemented |
-| `oom-handling` | Init-failure and inference-failure paths; safe-state policy | Desktop + firmware plan | Planned |
+| `oom-handling` | Init-failure and inference-failure paths; safe-state policy | Desktop + firmware plan | Implemented (desktop) |
 
 ## Measured summary
 
@@ -42,6 +42,14 @@ peak live demand (1,856 vs 1,816 bytes) still fails one allocation due to holes.
 A 1.25× margin succeeds. In the adversarial trace, first-fit fails and best-fit
 succeeds with identical total free memory.
 
+The safe-state simulation (run `20261214T154812Z-89fa25ef`) separates the two
+failure stages for a fixed-size tensor-arena runtime: init fails below 5,472 B
+while inference fails below 7,776 B for the primary model. Under a deliberate
+overrun the safe-state policy emitted zero invalid outputs and zero arena leak,
+engaged the smaller fallback after 2 failed inferences, and recovered 2
+inferences after capacity was restored; a naive baseline without rollback
+emitted 16 invalid outputs and leaked 2,304 bytes.
+
 ## Important limits
 
 Everything here is an **estimate or a simulation**. There is no heap watermark,
@@ -52,6 +60,8 @@ inferred from these numbers.
 
 ## Status
 
-**Implemented (desktop estimates/simulations).** Two experiments with committed
-results, figures, allocator tests and regression tests. Out-of-memory policy and
+**Implemented (desktop estimates/simulations).** Three experiments with
+committed results, figures, allocator tests and regression tests. The
+out-of-memory safe-state policy is simulated on the desktop in
+[`oom-handling`](experiments/oom-handling/); its firmware implementation and
 hardware watermark measurement remain planned.

@@ -61,3 +61,71 @@ def test_memory_results_are_documented_as_simulations() -> None:
     joined = " ".join(result["notes"]).lower()
     assert "simulation" in joined
     assert "not a general ranking" in joined or "not a general" in joined
+
+
+def test_oom_handling_separates_init_and_inference_thresholds() -> None:
+    result = load_result("oom-handling")
+    assert result["environment"]["kind"] == "desktop"
+    metrics = result["metrics"]
+    # Init fails at a smaller arena than inference: two distinct thresholds.
+    assert metrics["init_failure_threshold_bytes"]["value"] < metrics[
+        "inference_failure_threshold_bytes"
+    ]["value"]
+    # The smaller fallback needs less room at both stages.
+    assert metrics["fallback_init_threshold_bytes"]["value"] < metrics[
+        "init_failure_threshold_bytes"
+    ]["value"]
+    assert metrics["fallback_inference_threshold_bytes"]["value"] < metrics[
+        "inference_failure_threshold_bytes"
+    ]["value"]
+    # The committed sweep brackets every primary threshold.
+    rows = {
+        row["capacity_bytes"]: row
+        for row in result["measurements"]
+        if row["kind"] == "capacity-sweep"
+    }
+    assert rows[5464]["primary_init_ok"] == 0
+    assert rows[5480]["primary_init_ok"] == 1
+    assert rows[5480]["primary_inference_ok"] == 0
+    assert rows[7768]["primary_init_ok"] == 1
+    assert rows[7768]["primary_inference_ok"] == 0
+    assert rows[7784]["primary_inference_ok"] == 1
+    # Where only the fallback fits, the runtime boots the fallback and says so.
+    assert rows[4096]["init_stage"] == "fallback"
+    assert rows[4096]["first_source"] == "fallback"
+    assert rows[2048]["init_stage"] == "safe"
+
+
+def test_oom_handling_safe_state_emits_no_invalid_outputs() -> None:
+    result = load_result("oom-handling")
+    metrics = result["metrics"]
+    assert result["environment"]["kind"] == "desktop"
+    # The invariant under a deliberate overrun: nothing invalid is emitted,
+    # nothing leaks, and the fallback engages after the configured failures.
+    assert metrics["invalid_outputs_emitted"]["value"] == 0
+    assert metrics["safe_arena_leak_bytes"]["value"] == 0
+    assert metrics["failed_inferences_before_fallback"]["value"] == 2
+    assert metrics["fallback_switch_extra_bytes"]["value"] > 0
+    # The naive baseline that skips rollback proves the counterfactual.
+    assert metrics["naive_invalid_outputs_emitted"]["value"] > 0
+    assert metrics["naive_arena_leak_bytes"]["value"] > 0
+    # Recovery happened inside the restored phase (8 inferences).
+    assert 0 <= metrics["time_to_recovery_inferences"]["value"] < 8
+    assert metrics["recovery_probes_failed"]["value"] >= 1
+    # The degraded stage is cheaper per inference but agrees only partly.
+    assert metrics["fallback_inference_macs"]["value"] < metrics[
+        "primary_inference_macs"
+    ]["value"]
+    assert 0.0 <= metrics["fallback_agreement_with_primary"]["value"] <= 1.0
+    events = [
+        row
+        for row in result["measurements"]
+        if row["kind"] == "workload" and row["runtime"] == "safe"
+    ]
+    assert len(events) == 20
+    assert events[5]["status"] == "fallback-engaged"
+    assert events[14]["status"] == "recovered"
+    assert all(row["invalid"] == 0 for row in events)
+    joined = " ".join(result["notes"]).lower()
+    assert "simulation" in joined
+    assert "phase 3" in joined

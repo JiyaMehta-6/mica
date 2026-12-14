@@ -1,0 +1,16 @@
+{
+  "seed": 2026,
+  "alignment": 8,
+  "precision_bits": 32,
+  "fallback_hidden": 8,
+  "failure_threshold": 2,
+  "recovery_probe_interval": 4,
+  "arena_capacities_bytes": [2048, 2456, 2472, 4096, 5464, 5480, 6000, 7768, 7784, 8192],
+  "workload": {
+    "phases": [
+      { "name": "warmup", "inferences": 4, "capacity_bytes": 8192 },
+      { "name": "overrun", "inferences": 8, "capacity_bytes": 7000 },
+      { "name": "restored", "inferences": 8, "capacity_bytes": 8192 }
+    ]
+  }
+}
